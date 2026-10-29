@@ -1,0 +1,61 @@
+{
+  "model": "hf.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF:Q4_K_M",
+  "digest": "ebbcf8413e47",
+  "ranAt": "2026-10-26T03:40:11.390Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "68.2",
+      "chars": 2833,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1327,
+      "wallS": 25.6
+    },
+    {
+      "id": "A2",
+      "tokS": "68.7",
+      "chars": 567,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 404,
+      "wallS": 6.1
+    },
+    {
+      "id": "B1",
+      "tokS": "68.8",
+      "chars": 853,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 653,
+      "wallS": 9.6
+    },
+    {
+      "id": "B2",
+      "tokS": "68.6",
+      "chars": 1051,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 830,
+      "wallS": 12.2
+    },
+    {
+      "id": "C1",
+      "tokS": "68.3",
+      "chars": 3160,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1611,
+      "wallS": 23.7
+    },
+    {
+      "id": "C2",
+      "tokS": "69.9",
+      "chars": 58,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 49,
+      "wallS": 0.9
+    }
+  ]
+}

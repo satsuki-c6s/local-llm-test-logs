@@ -1,0 +1,59 @@
+{
+  "model": "llm-jp-4.1-33b-thinking",
+  "runtime": "llama.cpp (/models/llm-jp-4.1-33b-thinking-Q4_K_M.gguf)",
+  "ftype": "Q4_K - Medium",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": null,
+  "ranAt": "2026-09-29T06:42:33.537Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "61.5",
+      "chars": 1393,
+      "reasoningChars": 1802,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "59.8",
+      "chars": 140,
+      "reasoningChars": 815,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "60.5",
+      "chars": 195,
+      "reasoningChars": 472,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "61.8",
+      "chars": 163,
+      "reasoningChars": 602,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "60.9",
+      "chars": 9619,
+      "reasoningChars": 908,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "59.9",
+      "chars": 50,
+      "reasoningChars": 2824,
+      "finishReason": "stop"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "series": "agent-harness",
+ "slug": "ref-lfm3-17b-llamacpp-think-off-r1",
+ "model": "lfm3-1.7b",
+ "task": "t3",
+ "harness": "OpenClaw 2026.7.1-2 (0790d9f)",
+ "thinking": "off",
+ "samplingParams": null,
+ "timeoutSec": 900,
+ "forcedExit": false,
+ "agentDoneAt": null,
+ "sessionId": "876de564-55aa-4c9c-ad4c-2a5efaf94a6b",
+ "startedAt": "2026-10-28T03:15:51.756Z",
+ "wallMs": 133751,
+ "exitCode": 1,
+ "timedOut": false,
+ "agentJsonPresent": false,
+ "durationMs_route1": null,
+ "stopReason_route1": null,
+ "toolSummary_route1": null,
+ "skillsInjected_route1": null,
+ "toolsSeen_route1": null,
+ "assistantMsgs_route2": 240,
+ "toolCounts_route2": {
+  "exec": 238,
+  "write": 1
+ },
+ "toolCallsTotal_route2": 239,
+ "loopSuspect": true,
+ "externalRemotes": [
+  "104.18.32.47"
+ ],
+ "vramMaxMiB": 4542,
+ "workspaceDiff": [
+  "A todo.html",
+  "D .gitkeep"
+ ],
+ "selfCheck": {
+  "served": true,
+  "fetched": true,
+  "both": true
+ },
+ "judge": {
+  "task": "T3",
+  "grade": "×",
+  "reason": "追加すら不能 (または起動せず)",
+  "reqs": {
+   "add": false,
+   "toggle": false,
+   "delete": false,
+   "persist": false,
+   "edit": false,
+   "filter": false,
+   "count": false
+  },
+  "exists": true,
+  "htmlBytes": 3092,
+  "judgeError": "locator.fill: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=text], input:not([type])').first()\u001b[22m\n",
+  "added": false,
+  "pageErrors": [
+   "Cannot read properties of null (reading 'addEventListener')",
+   "Cannot read properties of null (reading 'addEventListener')"
+  ]
+ }
+}

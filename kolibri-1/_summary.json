@@ -1,0 +1,61 @@
+{
+  "model": "Kolibri-1",
+  "runtime": "llama.cpp (/models/Kolibri-1-Q4_K_M.gguf)",
+  "ftype": "Q4_K - Medium",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-10-06T05:50:48.587Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "14.6",
+      "chars": 2323,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "13.4",
+      "chars": 110,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "15.8",
+      "chars": 248,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "20.4",
+      "chars": 438,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "18.0",
+      "chars": 2806,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "14.8",
+      "chars": 104,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}

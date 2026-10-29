@@ -1,0 +1,61 @@
+{
+  "model": "xing4-29b-a4b-iq4nl",
+  "runtime": "llama.cpp (/models/xing4-IQ4_NL.gguf)",
+  "ftype": "IQ4_NL - 4.5 bpw",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-09-24T10:20:12.656Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "132.7",
+      "chars": 2862,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "124.9",
+      "chars": 249,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "127.4",
+      "chars": 268,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "134.3",
+      "chars": 428,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "136.5",
+      "chars": 4178,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "103.9",
+      "chars": 82,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}

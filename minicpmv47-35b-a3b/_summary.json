@@ -1,0 +1,61 @@
+{
+  "model": "minicpmv47-clean",
+  "digest": "unknown",
+  "ranAt": "2026-10-16T01:26:05.049Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "168.5",
+      "chars": 1244,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 395,
+      "wallS": 9.3
+    },
+    {
+      "id": "A2",
+      "tokS": "247.8",
+      "chars": 152,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 74,
+      "wallS": 0.9
+    },
+    {
+      "id": "B1",
+      "tokS": "248.0",
+      "chars": 63,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 29,
+      "wallS": 0.3
+    },
+    {
+      "id": "B2",
+      "tokS": "258.7",
+      "chars": 489,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 375,
+      "wallS": 1.7
+    },
+    {
+      "id": "C1",
+      "tokS": "257.9",
+      "chars": 1789,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 727,
+      "wallS": 3
+    },
+    {
+      "id": "C2",
+      "tokS": "243.3",
+      "chars": 50,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 27,
+      "wallS": 0.3
+    }
+  ]
+}

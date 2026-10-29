@@ -1,0 +1,42 @@
+{
+ "series": "agent-harness",
+ "slug": "ref-lfm3-17b-llamacpp-think-off-r1",
+ "model": "lfm3-1.7b",
+ "task": "t2",
+ "harness": "OpenClaw 2026.7.1-2 (0790d9f)",
+ "thinking": "off",
+ "samplingParams": null,
+ "timeoutSec": 900,
+ "forcedExit": false,
+ "agentDoneAt": null,
+ "sessionId": "d514aa36-bb99-41c2-b0ac-eb9180d1cfd8",
+ "startedAt": "2026-10-28T03:13:32.455Z",
+ "wallMs": 129063,
+ "exitCode": 1,
+ "timedOut": false,
+ "agentJsonPresent": false,
+ "durationMs_route1": null,
+ "stopReason_route1": null,
+ "toolSummary_route1": null,
+ "skillsInjected_route1": null,
+ "toolsSeen_route1": null,
+ "assistantMsgs_route2": 240,
+ "toolCounts_route2": {
+  "exec": 239
+ },
+ "toolCallsTotal_route2": 239,
+ "loopSuspect": true,
+ "externalRemotes": [],
+ "vramMaxMiB": 4542,
+ "workspaceDiff": [],
+ "selfCheck": null,
+ "judge": {
+  "task": "T2",
+  "grade": "×",
+  "reason": "report.json が無い",
+  "exists": false,
+  "parsed": false,
+  "wrong": [],
+  "values": null
+ }
+}

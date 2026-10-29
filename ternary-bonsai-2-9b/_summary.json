@@ -1,0 +1,61 @@
+{
+  "model": "ternary-bonsai-2-9b-pq2",
+  "runtime": "llama.cpp (Ternary-Bonsai-2-9B-PQ2_0.gguf)",
+  "ftype": "PQ2_0 - 2.13 bpw (group 128)",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-10-16T01:40:17.771Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "301.1",
+      "chars": 2584,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "234.8",
+      "chars": 176,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "302.1",
+      "chars": 1087,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "265.9",
+      "chars": 167,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "306.4",
+      "chars": 2601,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "149.4",
+      "chars": 45,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}

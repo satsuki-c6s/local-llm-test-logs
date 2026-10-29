@@ -1,0 +1,61 @@
+{
+  "model": "hf.co/LiquidAI/LFM2.5-24B-A2B-GGUF:Q4_K_M",
+  "digest": "4423b270881b",
+  "ranAt": "2026-10-15T01:46:27.467Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "348.9",
+      "chars": 2938,
+      "thinkingChars": 5410,
+      "doneReason": "stop",
+      "evalCount": 2448,
+      "wallS": 11.7
+    },
+    {
+      "id": "A2",
+      "tokS": "347.5",
+      "chars": 149,
+      "thinkingChars": 1300,
+      "doneReason": "stop",
+      "evalCount": 454,
+      "wallS": 1.5
+    },
+    {
+      "id": "B1",
+      "tokS": "353.4",
+      "chars": 244,
+      "thinkingChars": 2503,
+      "doneReason": "stop",
+      "evalCount": 793,
+      "wallS": 2.4
+    },
+    {
+      "id": "B2",
+      "tokS": "351.0",
+      "chars": 520,
+      "thinkingChars": 11557,
+      "doneReason": "stop",
+      "evalCount": 3667,
+      "wallS": 10.6
+    },
+    {
+      "id": "C1",
+      "tokS": "347.8",
+      "chars": 4174,
+      "thinkingChars": 7557,
+      "doneReason": "stop",
+      "evalCount": 3283,
+      "wallS": 9.6
+    },
+    {
+      "id": "C2",
+      "tokS": "349.2",
+      "chars": 0,
+      "thinkingChars": 8449,
+      "doneReason": "length",
+      "evalCount": 4096,
+      "wallS": 11.9
+    }
+  ]
+}

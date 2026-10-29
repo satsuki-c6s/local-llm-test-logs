@@ -1,0 +1,59 @@
+{
+  "model": "granite-switch-4.1-30b-Q4_K_M",
+  "runtime": "llama.cpp (granite-switch-4.1-30b-Q4_K_M.gguf)",
+  "ftype": "Q4_K - Medium",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": null,
+  "ranAt": "2026-10-18T21:05:32.596Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "37.6",
+      "chars": 1785,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "36.2",
+      "chars": 185,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "37.2",
+      "chars": 349,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "37.1",
+      "chars": 296,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "37.6",
+      "chars": 1957,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "35.5",
+      "chars": 32,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}

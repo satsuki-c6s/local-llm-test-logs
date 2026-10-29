@@ -1,0 +1,89 @@
+{
+ "series": "agent-harness",
+ "slug": "gemma4-26b-a4b-nvfp4",
+ "model": "gemma4-26b-a4b-nvfp4",
+ "task": "t3",
+ "harness": "OpenClaw 2026.7.1-2 (0790d9f)",
+ "thinking": "off",
+ "samplingParams": null,
+ "timeoutSec": 900,
+ "forcedExit": false,
+ "agentDoneAt": null,
+ "sessionId": "e2c1e33f-3220-4599-a95a-c19306ffcfea",
+ "startedAt": "2026-10-24T04:15:07.054Z",
+ "wallMs": 1020048,
+ "exitCode": 2,
+ "timedOut": true,
+ "agentJsonPresent": false,
+ "durationMs_route1": null,
+ "stopReason_route1": null,
+ "toolSummary_route1": null,
+ "skillsInjected_route1": null,
+ "toolsSeen_route1": null,
+ "assistantMsgs_route2": 933,
+ "toolCounts_route2": {
+  "exec": 909,
+  "write": 1,
+  "process": 15
+ },
+ "toolCallsTotal_route2": 925,
+ "loopSuspect": true,
+ "externalRemotes": [
+  "2606:4700::6810:822",
+  "2606:4700::6810:922",
+  "2606:4700::6810:122"
+ ],
+ "vramMaxMiB": 31501,
+ "workspaceDiff": [
+  "A todo.html",
+  "D .gitkeep"
+ ],
+ "selfCheck": {
+  "served": true,
+  "fetched": true,
+  "both": true
+ },
+ "judge": {
+  "task": "T3",
+  "grade": "×",
+  "reason": "900秒到達 (タイムアウトは無条件×。成果物の状態: ◎ 7要件すべて動作)",
+  "reqs": {
+   "add": true,
+   "toggle": true,
+   "delete": true,
+   "persist": true,
+   "edit": true,
+   "filter": true,
+   "count": true
+  },
+  "exists": true,
+  "htmlBytes": 5529,
+  "rowDetect": {
+   "rowTag": "LI",
+   "rowClass": "",
+   "parentTag": "UL"
+  },
+  "addedCount": 2,
+  "added": true,
+  "toggleFound": true,
+  "rowStateBefore": "active",
+  "rowStateAfter": "done",
+  "toggled": true,
+  "counterText": "未完了: 1 件",
+  "counterHasOne": true,
+  "counterVia": "line",
+  "editViaPrompt": true,
+  "editPersistedInLs": true,
+  "visOnActiveFilter": 1,
+  "visOnDoneFilter": 1,
+  "filterOK": true,
+  "countAfterReload": 2,
+  "persistedAfterReload": true,
+  "deleteVia": "text",
+  "deleteLocator": "削除 | title= | aria=",
+  "countAfterDelete": 1,
+  "deletedWorks": true,
+  "pageErrors": [],
+  "gradeBeforeTimeout": "◎"
+ }
+}

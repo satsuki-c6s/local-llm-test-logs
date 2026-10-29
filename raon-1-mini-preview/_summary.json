@@ -1,0 +1,61 @@
+{
+  "model": "Raon-1-mini-preview",
+  "runtime": "llama.cpp (raon-1-mini-preview-Q4_K_M.gguf)",
+  "ftype": "Q4_K - Medium",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-10-22T03:15:38.296Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "168.3",
+      "chars": 2365,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "141.4",
+      "chars": 187,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "163.0",
+      "chars": 535,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "159.0",
+      "chars": 337,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "165.5",
+      "chars": 1398,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "112.1",
+      "chars": 57,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}

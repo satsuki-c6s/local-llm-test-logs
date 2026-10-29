@@ -1,0 +1,61 @@
+{
+  "model": "spark-x26-4b:q4km",
+  "digest": "5a3aefe95535",
+  "ranAt": "2026-10-23T03:40:11.087Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "196.6",
+      "chars": 3066,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1280,
+      "wallS": 6.7
+    },
+    {
+      "id": "A2",
+      "tokS": "218.5",
+      "chars": 151,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 111,
+      "wallS": 0.7
+    },
+    {
+      "id": "B1",
+      "tokS": "226.4",
+      "chars": 943,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 691,
+      "wallS": 3.2
+    },
+    {
+      "id": "B2",
+      "tokS": "225.8",
+      "chars": 1202,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1031,
+      "wallS": 4.7
+    },
+    {
+      "id": "C1",
+      "tokS": "227.1",
+      "chars": 2918,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1698,
+      "wallS": 7.6
+    },
+    {
+      "id": "C2",
+      "tokS": "222.9",
+      "chars": 43,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 35,
+      "wallS": 0.3
+    }
+  ]
+}

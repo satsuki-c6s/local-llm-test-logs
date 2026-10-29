@@ -1,0 +1,37 @@
+{
+  "model": "qwen38-35b-a3b-distill",
+  "digest": "unknown",
+  "ranAt": "2026-09-24T10:04:53.117Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "258.5",
+      "chars": 2096
+    },
+    {
+      "id": "A2",
+      "tokS": "251.8",
+      "chars": 145
+    },
+    {
+      "id": "B1",
+      "tokS": "254.9",
+      "chars": 945
+    },
+    {
+      "id": "B2",
+      "tokS": "256.3",
+      "chars": 709
+    },
+    {
+      "id": "C1",
+      "tokS": "258.1",
+      "chars": 2077
+    },
+    {
+      "id": "C2",
+      "tokS": "224.4",
+      "chars": 45
+    }
+  ]
+}

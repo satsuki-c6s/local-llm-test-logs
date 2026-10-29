@@ -1,0 +1,61 @@
+{
+  "model": "Dory1.0-4B Q5_K_M loops2",
+  "runtime": "llama.cpp (dory-q5_k_m.gguf)",
+  "ftype": "Q5_K - Medium",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-10-18T02:34:06.797Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "30.8",
+      "chars": 2599,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "17.2",
+      "chars": 162,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "31.1",
+      "chars": 1363,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "27.3",
+      "chars": 362,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "31.8",
+      "chars": 2200,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "10.5",
+      "chars": 40,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}
