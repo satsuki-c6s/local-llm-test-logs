@@ -12,7 +12,9 @@
 | モデル / Model | 実行環境 / Environment | digest | 測定日 / Measured on | 6問平均 tok/s / Mean tok/s over 6 tasks | レポート / Report |
 |---|---|---|---|---|---|
 | `apodex-1.1-mini:latest` | Ollama 単機 / single machine | `5e4e1690264b` | 2026-08-28 | 233.5 | [REPORT](./apodex-11-mini/REPORT.md) |
+| `arete-27b-1119:Q4_K_M` | Ollama 単機 / single machine | `572611acb178` | 2026-11-18 | 71.8 | [REPORT](./arete-27b-1119/REPORT.md) |
 | `hf.co/prism-ml/Bonsai-27B-gguf:Q1_0` | Ollama 単機 / single machine | `b5556075df5e` | 2026-07-27 | 145.5 | [REPORT](./bonsai-27b/REPORT.md) |
+| `daisyrose-27b-1125:Q4_K_M` | Ollama 単機 / single machine | `785b3377c427` | 2026-11-25 | 79.4 | [REPORT](./daisyrose-27b-1125/REPORT.md) |
 | `gemma3:12b` | Ollama 単機 / single machine | `f4031aab637d` | 2026-07-30 | 121.7 | [REPORT](./gemma3-12b/REPORT.md) |
 | `gemma3:1b` | Ollama 単機 / single machine | `8648f39daa8f` | 2026-07-31 | 307.6 | [REPORT](./gemma3-1b/REPORT.md) |
 | `gemma3:27b` | Ollama 単機 / single machine | `a418f5838eaf` | 2026-07-30 | 70.1 | [REPORT](./gemma3-27b/REPORT.md) |
@@ -27,6 +29,8 @@
 | `hf.co/unsloth/GLM-4.7-Flash-GGUF:Q4_K_M` | Ollama 単機 / single machine | `ae19295826a5` | 2026-07-27 | 197.8 | [REPORT](./glm-4.7-flash/REPORT.md) |
 | `gpt-oss:20b` | Ollama 単機 / single machine | `17052f91a42e` | 2026-07-27 | 222.4 | [REPORT](./gpt-oss-20b/REPORT.md) |
 | `hf.co/bloomer010/Ling-3.0-tiny-GGUF:Q4_K_M` | Ollama 単機 / single machine | `331a3257d548` | 2026-08-22 | 305.3 | [REPORT](./ling30-tiny/REPORT.md) |
+| `medgemma2:26b` | Ollama 単機 / single machine | `7c9577954411` | 2026-12-04 | 219.3 | [REPORT](./medgemma2-26b-1204/REPORT.md) |
+| `medgemma2:e4b` | Ollama 単機 / single machine | `a08adf230cf2` | 2026-12-04 | 210.1 | [REPORT](./medgemma2-e4b-1204/REPORT.md) |
 | `mimo-v26-distill-9b` | Ollama 単機 / single machine | `unknown` | 2026-09-22 | 196.3 | [REPORT](./mimo-v26-distill-9b/REPORT.md) |
 | `mimo-v26-distill-9b-bf16` | Ollama 単機 / single machine | `unknown` | 2026-09-22 | 90.0 | [REPORT](./mimo-v26-distill-9b-bf16/REPORT.md) |
 | `minicpm5-2b:latest` | Ollama 単機 / single machine | `08d94d8e69c9` | 2026-09-14 | 376.4 | [REPORT](./minicpm5-2b/REPORT.md) |
@@ -68,10 +72,16 @@
 | `hf.co/empero-ai/Qwen3.8-4B-Distill-GGUF:Q4_K_M` | Ollama 単機 / single machine | `56c1b4004458` | 2026-08-23 | 263.6 | [REPORT](./qwen38-4b-distill/REPORT.md) |
 | `hf.co/empero-ai/Qwen3.8-9B-Distill-GGUF:Q4_K_M` | Ollama 単機 / single machine | `9ce406b4f20e` | 2026-08-22 | 196.3 | [REPORT](./qwen38-9b-distill/REPORT.md) |
 | `qwen38-whittle-moe-27b` | Ollama 単機 / single machine | `44d7b48ebc08` | 2026-09-01 | 87.1 | [REPORT](./qwen38-whittle-moe-27b/REPORT.md) |
+| `qwen4:35b-a3b` | Ollama 単機 / single machine | `2590105c1e3f` | 2026-12-04 | 168.8 | [REPORT](./qwen4-35b-a3b-1204/REPORT.md) |
+| `qwythos-27b-1101:Q4_K_M` | Ollama 単機 / single machine | `6dbcb76bb171` | 2026-11-01 | 73.7 | [REPORT](./qwythos-27b-1101/REPORT.md) |
+| `qwythos-9b:Q4_K_M` | Ollama 単機 / single machine | `05da43f7a213` | 2026-11-01 | 201.4 | [REPORT](./qwythos-9b-v1-6q-1101/REPORT.md) |
+| `qwythos-9b-v2-1101:Q4_K_M` | Ollama 単機 / single machine | `38408efaaf2b` | 2026-11-01 | 197.8 | [REPORT](./qwythos-9b-v2-1101/REPORT.md) |
 | `hf.co/mmnga/sarashina2.2-0.5b-instruct-v0.1-gguf:Q4_K_M` | Ollama 単機 / single machine ⚠ 条件差あり / differing conditions | `ee215dc96c54` | 2026-08-03 | 622.5 | [REPORT](./sarashina2.2-0.5b/REPORT.md) |
 | `hf.co/mmnga/sarashina2.2-1b-instruct-v0.1-gguf:Q4_K_M` | Ollama 単機 / single machine ⚠ 条件差あり / differing conditions | `3e7f8ed6d72b` | 2026-08-03 | 527.2 | [REPORT](./sarashina2.2-1b/REPORT.md) |
 | `hf.co/mmnga/sarashina2.2-3b-instruct-v0.1-gguf:Q4_K_M` | Ollama 単機 / single machine | `4f06c3a02d13` | 2026-07-27 | 130.8 | [REPORT](./sarashina2.2-3b/REPORT.md) |
 | `spark-x26-4b:q4km` | Ollama 単機 / single machine | `5a3aefe95535` | 2026-10-23 | 219.5 | [REPORT](./spark-x26-4b/REPORT.md) |
+| `bonsai25-27b-1125:Q2_0` | Ollama 単機 / single machine | `19b394ce7285` | 2026-11-25 | 120.6 | [REPORT](./ternary-bonsai-25-27b-1125/REPORT.md) |
+| `aion-1.0-instruct-2.3b-Q4_K_M` | `llama.cpp (/models/Aion-1.0-Instruct-2.3B-Q4_K_M.gguf)` | — | 2026-11-25 | 277.4 | [REPORT](./aion-1.0-instruct-2.3b-1125/REPORT.md) |
 | `Clover-35B-A3B-Preview-Q4_K_M` | `llama.cpp (/gguf/Clover-35B-A3B-Preview-Q4_K_M.gguf)` | — | 2026-10-29 | 52.7 | [REPORT](./clover-35b-a3b/REPORT.md) |
 | `diffusiongemma` | `vllm 0.22.1rc1.dev357+g74b5964f0` ⚠ 条件差あり / differing conditions | — | 2026-07-28 | 400.3 | [REPORT](./diffusiongemma-26b/REPORT.md) |
 | `Dory1.0-4B Q5_K_M loops1` | `llama.cpp (dory-q5_k_m.gguf)` | — | 2026-10-18 | 39.3 | [REPORT](./dory-4b-l1/REPORT.md) |
@@ -93,16 +103,25 @@
 | `granite-switch-4.1-30b-Q4_K_M` | `llama.cpp (granite-switch-4.1-30b-Q4_K_M.gguf)` | — | 2026-10-18 | 36.9 | [REPORT](./granite-switch-4.1-30b/REPORT.md) |
 | `K2-Horizon-MoVA-36B-A4B-Q4_K_M` | `llama.cpp (<models>/K2-Horizon-MoVA-36B-A4B-Q4_K_M.gguf)` | — | 2026-09-07 | 110.4 | [REPORT](./k2-horizon-mova-36b-a4b/REPORT.md) |
 | `Kolibri-1` | `llama.cpp (/models/Kolibri-1-Q4_K_M.gguf)` | — | 2026-10-06 | 16.2 | [REPORT](./kolibri-1/REPORT.md) |
+| `KORMo-Web-11B` | `vllm 0.34.0` | — | 2026-11-19 | 70.5 | [REPORT](./kormo-web-11b-1119/REPORT.md) |
 | `LFM3-1.7B-Q4_K_M` | `llama.cpp (LFM3-1.7B-Q4_K_M.gguf)` | — | 2026-10-28 | 403.1 | [REPORT](./lfm3-1.7b/REPORT.md) |
 | `llm-jp-4-33b-thinking` | `llama.cpp (/models/sha256-12c23619261c824f88facec565a4b6750d2b0872db7e57f6289ad677822e00dd)` | — | 2026-08-21 | 63.5 | [REPORT](./llmjp4-33b-thinking-llamacpp/REPORT.md) |
 | `llm-jp-4.1-33b-thinking` | `llama.cpp (/models/llm-jp-4.1-33b-thinking-Q4_K_M.gguf)` | — | 2026-09-29 | 60.7 | [REPORT](./llmjp41-33b-thinking-llamacpp/REPORT.md) |
+| `luceloop-26b-fast-iq4nl` | `llama.cpp (/w/LuceLoop-26B-Fast-IQ4_NL.gguf)` | — | 2026-11-30 | 112.9 | [REPORT](./luceloop-26b-fast-iq4nl-1130/REPORT.md) |
+| `Lyra-326M-Instruct` | `vllm lyra-chatpy-shim (HF chat.py 8ba2e212・PyTorch 2.14.0+cu130)` | — | 2026-12-03 | 57.1 | [REPORT](./lyra-326m-instruct-1204/REPORT.md) |
+| `Maxwell-V1-Flash-AD-Q4_K-IQ4_XS` | `llama.cpp (/models/Maxwell-V1-Flash-AD-Q4_K-IQ4_XS.gguf)` | — | 2026-11-18 | 111.7 | [REPORT](./maxwell-v1-flash-1119/REPORT.md) |
 | `muse-glimmer-30B` | `llama.cpp (muse-glimmer-30B-kquant-17gb.gguf)` | — | 2026-08-11 | 71.4 | [REPORT](./muse-glimmer-30b/REPORT.md) |
+| `OrbitLM-1.8B-Thinking` | `vllm 0.34.0` | — | 2026-11-30 | 84.1 | [REPORT](./orbitlm-1.8b-thinking-1130/REPORT.md) |
+| `phi4-reasoning-1101` | `llama.cpp (sha256-89f38c5f78de6092c203b63dd62ff1285276a6f8ee140dd1eb2f6e196a631f40)` | — | 2026-11-01 | 123.2 | [REPORT](./phi-4-reasoning-14b-card/REPORT.md) |
+| `llm.asm` | `llama.cpp (/models/qwen3-0.6b-q8_0-s40960.asmbin)` | — | 2026-11-27 | 27.3 | [REPORT](./qwen3-0.6b-llmasm-cpu-1127/REPORT.md) |
 | `escha-qwen38-27b-w2` | `escha-sglang` | — | 2026-08-24 | 73.2 | [REPORT](./qwen38-27b-escha-w2/REPORT.md) |
 | `Qwen3.8-Flash-Next-UD-IQ1_M` | `llama.cpp RPC (5 nodes)` | — | 2026-08-27 | 2.7 | [REPORT](./qwen38-flash-next-iq1m-cluster-nothink/REPORT.md) |
 | `Qwen3.8-Flash-Next-UD-IQ1_M` | `llama.cpp-rpc` ⚠ 条件差あり / differing conditions | — | 2026-08-27 | 19.2 | [REPORT](./qwen38-flash-next-iq1m-single212/REPORT.md) |
+| `Raon-1-mini` | `llama.cpp (/models/raon-1-mini-Q4_K_M.gguf)` | — | 2026-11-25 | 142.0 | [REPORT](./raon-1-mini-1125/REPORT.md) |
 | `Raon-1-mini-preview` | `llama.cpp (raon-1-mini-preview-Q4_K_M.gguf)` | — | 2026-10-22 | 151.6 | [REPORT](./raon-1-mini-preview/REPORT.md) |
 | `Raon-1-mini-preview` | `llama.cpp (raon-1-mini-preview-Q4_K_M.gguf)` | — | 2026-10-22 | 153.5 | [REPORT](./raon-1-mini-preview-r-think/REPORT.md) |
 | `ternary-bonsai-2-27b-pq2` | `llama.cpp (../bonsai2-PQ2_0.gguf)` | — | 2026-09-24 | 112.3 | [REPORT](./ternary-bonsai-2-27b/REPORT.md) |
+| `openset-llm` | `llama.cpp (model.gguf)` | — | 2026-11-26 | 12.6 | [REPORT](./ternary-bonsai-2-27b-openset-cpu-1126/REPORT.md) |
 | `ternary-bonsai-2-9b-pq2` | `llama.cpp (Ternary-Bonsai-2-9B-PQ2_0.gguf)` | — | 2026-10-16 | 260.0 | [REPORT](./ternary-bonsai-2-9b/REPORT.md) |
 | `ternary-bonsai-2-9b-ptq1` | `llama.cpp (Ternary-Bonsai-2-9B-PTQ1_0.gguf)` | — | 2026-10-16 | 282.7 | [REPORT](./ternary-bonsai-2-9b-ptq1_0/REPORT.md) |
 | `DeepSeek-V4-Flash-0731-UD-IQ1_S` | `llama.cpp RPC (5 nodes)` ⚠ 条件差あり / differing conditions | — | 2026-08-27 | 5.6 | [REPORT](./v4flash-iq1s-cluster/REPORT.md) |
@@ -181,6 +200,7 @@ Runs blocked by runtime incompatibility. **These are not model results, so they 
 |---|---|---|
 | `dory-4b-r-think` | 出力0文字の問題が 1 件あり、その tok/s は割り算で生まれた無効値です (実測値ではありません) | [REPORT](./dory-4b-r-think/REPORT.md) |
 | `flashnext-exl3-c4-on` | 出力0文字の問題が 1 件あり、その tok/s は割り算で生まれた無効値です (実測値ではありません) | [REPORT](./flashnext-exl3-c4-on/REPORT.md) |
+| `inkling-2-mini-iq4nl-ref-1130` | 出力0文字の問題が 1 件あり、その tok/s は割り算で生まれた無効値です (実測値ではありません) | [REPORT](./inkling-2-mini-iq4nl-ref-1130/REPORT.md) |
 | `lfm25-24b-a2b` | 出力0文字の問題が 1 件あり、その tok/s は割り算で生まれた無効値です (実測値ではありません) | [REPORT](./lfm25-24b-a2b/REPORT.md) |
 | `lfm25-24b-a2b-qad-q4_0` | 出力0文字の問題が 1 件あり、その tok/s は割り算で生まれた無効値です (実測値ではありません) | [REPORT](./lfm25-24b-a2b-qad-q4_0/REPORT.md) |
 | `llm-jp-4-8b` | Ollama 0.32.4 で全問0文字 (即EOS)。非公式GGUF・公式GGUFの2系統で再現 | [REPORT](./llm-jp-4-8b/REPORT.md) |
