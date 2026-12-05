@@ -1,0 +1,24 @@
+ブラウザで動くカンバンボードアプリを、外部ライブラリやCDNを使わず、単一のHTMLファイル1つだけで作ってください。判定を機械で行うため、以下の id / class / data 属性は指定どおりに使ってください。要件は20個です。
+
+(1) #board の中に4つの列 .column を置き、data-status 属性をそれぞれ "todo" "doing" "review" "done" にする。各列に見出し .column-title を表示する
+(2) テキスト入力 #new-card-input と追加ボタン #add-card-btn でカードを追加できる。カードは .card 要素で、一意の data-id を持ち、追加先は todo 列
+(3) カードの本文は .card-title に表示する。#new-card-input で Enter キーを押しても追加できる
+(4) 各カードに .move-right と .move-left ボタンがあり、隣の列へ移動できる (端では何もしない)
+(5) 各カードに .delete-btn があり、押すとそのカードが消える (confirm ダイアログは使わない)
+(6) .card-title をダブルクリックすると、その場に input が出て内容を編集でき、Enter で確定する
+(7) 各列の .column-count に、その列のカード枚数を数字で表示する
+(8) #search-input に文字を入れると、本文に一致しないカードは .hidden クラスが付いて非表示になる
+(9) 全カードは localStorage のキー "kanban-cards" に保存され、リロードしても残る
+(10) 追加時に優先度を #new-card-priority (select、値は low / medium / high) で選べる。カードは data-priority 属性と .priority-badge 表示を持つ
+(11) 追加時に期限を #new-card-due (input type="date") で指定できる。カードは .due-date に期限を表示し、期限が今日より前なら .overdue クラスが付く
+(12) #sort-priority-btn を押すと、各列のカードが high → medium → low の順に並び替わる
+(13) #theme-toggle を押すと body に .dark クラスが付いたり外れたりしてダークモードになる
+(14) #export-btn を押すと、全カードの JSON 文字列が textarea #export-output に書き出される
+(15) textarea #import-input に JSON を貼って #import-btn を押すと、その内容で全カードが置き換わる
+(16) #undo-btn を押すと、直前の操作 (追加・削除・移動のいずれか) を1回だけ取り消せる
+(17) doing 列のカードが3枚を超えると、その列 .column[data-status="doing"] に .wip-exceeded クラスが付く
+(18) #archive-done-btn を押すと、done 列のカードがすべて削除される
+(19) #total-count に全カードの総枚数を数字で表示する
+(20) カードが1枚も無い列には .empty-state 要素 (「カードがありません」等) を表示する
+
+見た目は自由ですが、すべての要件をこの1ファイルで満たしてください。コードはHTMLファイル全文を1つのコードブロックで出力してください。

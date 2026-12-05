@@ -1,0 +1,20 @@
+{
+  "variant": "V2",
+  "set": "120k",
+  "injectedFile": "lib/loader.js",
+  "promptTokens": 120829,
+  "completionTokens": 8192,
+  "reasoningTokens": null,
+  "finish": "length",
+  "wallSec": 415.2,
+  "applied": false,
+  "applyErr": "",
+  "passing": 0,
+  "failing": -1,
+  "changedFiles": [],
+  "verdict": "×(思考切れ・本文なし)",
+  "ranAt": "2026-08-25T04:52:57.257Z",
+  "contentMatch": false,
+  "pathHadRepoPrefix": false,
+  "rejudgedAt": "2026-08-25T06:06:47.376Z"
+}

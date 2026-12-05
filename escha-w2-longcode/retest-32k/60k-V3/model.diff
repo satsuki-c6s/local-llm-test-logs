@@ -1,0 +1,7 @@
+--- a/js-yaml4/lib/type/int.js
++++ b/js-yaml4/lib/type/int.js
+@@ -14,7 +14,7 @@
+ function isOctCode(c) {
+-  return ((0x30/* 0 */ <= c) && (c <= 0x36/* 6 */));
++  return ((0x30/* 0 */ <= c) && (c <= 0x37/* 7 */));
+ }

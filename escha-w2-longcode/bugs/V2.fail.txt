@@ -1,0 +1,40 @@
+  3 failing
+
+  1) Properties
+       Load from dumped should be the original object:
+     Property failed after 4 tests
+{ seed: 1721530427, path: "3:2:1:10:4:2:2:4:4:4:4:4:4:4", endOnFailure: true }
+Counterexample: [{"\udc89":false},{"skipInvalid":false,"sortKeys":false,"noRefs":false,"noCompatMode":false,"condenseFlow":false,"indent":1,"flowLevel":0,"styles":{"!!null":"lowercase","!!int":"decimal","!!bool":"lowercase","!!float":"lowercase"}}]
+Shrunk 13 time(s)
+Got error: YAMLException: expected hexadecimal character (1:8)
+
+ 1 | {"\uDC89": false}
+------------^
+
+Stack trace: YAMLException: expected hexadecimal character (1:8)
+
+ 1 | {"\uDC89": false}
+------------^
+    at generateError (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:183:10)
+    at throwError (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:187:9)
+    at readDoubleQuotedScalar (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:675:13)
+    at composeNode (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:1447:13)
+    at readFlowCollection (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:780:5)
+    at composeNode (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:1442:11)
+    at readBlockMapping (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:1104:12)
+    at composeNode (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:1441:12)
+    at readDocument (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:1625:3)
+    at loadDocuments (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:1688:5)
+    at Object.load (<repo>\scratchpad\longcode\js-yaml4\lib\loader.js:1714:19)
+    at <repo>\scratchpad\longcode\js-yaml4\test\25-dumper-fuzzy.js:44:37
+    at Property.predicate (<repo>\scratchpad\longcode\js-yaml4\node_modules\fast-check\lib\check\property\Property.generated.js:14:291)
+    at Property.run (<repo>\scratchpad\longcode\js-yaml4\node_modules\fast-check\lib\check\property\Property.generic.js:41:33)
+    at runIt (<repo>\scratchpad\longcode\js-yaml4\node_modules\fast-check\lib\check\runner\Runner.js:16:30)
+    at check (<repo>\scratchpad\longcode\js-yaml4\node_modules\fast-check\lib\check\runner\Runner.js:63:11)
+    at Object.assert (<repo>\scratchpad\longcode\js-yaml4\node_modules\fast-check\lib\check\runner\Runner.js:67:17)
+    at Context.<anonymous> (<repo>\scratchpad\longcode\js-yaml4\test\25-dumper-fuzzy.js:38:8)
+    at callFn (<repo>\scratchpad\longcode\js-yaml4\node_modules\mocha\lib\runnable.js:366:21)
+    at Runnable.run (<repo>\scratchpad\longcode\js-yaml4\node_modules\mocha\lib\runnable.js:354:5)
+    at Runner.runTest (<repo>\scratchpad\longcode\js-yaml4\node_modules\mocha\lib\runner.js:677:10)
+    at <repo>\scratchpad\longcode\js-yaml4\node_modules\mocha\lib\runner.js:801:12
+    at next (<repo>\scratchpad\longcode\js-yaml4\node_modules\mocha\lib\runner.js:594:14)

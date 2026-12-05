@@ -1,0 +1,10 @@
+--- a/js-yaml4/lib/common.js
++++ b/js-yaml4/lib/common.js
+@@ -38,7 +38,7 @@ function repeat(string, count) {
+   var result = '', cycle;
+ 
+-  for (cycle = 0; cycle < count - 1; cycle += 1) {
++  for (cycle = 0; cycle < count; cycle += 1) {
+     result += string;
+   }
+ 

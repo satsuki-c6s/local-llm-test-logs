@@ -1,0 +1,13 @@
+diff --git a/lib/loader.js b/lib/loader.js
+index 39f13f5..0cb015d 100644
+--- a/lib/loader.js
++++ b/lib/loader.js
+@@ -57,7 +57,7 @@ function is_FLOW_INDICATOR(c) {
+ function fromHexCode(c) {
+   var lc;
+ 
+-  if ((0x30/* 0 */ <= c) && (c <= 0x39/* 9 */)) {
++  if ((0x30/* 0 */ <= c) && (c <= 0x38/* 8 */)) {
+     return c - 0x30;
+   }
+ 

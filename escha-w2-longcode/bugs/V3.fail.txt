@@ -1,0 +1,40 @@
+  4 failing
+
+  1) Loader
+       construct-int:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    binary: 685230,
+    canonical: 685230,
+    decimal: 685230,
+    hexadecimal: 685230,
++   octal: '0o2472256'
+-   octal: 685230
+  }
+
+      + expected - actual
+
+         "binary": 685230
+         "canonical": 685230
+         "decimal": 685230
+         "hexadecimal": 685230
+      -  "octal": "0o2472256"
+      +  "octal": 685230
+       }
+      
+      at Context.<anonymous> (test\10-loader.js:34:16)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  2) Properties
+       Load from dumped should be the original object:
+     Property failed after 14 tests
+{ seed: -564759295, path: "13:1:0:1:5:3:3:2:4:2:5:2:3:2:3:2:2:3:3:3:2:2:3:3:3:3:3:3:3:4", endOnFailure: true }
+Counterexample: [{"":[903502263]},{"skipInvalid":false,"sortKeys":false,"noRefs":false,"noCompatMode":false,"condenseFlow":false,"indent":1,"flowLevel":0,"styles":{"!!null":"lowercase","!!int":"octal","!!bool":"lowercase","!!float":"lowercase"}}]
+Shrunk 29 time(s)
+Got error: AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {

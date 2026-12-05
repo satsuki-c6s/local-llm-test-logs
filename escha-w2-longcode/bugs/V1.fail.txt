@@ -1,0 +1,40 @@
+  38 failing
+
+  1) Units
+       Scalar style dump:
+         Single- and double-quoted styles
+           escape non-printables:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '"a\\nb\\x1c"\n'
+- '"a\\nb\\x01c"\n'
+            ^
+
+      + expected - actual
+
+      -"a\nb\x1c"
+      +"a\nb\x01c"
+      
+      at Context.<anonymous> (test\units\dump-scalar-styles.js:73:14)
+      at process.processImmediate (node:internal/timers:504:21)
+
+  2) Units
+       Scalar style dump:
+         Literal style
+           preserves trailing newlines using chomping:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'a: |+\n\nb: |+\n\n\nc: |\n c\nd: |-\n d\n d\n'
+- 'a: |+\n\nb: |+\n\n\nc: |\n  c\nd: |-\n  d\n  d\n'
+
+      + expected - actual
+
+       b: |+
+       
+       
+       c: |
+      - c

@@ -1,0 +1,15 @@
+{
+  "maxTokens": 32768,
+  "finish": "stop",
+  "completionTokens": 6442,
+  "reasoningTokens": null,
+  "reasoningChars": 8820,
+  "contentChars": 12577,
+  "htmlExtracted": true,
+  "htmlClosed": true,
+  "htmlLines": 395,
+  "repeatedLineRuns": 0,
+  "wallSec": 82,
+  "tokPerSec": 78.6,
+  "ranAt": "2026-08-25T04:54:20.928Z"
+}

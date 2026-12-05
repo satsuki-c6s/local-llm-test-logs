@@ -1,0 +1,20 @@
+{
+  "variant": "V3",
+  "set": "120k",
+  "injectedFile": "lib/type/int.js",
+  "promptTokens": 120076,
+  "completionTokens": 3713,
+  "reasoningTokens": null,
+  "finish": "stop",
+  "wallSec": 228.2,
+  "applied": false,
+  "applyErr": "error: corrupt patch at line 8\n",
+  "passing": 0,
+  "failing": -1,
+  "changedFiles": [],
+  "verdict": "×(apply失敗)",
+  "ranAt": "2026-08-25T04:33:14.516Z",
+  "contentMatch": true,
+  "pathHadRepoPrefix": true,
+  "rejudgedAt": "2026-08-25T06:06:47.720Z"
+}

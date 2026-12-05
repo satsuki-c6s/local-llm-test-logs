@@ -1,0 +1,20 @@
+{
+  "variant": "V2",
+  "set": "60k",
+  "injectedFile": "lib/loader.js",
+  "promptTokens": 59548,
+  "completionTokens": 3583,
+  "reasoningTokens": null,
+  "finish": "stop",
+  "wallSec": 83.7,
+  "applied": false,
+  "applyErr": "error: corrupt patch at line 11\n",
+  "passing": 0,
+  "failing": -1,
+  "changedFiles": [],
+  "verdict": "×(apply失敗)",
+  "ranAt": "2026-08-25T05:52:52.175Z",
+  "contentMatch": true,
+  "pathHadRepoPrefix": true,
+  "rejudgedAt": "2026-08-25T06:06:50.231Z"
+}

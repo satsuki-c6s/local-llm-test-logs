@@ -1,0 +1,20 @@
+{
+  "variant": "V1",
+  "set": "120k",
+  "injectedFile": "lib/common.js",
+  "promptTokens": 119889,
+  "completionTokens": 8192,
+  "reasoningTokens": null,
+  "finish": "length",
+  "wallSec": 231.6,
+  "applied": false,
+  "applyErr": "",
+  "passing": 0,
+  "failing": -1,
+  "changedFiles": [],
+  "verdict": "×(思考切れ・本文なし)",
+  "ranAt": "2026-08-25T05:58:36.784Z",
+  "contentMatch": false,
+  "pathHadRepoPrefix": false,
+  "rejudgedAt": "2026-08-25T06:06:48.939Z"
+}

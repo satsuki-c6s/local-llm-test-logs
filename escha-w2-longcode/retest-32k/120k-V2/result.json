@@ -1,0 +1,18 @@
+{
+  "variant": "V2",
+  "set": "120k",
+  "injectedFile": "lib/loader.js",
+  "reasoningTokens": null,
+  "finish": null,
+  "wallSec": 0.2,
+  "applied": false,
+  "applyErr": "",
+  "passing": 0,
+  "failing": -1,
+  "changedFiles": [],
+  "verdict": "×(diffなし)",
+  "ranAt": "2026-08-25T06:20:13.673Z",
+  "contentMatch": false,
+  "pathHadRepoPrefix": false,
+  "rejudgedAt": "2026-08-25T06:20:23.942Z"
+}

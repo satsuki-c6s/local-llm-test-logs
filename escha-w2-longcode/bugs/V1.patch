@@ -1,0 +1,13 @@
+diff --git a/lib/common.js b/lib/common.js
+index 25ef7d8..ad43291 100644
+--- a/lib/common.js
++++ b/lib/common.js
+@@ -38,7 +38,7 @@ function extend(target, source) {
+ function repeat(string, count) {
+   var result = '', cycle;
+ 
+-  for (cycle = 0; cycle < count; cycle += 1) {
++  for (cycle = 0; cycle < count - 1; cycle += 1) {
+     result += string;
+   }
+ 

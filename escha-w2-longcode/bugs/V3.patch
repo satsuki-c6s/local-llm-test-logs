@@ -1,0 +1,13 @@
+diff --git a/lib/type/int.js b/lib/type/int.js
+index 3fe3a44..d7ce2b0 100644
+--- a/lib/type/int.js
++++ b/lib/type/int.js
+@@ -10,7 +10,7 @@ function isHexCode(c) {
+ }
+ 
+ function isOctCode(c) {
+-  return ((0x30/* 0 */ <= c) && (c <= 0x37/* 7 */));
++  return ((0x30/* 0 */ <= c) && (c <= 0x36/* 6 */));
+ }
+ 
+ function isDecCode(c) {
