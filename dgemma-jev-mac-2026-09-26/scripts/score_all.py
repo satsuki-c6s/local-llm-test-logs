@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
-PREV = Path(r"D:\ai\verify\oss-0918\openjev-verify")
+PREV = Path(r"<local>/openjev-verify")
 EVAL = PREV / "repo/benchmarks/evaluate.py"
 EVAL_EXT = PREV / "repo/benchmarks/evaluate_external.py"
 GOLD = {

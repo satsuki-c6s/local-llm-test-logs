@@ -10,7 +10,7 @@
 - 設定: README の既定値のまま (canvas 64、GPU_UTIL 0.9、自動の読み直しあり)。測定中は Ollama などほかの GPU 処理を止める
 
 ## 問題セット (前回 openjev 回で凍結したものを変更せずに使う)
-D:\ai\verify\oss-0918\openjev-verify
+<local>/openjev-verify
 - authored144 (repo/benchmarks/data/authored144.jsonl) — 前回 Qwen 版 direct = 0.813
 - wanli256 (built/wanli256.jsonl) — 前回 0.629
 - typesafe102 (built/typesafe102.jsonl) — 本物 Jev・Claude Opus 5・GPT-5.6 Sol の公開分布付き
