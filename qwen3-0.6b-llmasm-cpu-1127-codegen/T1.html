@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToDoアプリ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .task {
+      margin-bottom: 10px;
+      padding: 10px;
+      background-color: #fff;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .task input {
+      flex: 1;
+      padding: 5px;
+    }
+
+    .task button {
+      padding: 5px 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 3px;
+    }
+
+    .task .completed {
+      background-color: #f0e68c;
+    }
+
+    .task .not-completed {
+      background-color: #f8f9fa;
+    }
+
+    .task .delete {
+      background-color: #f44336;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    .task .edit {
+      background-color: #4CAF50;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    .filter {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .filter input {
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+    .filter button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 3px;
+    }
+
+    .task-count {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ToDoアプリ</h1>
+
+  <div class="task" id="taskContainer">
+    <input type="text" id="taskInput" placeholder="タスクを追加">
+    <button onclick="addTask()">追加</button>
+  </div>
+
+  <div class="filter">
+    <input type="text" id="filterInput" placeholder="未完了/完了/すべて">
+    <button onclick="filterTasks()">フィルタ</button>
+  </div>
+
+  <div class="task-count" id="taskCount">未完了タスク: 0</div>
+
+  <script>
+    let tasks = [];
+    let filterValue = '';
+    let taskCount = 0;
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const taskText = input.value.trim();
+      if (taskText === '') {
+        alert('タスクが空です');
+        return;
+      }
+
+      const task = {
+        id: Date.now(),
+        text: taskText,
+        completed: false,
+        edit: false,
+        index: tasks.length,
+      };
+
+      tasks.push(task);
+      taskCount++;
+      updateTaskCount();
+      input.value = '';
+    }
+
+    function updateTaskCount() {
+      document.getElementById('taskCount').textContent = `未完了タスク: ${taskCount}`;
+    }
+
+    function filterTasks() {
+      const filterInput = document.getElementById('filterInput');
+      filterValue = filterInput.value.toLowerCase();
+      updateTasks();
+    }
+
+    function updateTasks() {
+      const tasksContainer = document.getElementById('taskContainer');
+      tasksContainer.innerHTML = '';
+      tasks.forEach(task => {
+        const taskElement = document.createElement('div');
+        taskElement.className = 'task';
+        taskElement.innerHTML = `
+          <input type="text" value="${task.text}" placeholder="${task.text}" />
+          <button class="delete" onclick="deleteTask(${task.id})">削除</button>
+          <button class="edit" onclick="editTask(${task.id})">編集</button>
+          <span class="${task.completed ? 'completed' : 'not-completed'}"></span>
+          <span class="task-count">${task.text}</span>
+        `;
+        tasksContainer.appendChild(taskElement);
+      });
+    }
+
+    function deleteTask(id) {
+      const task = tasks.find(task => task.id === id);
+      tasks.splice(tasks.indexOf(task), 1);
+      updateTasks();
+    }
+
+    function editTask(id) {
+      const task = tasks.find(task => task.id === id);
+      task.edit = true;
+      updateTasks();
+    }
+
+    function saveTasks() {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+
+    function loadTasks() {
+      if (localStorage.getItem('tasks')) {
+        tasks = JSON.parse(localStorage.getItem('tasks'));
+      }
+    }
+
+    loadTasks();
+  </script>
+
+</body>
+</html>

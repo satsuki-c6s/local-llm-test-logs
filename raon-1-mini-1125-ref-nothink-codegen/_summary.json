@@ -1,0 +1,38 @@
+{
+  "model": "Raon-1-mini",
+  "api": "(公開用に伏せています)",
+  "runAt": "2026-11-25T15:19:39.321Z",
+  "maxTokens": 16384,
+  "condition": "frozen",
+  "optionsUsed": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 16384
+  },
+  "thinkUsed": "思考 OFF (server --reasoning off・enable_thinking false = alpha 0.1)・参考",
+  "note": "llama-server (llm-jp fork) 特別編。temperature 0.2 / top_p 0.9 / seed 42 の標準条件を送信。思考は reasoning_content 分離",
+  "results": [
+    {
+      "id": "T1",
+      "elapsedSec": 14,
+      "doneReason": "stop",
+      "tokPerSec": 121,
+      "htmlLines": 218
+    },
+    {
+      "id": "T2",
+      "elapsedSec": 10,
+      "doneReason": "stop",
+      "tokPerSec": 188,
+      "htmlLines": 215
+    },
+    {
+      "id": "T3",
+      "elapsedSec": 6,
+      "doneReason": "stop",
+      "tokPerSec": 187.2,
+      "htmlLines": 141
+    }
+  ]
+}

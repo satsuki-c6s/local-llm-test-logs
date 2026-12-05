@@ -1,0 +1,41 @@
+{
+  "model": "ccore-web-coder-4b-Q4_K_M",
+  "api": "(公開用に伏せています)",
+  "runAt": "2026-11-30T10:17:54.259Z",
+  "maxTokens": 16384,
+  "condition": "optimized",
+  "optionsUsed": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_tokens": 16384
+  },
+  "thinkUsed": "chat_template_kwargs.enable_thinking=false (判定外の参考)",
+  "note": "llama-server (llm-jp fork) 特別編。temperature 0.2 / top_p 0.9 / seed 42 の標準条件を送信。思考は reasoning_content 分離",
+  "results": [
+    {
+      "id": "T1",
+      "elapsedSec": 68,
+      "doneReason": "stop",
+      "tokPerSec": 219.6,
+      "htmlLines": 0
+    },
+    {
+      "id": "T2",
+      "elapsedSec": 61,
+      "doneReason": "stop",
+      "tokPerSec": 225.3,
+      "htmlLines": 0
+    },
+    {
+      "id": "T3",
+      "elapsedSec": 74,
+      "doneReason": "length",
+      "tokPerSec": 219.3,
+      "htmlLines": 0
+    }
+  ]
+}

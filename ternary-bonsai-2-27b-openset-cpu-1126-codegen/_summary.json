@@ -1,0 +1,38 @@
+{
+  "model": "openset-llm",
+  "api": "(公開用に伏せています)",
+  "runAt": "2026-11-26T14:52:45.724Z",
+  "maxTokens": 16384,
+  "condition": "frozen",
+  "optionsUsed": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 16384
+  },
+  "thinkUsed": "openset-llm 既定 (thinking off)",
+  "note": "llama-server (llm-jp fork) 特別編。temperature 0.2 / top_p 0.9 / seed 42 の標準条件を送信。思考は reasoning_content 分離",
+  "results": [
+    {
+      "id": "T1",
+      "elapsedSec": 147,
+      "doneReason": "stop",
+      "tokPerSec": 17.6,
+      "htmlLines": 177
+    },
+    {
+      "id": "T2",
+      "elapsedSec": 163,
+      "doneReason": "stop",
+      "tokPerSec": 17.2,
+      "htmlLines": 280
+    },
+    {
+      "id": "T3",
+      "elapsedSec": 247,
+      "doneReason": "stop",
+      "tokPerSec": 17.2,
+      "htmlLines": 343
+    }
+  ]
+}

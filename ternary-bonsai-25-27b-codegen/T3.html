@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>地球・太陽・月の軌道シミュレーター</title>
+<style>
+  body {
+    margin: 0;
+    background: #0a0a1a;
+    color: #e0e0e0;
+    font-family: "Hiragino Sans", "Meiryo", "Yu Gothic", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 16px 0 8px;
+    font-weight: normal;
+  }
+  #canvas {
+    background: radial-gradient(circle at center, #10102a 0%, #05050f 100%);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(80, 120, 255, 0.15);
+  }
+  .controls {
+    margin: 16px 0 24px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  button {
+    background: #1e2a4a;
+    color: #e0e0e0;
+    border: 1px solid #3a4a7a;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background: #2a3a6a;
+  }
+  button.active {
+    background: #3a5a9a;
+    border-color: #5a7ac0;
+  }
+  .speed-group {
+    display: flex;
+    gap: 6px;
+    border: 1px solid #3a4a7a;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .speed-group button {
+    border: none;
+    border-radius: 0;
+  }
+  #info {
+    font-size: 13px;
+    color: #8899bb;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>地球・太陽・月の軌道シミュレーター</h1>
+<canvas id="canvas" width="800" height="600"></canvas>
+
+<div class="controls">
+  <button id="toggleBtn">一時停止</button>
+  <div class="speed-group">
+    <button id="speedSlow" class="active">遅い</button>
+    <button id="speedNormal">普通</button>
+    <button id="speedFast">速い</button>
+  </div>
+</div>
+
+<div id="info">地球の公転1周の間に、月は約12回公転します（周期比 1:12）</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  const W = canvas.width;
+  const H = canvas.height;
+  const CX = W / 2;
+  const CY = H / 2;
+
+  // 軌道半径（実際の縮尺ではなく見やすい配置）
+  const EARTH_ORBIT_R = 200;   // 地球の太陽周り軌道半径
+  const MOON_ORBIT_R = 45;     // 月の地球周り軌道半径
+
+  // 天体の半径
+  const SUN_R = 28;
+  const EARTH_R = 14;
+  const MOON_R = 7;
+
+  // 周期（フレームあたりの角速度）
+  // 普通速度: 地球の公転1周 = 60秒
+  const EARTH_PERIOD = 60;     // 秒
+  const MOON_PERIOD = EARTH_PERIOD / 12; // 約5秒 → 12回/地球1周
+
+  // 速度倍率
+  const SPEEDS = { slow: 0.25, normal: 1, fast: 3 };
+  let currentSpeed = 'normal';
+  let running = true;
+  let angleEarth = 0;   // 地球の太陽周り角度
+  let angleMoon = 0;    // 月の地球周り角度
+  let lastTime = null;
+
+  // 星の背景（乱数で一度だけ生成）
+  const stars = [];
+  for (let i = 0; i < 150; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.2 + 0.3,
+      alpha: Math.random() * 0.6 + 0.2
+    });
+  }
+
+  function drawStars() {
+    for (const s of stars) {
+      ctx.globalAlpha = s.alpha;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawOrbit(radius, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([6, 6]);
+    ctx.beginPath();
+    ctx.arc(CX, CY, radius, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawSun() {
+    // 光のハロー
+    const grad = ctx.createRadialGradient(CX, CY, SUN_R * 0.5, CX, CY, SUN_R * 2.5);
+    grad.addColorStop(0, 'rgba(255, 200, 80, 0.6)');
+    grad.addColorStop(1, 'rgba(255, 200, 80, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(CX, CY, SUN_R * 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 太陽本体
+    const sunGrad = ctx.createRadialGradient(CX - 8, CY - 8, 4, CX, CY, SUN_R);
+    sunGrad.addColorStop(0, '#fff7c0');
+    sunGrad.addColorStop(0.5, '#ffd75e');
+    sunGrad.addColorStop(1, '#ff9d2e');
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(CX, CY, SUN_R, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawEarth(x, y) {
+    const grad = ctx.createRadialGradient(x - 5, y - 5, 3, x, y, EARTH_R);
+    grad.addColorStop(0, '#7ec8ff');
+    grad.addColorStop(0.6, '#2a6fd6');
+    grad.addColorStop(1, '#1a3f8f');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, EARTH_R, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawMoon(x, y) {
+    const grad = ctx.createRadialGradient(x - 2, y - 2, 1, x, y, MOON_R);
+    grad.addColorStop(0, '#f5f5f5');
+    grad.addColorStop(1, '#9a9a9a');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, MOON_R, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawLabel(text, x, y, color) {
+    ctx.fillStyle = color;
+    ctx.font = '13px "Hiragino Sans", "Meiryo", "Yu Gothic", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    drawStars();
+
+    // 軌道線
+    drawOrbit(EARTH_ORBIT_R, 'rgba(100, 160, 255, 0.5)');
+
+    // 月の軌道（地球の位置に追従）
+    const earthX = CX + Math.cos(angleEarth) * EARTH_ORBIT_R;
+    const earthY = CY + Math.sin(angleEarth) * EARTH_ORBIT_R;
+    drawOrbit(MOON_ORBIT_R, 'rgba(200, 200, 200, 0.4)');
+
+    // 天体
+    drawSun();
+    drawEarth(earthX, earthY);
+
+    const moonX = earthX + Math.cos(angleMoon) * MOON_ORBIT_R;
+    const moonY = earthY + Math.sin(angleMoon) * MOON_ORBIT_R;
+    drawMoon(moonX, moonY);
+
+    // ラベル
+    drawLabel('太陽', CX, CY - SUN_R - 14, '#ffd75e');
+    drawLabel('地球', earthX, earthY - EARTH_R - 12, '#7ec8ff');
+    drawLabel('月', moonX, moonY - MOON_R - 10, '#d0d0d0');
+  }
+
+  function animate(time) {
+    if (lastTime === null) lastTime = time;
+    const dt = (time - lastTime) / 1000; // 秒
+    lastTime = time;
+
+    if (running) {
+      const speed = SPEEDS[currentSpeed];
+      angleEarth += (dt * speed) * (2 * Math.PI / EARTH_PERIOD);
+      angleMoon += (dt * speed) * (2 * Math.PI / MOON_PERIOD);
+    }
+
+    draw();
+    requestAnimationFrame(animate);
+  }
+
+  // --- コントロール ---
+  const toggleBtn = document.getElementById('toggleBtn');
+  const speedButtons = {
+    slow: document.getElementById('speedSlow'),
+    normal: document.getElementById('speedNormal'),
+    fast: document.getElementById('speedFast')
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    running = !running;
+    toggleBtn.textContent = running ? '一時停止' : '再開';
+    toggleBtn.classList.toggle('active', running);
+  });
+
+  for (const key of Object.keys(speedButtons)) {
+    speedButtons[key].addEventListener('click', () => {
+      currentSpeed = key;
+      for (const k of Object.keys(speedButtons)) {
+        speedButtons[k].classList.toggle('active', k === key);
+      }
+    });
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>

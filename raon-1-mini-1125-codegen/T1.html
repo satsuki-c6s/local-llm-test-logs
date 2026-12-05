@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ブラウザToDoアプリ</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      color: #222;
+      background: #fff;
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    #incompleteCount {
+      margin: 1rem 0;
+      font-weight: bold;
+    }
+
+    #addForm {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #taskInput {
+      flex: 1;
+      min-width: 0;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 0.5rem 0.9rem;
+      font-size: 1rem;
+      border: 1px solid #888;
+      border-radius: 4px;
+      background: #f5f5f5;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e9e9e9;
+    }
+
+    #filters {
+      margin-bottom: 1rem;
+    }
+
+    #filters button {
+      margin-right: 0.25rem;
+    }
+
+    #filters button.active {
+      background: #ccc;
+      font-weight: bold;
+    }
+
+    ul#taskList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .task:last-child {
+      border-bottom: none;
+    }
+
+    .task.completed .task-text {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    .task-text {
+      flex: 1;
+      cursor: text;
+      user-select: none;
+      word-break: break-word;
+    }
+
+    .task-edit-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.25rem;
+      font-size: 1rem;
+      border: 1px solid #888;
+      border-radius: 4px;
+    }
+
+    .task button {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>ToDo</h1>
+
+  <div id="incompleteCount">未完了: 0件</div>
+
+  <form id="addForm">
+    <input type="text" id="taskInput" placeholder="新しいタスクを入力" autocomplete="off" required>
+    <button type="submit">追加</button>
+  </form>
+
+  <div id="filters">
+    <button type="button" data-filter="all">すべて</button>
+    <button type="button" data-filter="active">未完了</button>
+    <button type="button" data-filter="done">完了</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'browser-todo-single-file-v1';
+
+      let currentFilter = 'all';
+      let tasks = [];
+
+      const form = document.getElementById('addForm');
+      const input = document.getElementById('taskInput');
+      const list = document.getElementById('taskList');
+      const countEl = document.getElementById('incompleteCount');
+      const filterButtons = document.querySelectorAll('#filters button');
+
+      function loadTasks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+
+          return parsed
+            .map((task, index) => ({
+              id: typeof task.id === 'string' && task.id ? task.id : 'task-' + Date.now() + '-' + index,
+              text: typeof task.text === 'string' ? task.text : '',
+              done: !!task.done
+            }))
+            .filter(task => task.text.trim() !== '');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (e) {
+          // localStorage が使えない環境では無視する
+        }
+      }
+
+      function makeId() {
+        return 'task-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+
+      function render() {
+        list.innerHTML = '';
+
+        const filteredTasks = tasks.filter(task => {
+          if (currentFilter === 'all') return true;
+          if (currentFilter === 'active') return !task.done;
+          return task.done;
+        });
+
+        filteredTasks.forEach(task => {
+          const li = document.createElement('li');
+          li.className = 'task' + (task.done ? ' completed' : '');
+          li.dataset.id = task.id;
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = task.done;
+          checkbox.setAttribute('aria-label', '完了状態を切り替え');
+          checkbox.addEventListener('change', () => {
+            toggleTask(task.id, checkbox.checked);
+          });
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'task-text';
+          textSpan.textContent = task.text;
+          textSpan.title = 'ダブルクリックで編集';
+          textSpan.addEventListener('dblclick', () => {
+            startEdit(li, task, textSpan);
+          });
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.textContent = '削除';
+          deleteBtn.addEventListener('click', () => {
+            deleteTask(task.id);
+          });
+
+          li.appendChild(checkbox);
+          li.appendChild(textSpan);
+          li.appendChild(deleteBtn);
+
+          list.appendChild(li);
+        });
+
+        updateIncompleteCount();
+        updateFilterButtons();
+      }
+
+      function updateIncompleteCount() {
+        const activeCount = tasks.filter(task => !task.done).length;
+        countEl.textContent = '未完了: ' + activeCount + '件';
+      }
+
+      function updateFilterButtons() {
+        filterButtons.forEach(button => {
+          button.classList.toggle('active', button.dataset.filter === currentFilter);
+        });
+      }
+
+      function setFilter(filter) {
+        currentFilter = filter;
+        render();
+      }
+
+      function addTask(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return;
+
+        tasks.push({
+          id: makeId(),
+          text: trimmed,
+          done: false
+        });
+
+        saveTasks();
+        input.value = '';
+        input.focus();
+        render();
+      }
+
+      function toggleTask(id, done) {
+        const task = tasks.find(task => task.id === id);
+        if (!task) return;
+
+        task.done = !!done;
+        saveTasks();
+        render();
+      }
+
+      function deleteTask(id) {
+        tasks = tasks.filter(task => task.id !== id);
+        saveTasks();
+        render();
+      }
+
+      function startEdit(li, task, textSpan) {
+        if (textSpan.classList.contains('editing')) return;
+
+        const editInput = document.createElement('input');
+        editInput.type = 'text';
+        editInput.className = 'task-edit-input';
+        editInput.value = task.text;
+        editInput.setAttribute('aria-label', 'タスク内容を編集');
+
+        textSpan.replaceWith(editInput);
+        editInput.focus();
+        editInput.select();
+
+        let finished = false;
+
+        function finish(shouldSave) {
+          if (finished) return;
+          finished = true;
+
+          const value = editInput.value.trim();
+
+          if (shouldSave && value) {
+            task.text = value;
+            saveTasks();
+            render();
+          } else {
+            render();
+          }
+        }
+
+        editInput.addEventListener('blur', () => {
+          finish(true);
+        });
+
+        editInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            finish(true);
+          } else if (event.key === 'Escape') {
+            event.preventDefault();
+            finish(false);
+          }
+        });
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        addTask(input.value);
+      });
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          setFilter(button.dataset.filter);
+        });
+      });
+
+      tasks = loadTasks();
+      render();
+    })();
+  </script>
+</body>
+</html>

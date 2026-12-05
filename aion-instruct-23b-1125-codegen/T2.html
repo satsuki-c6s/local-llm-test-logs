@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ブロック崩しゲーム</title>
+    <style>
+        body {
+            margin: 0;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+        }
+        canvas {
+            border: 2px solid #333;
+            margin: 20px 0;
+        }
+        #score {
+            font-size: 24px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="score">0</div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreEl = document.getElementById('score');
+
+        // ブロックの配置（例：5段目）
+        const blocks = [
+            { x: 50, y: 50, w: 100, h: 100 },
+            { x: 150, y: 50, w: 100, h: 100 },
+            { x: 250, y: 50, w: 100, h: 100 },
+            { x: 350, y: 50, w: 100, h: 100 },
+            { x: 450, y: 50, w: 100, h: 100 }
+        ];
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#222';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < blocks.length; i++) {
+                ctx.fillStyle = blocks[i].color;
+                ctx.fillRect(blocks[i].x, blocks[i].y, blocks[i].w, blocks[i].h);
+            }
+
+            // スコア表示
+            scoreEl.textContent = `スコア: ${blocks.length}`;
+        }
+
+        function update() {
+            ctx.fillStyle = '#333';
+            ctx.font = '16px Arial';
+            ctx.fillText(`スコア: ${blocks.length}`, 10, 20);
+        }
+
+        function movePaddle() {
+            const paddle = document.getElementById('paddle');
+            if (paddle) {
+                const dx = (event.keyCode - 65) * 2; // 'a' = -2, 'd' = +2
+                paddle.style.left = paddle.style.left + dx + 'px';
+            }
+        }
+
+        function handleCollision() {
+            const ball = document.getElementById('ball');
+            if (ball) {
+                for (let i = 0; i < blocks.length; i++) {
+                    if (ball.x + ball.w > blocks[i].x && 
+                        ball.x < blocks[i].x + blocks[i].w && 
+                        ball.y + ball.h > blocks[i].y && 
+                        ball.y < blocks[i].y + blocks[i].h) {
+                        ctx.fillStyle = '#ff0000';
+                        ctx.fillRect(ball.x, ball.y, ball.w, ball.h);
+                        ball.x = blocks[i].x + blocks[i].w;
+                        ball.y = blocks[i].y;
+                        break;
+                    }
+                }
+            }
+        }
+
+        function reset() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#222';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            scoreEl.textContent = '0';
+            ball.x = 300;
+            ball.y = 300;
+            ball.vx = 3;
+            ball.vy = 3;
+            blocks = [
+                { x: 50, y: 50, w: 100, h: 100 },
+                { x: 150, y: 50, w: 100, h: 100 },
+                { x: 250, y: 50, w: 100, h: 100 },
+                { x: 350, y: 50, w: 100, h: 100 },
+                { x: 450, y: 50, w: 100, h: 100 }
+            ];
+        }
+
+        // 初期設定
+        reset();
+
+        // ゲームループ
+        function gameLoop() {
+            update();
+            movePaddle();
+            handleCollision();
+            requestAnimationFrame(gameLoop);
+        }
+
+        gameLoop();
+    </script>
+</body>
+</html>

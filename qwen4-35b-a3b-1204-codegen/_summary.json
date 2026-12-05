@@ -1,0 +1,33 @@
+{
+  "model": "qwen4:35b-a3b",
+  "runAt": "2026-12-04T12:54:04.380Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 13,
+      "doneReason": "stop",
+      "tokPerSec": 217.7,
+      "evalCount": 2772,
+      "htmlExtracted": true,
+      "htmlLines": 332
+    },
+    {
+      "id": "T2",
+      "seconds": 12,
+      "doneReason": "stop",
+      "tokPerSec": 217.1,
+      "evalCount": 2632,
+      "htmlExtracted": true,
+      "htmlLines": 250
+    },
+    {
+      "id": "T3",
+      "seconds": 13,
+      "doneReason": "stop",
+      "tokPerSec": 220,
+      "evalCount": 2800,
+      "htmlExtracted": true,
+      "htmlLines": 256
+    }
+  ]
+}

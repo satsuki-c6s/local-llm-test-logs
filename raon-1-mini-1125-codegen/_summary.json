@@ -1,0 +1,38 @@
+{
+  "model": "Raon-1-mini",
+  "api": "(公開用に伏せています)",
+  "runAt": "2026-11-25T15:11:58.337Z",
+  "maxTokens": 16384,
+  "condition": "frozen",
+  "optionsUsed": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 16384
+  },
+  "thinkUsed": "思考 ON・段は要求で送らない = GGUF の既定 high (alpha 0.05)・server --reasoning on",
+  "note": "llama-server (llm-jp fork) 特別編。temperature 0.2 / top_p 0.9 / seed 42 の標準条件を送信。思考は reasoning_content 分離",
+  "results": [
+    {
+      "id": "T1",
+      "elapsedSec": 29,
+      "doneReason": "stop",
+      "tokPerSec": 180.8,
+      "htmlLines": 336
+    },
+    {
+      "id": "T2",
+      "elapsedSec": 95,
+      "doneReason": "length",
+      "tokPerSec": 173.3,
+      "htmlLines": 0
+    },
+    {
+      "id": "T3",
+      "elapsedSec": 49,
+      "doneReason": "stop",
+      "tokPerSec": 173.4,
+      "htmlLines": 227
+    }
+  ]
+}

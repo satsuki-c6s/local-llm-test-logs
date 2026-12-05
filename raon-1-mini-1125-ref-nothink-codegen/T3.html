@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>地球・太陽・月 軌道シミュレーター</title>
+<style>
+  body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    background: #000;
+    border: 1px solid #555;
+    margin-top: 10px;
+  }
+  .controls {
+    margin: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  button {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<canvas id="sim" width="800" height="800"></canvas>
+<div class="controls">
+  <button id="toggle">一時停止</button>
+  <label>
+    速度:
+    <select id="speed">
+      <option value="0.002">遅い</option>
+      <option value="0.005" selected>普通</option>
+      <option value="0.01">速い</option>
+    </select>
+  </label>
+</div>
+
+<script>
+const canvas = document.getElementById('sim');
+const ctx = canvas.getContext('2d');
+const toggleButton = document.getElementById('toggle');
+const speedSelect = document.getElementById('speed');
+
+let running = true;
+let speed = parseFloat(speedSelect.value);
+
+toggleButton.addEventListener('click', () => {
+  running = !running;
+  toggleButton.textContent = running ? '一時停止' : '再開';
+});
+
+speedSelect.addEventListener('change', () => {
+  speed = parseFloat(speedSelect.value);
+});
+
+// 座標系の中心
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
+
+// 見やすい縮尺（実際の縮尺ではありません）
+const earthOrbitRadius = 220;
+const moonOrbitRadius = 40;
+
+// 角度（ラジアン）
+let earthAngle = 0;
+let moonAngle = 0;
+
+// 地球1周に対する月の公転回数（約12回）
+const moonPerEarthOrbit = 12;
+
+function drawOrbit(radius, color) {
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+
+function drawPlanet(x, y, radius, color, label) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+
+  ctx.fillStyle = '#fff';
+  ctx.font = '14px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, x, y - radius - 6);
+}
+
+function render() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // 軌道線
+  drawOrbit(earthOrbitRadius, '#555');
+  drawOrbit(moonOrbitRadius, '#333');
+
+  // 太陽
+  const sunRadius = 30;
+  drawPlanet(centerX, centerY, sunRadius, '#ffd700', '太陽');
+
+  // 地球の位置
+  const earthX = centerX + Math.cos(earthAngle) * earthOrbitRadius;
+  const earthY = centerY + Math.sin(earthAngle) * earthOrbitRadius;
+  const earthRadius = 12;
+  drawPlanet(earthX, earthY, earthRadius, '#4da6ff', '地球');
+
+  // 月の位置（地球を中心に）
+  const moonX = earthX + Math.cos(moonAngle) * moonOrbitRadius;
+  const moonY = earthY + Math.sin(moonAngle) * moonOrbitRadius;
+  const moonRadius = 5;
+  drawPlanet(moonX, moonY, moonRadius, '#cccccc', '月');
+
+  // 角度更新
+  earthAngle += speed;
+  moonAngle += speed * moonPerEarthOrbit;
+
+  // 地球が1周したら月の角度をリセットして連続性を保つ
+  if (earthAngle >= Math.PI * 2) {
+    earthAngle -= Math.PI * 2;
+    moonAngle = 0;
+  }
+
+  if (running) {
+    requestAnimationFrame(render);
+  }
+}
+
+render();
+</script>
+</body>
+</html>

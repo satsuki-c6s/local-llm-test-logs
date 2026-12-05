@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブロック崩し</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0b0e1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+    overflow: hidden;
+  }
+  #game {
+    box-shadow: 0 0 40px rgba(0, 200, 255, 0.25);
+    border-radius: 12px;
+    background: #0b0e1a;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script>
+(function () {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+
+  // 画面サイズ
+  const W = 800, H = 500;
+  canvas.width = W;
+  canvas.height = H;
+
+  // 定数
+  const PADDLE_W = 110, PADDLE_H = 14;
+  const BALL_R = 8;
+  const PADDLE_SPEED = 7;
+  const BALL_SPEED = 6;
+  const ROWS = 5, COLS = 10;
+  const BRICK_W = 70, BRICK_H = 22;
+  const BRICK_GAP = 6;
+  const BRICK_OFFSET_X = 40, BRICK_OFFSET_Y = 80;
+
+  // 状態
+  let bricks, score, lives, ball, paddle, running, gameOver, win;
+  let keys = { left: false, right: false };
+
+  // 色（ブロックの行ごとに）
+  const COLORS = [
+    ['#ff5252', '#ff8a8a'],
+    ['#ffa726', '#ffc76e'],
+    ['#66bb6a', '#99d99e'],
+    ['#4fc3f7', '#90e0ff'],
+    ['#ce93d8', '#e3b8f0']
+  ];
+
+  function init() {
+    score = 0;
+    lives = 3;
+    running = true;
+    gameOver = false;
+    win = false;
+
+    // ブロック生成
+    bricks = [];
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        bricks.push({
+          x: BRICK_OFFSET_X + c * (BRICK_W + BRICK_GAP),
+          y: BRICK_OFFSET_Y + r * (BRICK_H + BRICK_GAP),
+          w: BRICK_W,
+          h: BRICK_H,
+          alive: true,
+          color: COLORS[r][0],
+          colorLight: COLORS[r][1]
+        });
+      }
+    }
+
+    // パドル
+    paddle = { x: W / 2 - PADDLE_W / 2, y: H - 40, w: PADDLE_W, h: PADDLE_H };
+
+    // ボール
+    ball = {
+      x: W / 2,
+      y: H - 80,
+      dx: BALL_SPEED * 0.7,
+      dy: -BALL_SPEED * 0.7
+    };
+
+    // 初期化
+    resetBall();
+  }
+
+  function resetBall() {
+    ball.x = W / 2;
+    ball.y = H - 80;
+    const angle = -Math.PI / 4 + (Math.random() * Math.PI / 2 - Math.PI / 4);
+    ball.dx = Math.cos(angle) * BALL_SPEED;
+    ball.dy = Math.sin(angle) * BALL_SPEED;
+  }
+
+  function update() {
+    if (!running) return;
+
+    // パドル移動
+    if (keys.left) paddle.x -= PADDLE_SPEED;
+    if (keys.right) paddle.x += PADDLE_SPEED;
+    paddle.x = Math.max(0, Math.min(W - paddle.w, paddle.x));
+
+    // ボール移動
+    ball.x += ball.dx;
+    ball.y += ball.dy;
+
+    // 壁・天井の跳ね返り
+    if (ball.x - BALL_R < 0) { ball.x = BALL_R; ball.dx = Math.abs(ball.dx); }
+    if (ball.x + BALL_R > W) { ball.x = W - BALL_R; ball.dx = -Math.abs(ball.dx); }
+    if (ball.y - BALL_R < 0) { ball.y = BALL_R; ball.dy = Math.abs(ball.dy); }
+
+    // パドルとの衝突
+    if (ball.dy > 0 &&
+        ball.y + BALL_R >= paddle.y &&
+        ball.y + BALL_R <= paddle.y + paddle.h + 4 &&
+        ball.x >= paddle.x - BALL_R &&
+        ball.x <= paddle.x + paddle.w + BALL_R) {
+      // パドルのどの位置に当たったかで角度を変える
+      const hitPos = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2); // -1 ~ 1
+      const angle = hitPos * Math.PI / 3; // 最大 ±60度
+      const speed = Math.hypot(ball.dx, ball.dy);
+      ball.dx = speed * Math.sin(angle);
+      ball.dy = -speed * Math.cos(angle);
+      ball.y = paddle.y - BALL_R;
+    }
+
+    // ブロックとの衝突
+    for (const b of bricks) {
+      if (!b.alive) continue;
+      // AABB 衝突検出
+      if (ball.x + BALL_R > b.x &&
+          ball.x - BALL_R < b.x + b.w &&
+          ball.y + BALL_R > b.y &&
+          ball.y - BALL_R < b.y + b.h) {
+        // どの辺に当たったかで方向を決める
+        const overlapX = Math.min(ball.x + BALL_R - b.x, b.x + b.w - (ball.x - BALL_R));
+        const overlapY = Math.min(ball.y + BALL_R - b.y, b.y + b.h - (ball.y - BALL_R));
+        if (overlapX < overlapY) {
+          ball.dx = -ball.dx;
+        } else {
+          ball.dy = -ball.dy;
+        }
+        b.alive = false;
+        score += 10;
+      }
+    }
+
+    // ボールが落ちた場合
+    if (ball.y - BALL_R > H) {
+      lives--;
+      if (lives <= 0) {
+        running = false;
+        gameOver = true;
+      } else {
+        resetBall();
+      }
+    }
+
+    // クリア判定
+    if (bricks.every(b => !b.alive)) {
+      running = false;
+      win = true;
+    }
+  }
+
+  function draw() {
+    // 背景
+    ctx.fillStyle = '#0b0e1a';
+    ctx.fillRect(0, 0, W, H);
+
+    // 星（デコレーション）
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    for (let i = 0; i < 40; i++) {
+      const sx = (i * 137) % W;
+      const sy = (i * 251) % (H - 100);
+      ctx.fillRect(sx, sy, 1 + (i % 3), 1 + (i % 3));
+    }
+
+    // ブロック
+    for (const b of bricks) {
+      if (!b.alive) continue;
+      // 影
+      ctx.fillStyle = 'rgba(0,0,0,0.3)';
+      ctx.fillRect(b.x + 2, b.y + 2, b.w, b.h);
+      // 本体
+      ctx.fillStyle = b.color;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      // 上辺のハイライト
+      ctx.fillStyle = b.colorLight;
+      ctx.fillRect(b.x, b.y, b.w, 4);
+    }
+
+    // パドル
+    const grad = ctx.createLinearGradient(paddle.x, paddle.y, paddle.x, paddle.y + paddle.h);
+    grad.addColorStop(0, '#00e5ff');
+    grad.addColorStop(1, '#0097c7');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 6);
+    ctx.fill();
+
+    // ボール
+    const ballGrad = ctx.createRadialGradient(ball.x - 2, ball.y - 2, 1, ball.x, ball.y, BALL_R);
+    ballGrad.addColorStop(0, '#ffffff');
+    ballGrad.addColorStop(1, '#ff5252');
+    ctx.fillStyle = ballGrad;
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, BALL_R, 0, Math.PI * 2);
+    ctx.fill();
+
+    // UI
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('SCORE: ' + score, 16, 30);
+
+    ctx.textAlign = 'right';
+    ctx.fillText('LIVES: ' + '♥'.repeat(lives), W - 16, 30);
+
+    // ゲームオーバー / クリア
+    if (!running) {
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 56px "Segoe UI", sans-serif';
+      if (win) {
+        ctx.fillStyle = '#66bb6a';
+        ctx.fillText('CLEAR!', W / 2, H / 2 - 20);
+        ctx.font = 'bold 24px "Segoe UI", sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('スコア: ' + score + '  /  Enter で再開', W / 2, H / 2 + 30);
+      } else {
+        ctx.fillStyle = '#ff5252';
+        ctx.fillText('GAME OVER', W / 2, H / 2 - 20);
+        ctx.font = 'bold 24px "Segoe UI", sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('スコア: ' + score + '  /  Enter で再開', W / 2, H / 2 + 30);
+      }
+    }
+  }
+
+  // キーイベント
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { keys.left = true; e.preventDefault(); }
+    if (e.key === 'ArrowRight') { keys.right = true; e.preventDefault(); }
+    if (e.key === 'Enter' && !running) {
+      init();
+    }
+  });
+
+  window.addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft') keys.left = false;
+    if (e.key === 'ArrowRight') keys.right = false;
+  });
+
+  // メインループ
+  function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  init();
+  loop();
+})();
+</script>
+</body>
+</html>

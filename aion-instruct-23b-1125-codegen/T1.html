@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDoアプリ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .todo { margin-bottom: 10px; }
+        input { width: 100%; padding: 8px; }
+        button { padding: 8px 12px; }
+        ul { list-style: none; }
+        .filter { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>ToDoリスト</h1>
+    <div class="todo">
+        <input type="text" id="taskInput" placeholder="タスクを入力">
+        <button onclick="addTask()">追加</button>
+    </div>
+    <ul id="todoList"></ul>
+    <div class="filter">
+        <button onclick="filterByStatus()">すべて</button>
+        <button onclick="filterByStatus('未完了')">未完了</button>
+        <button onclick="filterByStatus('完了')">完了</button>
+    </div>
+
+    <script>
+        const todoList = document.getElementById('todoList');
+        const taskInput = document.getElementById('taskInput');
+        const filterButtons = document.querySelectorAll('.filter button');
+
+        let tasks = [];
+        let currentFilter = 'すべて';
+
+        function addTask() {
+            const task = taskInput.value.trim();
+            if (task) {
+                tasks.push(task);
+                updateList();
+                taskInput.value = '';
+            }
+        }
+
+        function updateList() {
+            todoList.innerHTML = '';
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.textContent = task;
+                li.addEventListener('click', function () {
+                    if (this.textContent === task) {
+                        this.style.backgroundColor = 'green';
+                    }
+                });
+                todoList.appendChild(li);
+            });
+        }
+
+        function filterByStatus(status) {
+            currentFilter = status;
+            updateList();
+        }
+
+        function filterByStatus2(status) {
+            tasks = tasks.filter(task => task === status);
+            updateList();
+        }
+
+        function removeTask() {
+            const task = this.parentElement.textContent;
+            tasks = tasks.filter(t => t !== task);
+            updateList();
+        }
+    </script>
+</body>
+</html>

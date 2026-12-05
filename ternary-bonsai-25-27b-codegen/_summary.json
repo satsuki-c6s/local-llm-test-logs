@@ -1,0 +1,33 @@
+{
+  "model": "bonsai25-27b-1125:Q2_0",
+  "runAt": "2026-11-25T14:29:22.407Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 28,
+      "doneReason": "stop",
+      "tokPerSec": 120.9,
+      "evalCount": 2771,
+      "htmlExtracted": true,
+      "htmlLines": 347
+    },
+    {
+      "id": "T2",
+      "seconds": 18,
+      "doneReason": "stop",
+      "tokPerSec": 121,
+      "evalCount": 2164,
+      "htmlExtracted": true,
+      "htmlLines": 221
+    },
+    {
+      "id": "T3",
+      "seconds": 24,
+      "doneReason": "stop",
+      "tokPerSec": 120.9,
+      "evalCount": 2914,
+      "htmlExtracted": true,
+      "htmlLines": 269
+    }
+  ]
+}

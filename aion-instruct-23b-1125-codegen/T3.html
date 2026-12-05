@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>地球・太陽・月の軌道シミュレーター</title>
+<style>
+  body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #000; }
+  canvas { display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+  <canvas id="orbital" width="800" height="600"></canvas>
+  <button id="pause">一時停止</button>
+  <button id="reset">再起動</button>
+  <label for="speed">速度</label>
+  <input type="range" id="speed" min="0.5" max="2" value="1">
+  <script>
+    const canvas = document.getElementById('orbital');
+    const ctx = canvas.getContext('2d');
+    const speed = document.getElementById('speed').value;
+    const radius = 50; // 1単位 = 1/800倍の実寸
+    const period = 12; // 月は地球と1周の間に12回公転
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // 太陽
+      ctx.beginPath();
+      ctx.arc(400, 300, 20, 0, Math.PI * 2);
+      ctx.fillStyle = 'yellow';
+      ctx.fill();
+      ctx.closePath();
+
+      // 地球
+      ctx.beginPath();
+      ctx.arc(400, 300, radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'blue';
+      ctx.fill();
+      ctx.closePath();
+
+      // 月
+      ctx.beginPath();
+      for (let i = 0; i < period; i++) {
+        const angle = i * (Math.PI * 2 / period);
+        ctx.arc(400, 300, radius * (1 - i / period), angle, 0);
+        ctx.fillStyle = 'red';
+        ctx.fill();
+      }
+      ctx.closePath();
+
+      requestAnimationFrame(draw);
+    }
+
+    function pause() {
+      clearInterval(intervalId);
+    }
+
+    function reset() {
+      intervalId = null;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      draw();
+    }
+  </script>
+</body>
+</html>

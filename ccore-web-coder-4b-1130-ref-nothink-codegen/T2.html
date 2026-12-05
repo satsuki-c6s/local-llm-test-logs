@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Bounce Lab — Browser Arcade Game</title>
+  <style>
+    :root {
+      --ink: #07111f;
+      --muted: #9caab5;
+      --panel: #101c2c;
+      --canvas: #e9e3d6;
+      --canvas-deep: #d8d0c0;
+      --brick: #b95738;
+      --brick-dark: #8f3d29;
+      --brick-light: #e8b49d;
+      --ball: #f7f2e8;
+      --ball-dark: #243243;
+      --line: rgba(7, 17, 31, 0.16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(185, 87, 56, 0.18), transparent 28rem),
+        radial-gradient(circle at 88% 88%, rgba(247, 242, 232, 0.08), transparent 32rem),
+        var(--ink);
+      color: #f7f2e8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--brick-light);
+      outline-offset: 3px;
+    }
+
+    .app-shell {
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 26px 0 34px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      position: relative;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-mark::before {
+      position: absolute;
+      width: 34px;
+      height: 13px;
+      border: 2px solid var(--brick-light);
+      border-right: 0;
+      border-radius: 50% 0 0 50%;
+      content: "";
+      transform: rotate(-24deg);
+    }
+
+    .brand-mark::after {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ball);
+      box-shadow: 0 0 0 4px rgba(247, 242, 232, 0.12);
+      content: "";
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 1px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-edition {
+      color: #83909c;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 104px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      color: #dce3e8;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-pill strong {
+      color: var(--ball);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .primary-button,
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 750;
+      transition: transform 150ms ease, background 150ms ease, opacity 150ms ease;
+    }
+
+    .primary-button {
+      border: 1px solid var(--ball);
+      background: var(--ball);
+      color: var(--ink);
+      box-shadow: 0 8px 24px rgba(247, 242, 232, 0.12);
+    }
+
+    .primary-button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #fffdf7;
+    }
+
+    .primary-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+      box-shadow: none;
+    }
+
+    .secondary-button {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #dce3e8;
+    }
+
+    .secondary-button:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 285px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .game-stage {
+      position: relative;
+      min-width: 0;
+      width: min(1180px, calc(100vw - 36px));
+      min-height: 260px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      padding: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 22px;
+      background: #152133;
+      box-shadow: var(--shadow);
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 13px;
+      background: var(--canvas);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .canvas {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background-color: #e9e3d6;
+      background-image:
+        linear-gradient(rgba(7, 17, 31, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(7, 17, 31, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .wall {
+      position: absolute;
+      border: 2px solid #26364a;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(7, 17, 31, 0.022) 0,
+          rgba(7, 17, 31, 0.022) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        #f3eee3;
+    }
+
+    .wall-top {
+      top: 18px;
+      right: 0;
+      left: 0;
+      height: 46px;
+      border-bottom: 2px solid #26364a;
+    }
+
+    .wall-left {
+      top: 18px;
+      bottom: 18px;
+      left: 18px;
+      width: 46px;
+      border-right: 2px solid #26364a;
+    }
+
+    .wall-right {
+      top: 18px;
+      bottom: 18px;
+      right: 18px;
+      width: 46px;
+      border-left: 2px solid #26364a;
+    }
+
+    .wall-floor {
+      right: 0;
+      bottom: 18px;
+      left: 0;
+      height: 46px;
+      border-top: 2px solid #26364a;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(7, 17, 31, 0.022) 0,
+          rgba(7, 17, 31, 0.022) 1px,
+          transparent 1px,
+          transparent 5px
+        ),
+        #f3eee3;
+    }
+
+    .wall-label {
+      position: absolute;
+      z-index: 3;
+      color: #68747d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .wall-label.ceiling {
+      top: 10px;
+      left: 18px;
+    }
+
+    .wall-label.floor {
+      bottom: 10px;
+      left: 18px;
+    }
+
+    .wall-label.left {
+      top: 18px;
+      right: 18px;
+      transform: rotate(90deg);
+      transform-origin: top right;
+      text-align: right;
+    }
+
+    .wall-label.right {
+      top: 18px;
+      left: 18px;
+      transform: rotate(90deg);
+      transform-origin: top left;
+      text-align: left;
+    }
+
+    .floor-line {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 18px;
+      left: 0;
+      height: 2px;
+      background: #b9a992;
+      box-shadow: 0 4px 0 rgba(7, 17, 31, 0.08);
+    }
+
+    .game-object {
+      position: absolute;
+      z-index: 5;
+      animation: object-in 320ms ease both;
+    }
+
+    .ball {
+      position: absolute;
+      z-index: 8;
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--ball-dark);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 28%, #fffdf6 0%, #f7f2e8 58%, #e6dfd1 100%);
+      box-shadow:
+        0 10px 18px rgba(36, 50, 67, 0.24),
+        inset -7px -5px 0 rgba(36, 50, 67, 0.08);
+    }
+
+    .ball::after {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--ball-dark);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .block {
+      position: absolute;
+      z-index: 6;
+      width: 120px;
+      height: 80px;
+      border: 2px solid #743320;
+      border-radius: 7px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.06) 0,
+          rgba(255, 255, 255, 0.06) 5px,
+          transparent 5px,
+          transparent 10px
+        ),
+        #b95738;
+      box-shadow: 7px 8px 0 rgba(86, 42, 28, 0.22);
+      transform: rotate(-1.2deg);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .block::before {
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(143, 61, 41, 0.38);
+      border-radius: 4px;
+      content: "";
+    }
+
+    .block-label {
+      position: absolute;
+      top: 13px;
+      left: 14px;
+      z-index: 2;
+      color: #fff6ec;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .block.is-removed {
+      opacity: 0;
+      transform: rotate(-1.2deg) translateY(13px);
+    }
+
+    .canvas-hint {
+      position: absolute;
+      z-index: 4;
+      bottom: 12px;
+      left: 18px;
+      padding: 5px 8px;
+      border: 1px solid rgba(7, 17, 31, 0.12);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #59656e;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(7, 17, 31, 0.08);
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .control-card,
+    .info-card {
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .control-card {
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .card-kicker {
+      margin: 0 0 7px;
+      color: var(--brick-light);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .control-card h2,
+    .info-card h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .control-card p {
+      margin: 8px 0 16px;
+      color: #93a0ac;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .control-buttons {
+      display: grid;
+      gap: 9px;
+    }
+
+    .control-buttons button {
+      width: 100%;
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: #83909c;
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5c7587;
+    }
+
+    .status-dot.playing {
+      background: #f0a26f;
+      box-shadow: 0 0 0 4px rgba(240, 162, 111, 0.12);
+    }
+
+    .info-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01));
+    }
+
+    .info-card h2 {
+      margin-bottom: 12px;
+      color: var(--ball);
+    }
+
+    .info-card ol {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: guide;
+    }
+
+    .info-card li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 9px;
+      align-items: start;
+      color: #93a0ac;
+      font-size: 12px;
+      line-height: 1.45;
+      counter-increment: guide;
+    }
+
+    .info-card li::before {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 7px;
+      color: var(--brick-light);
+      content: counter(guide);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .game-over {
+      padding: 34px 24px;
+      text-align: center;
+    }
+
+    .game-over-mark {
+      display: grid;
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 18px;
+      place-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--brick-light);
+      font-size: 34px;
+    }
+
+    .game-over h2 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .game-over p {
+      max-width: 360px;
+      margin: 10px auto 22px;
+      color: #93a0ac;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .game-over .primary-button {
+      min-width: 150px;
+    }
+
+    .mobile-hint {
+      display: none;
+    }
+
+    @keyframes object-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .side-panel {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .canvas-wrap {
+        aspect-ratio: auto;
+      }
+
+      .canvas {
+        min-height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        width: min(100% - 20px, 1240px);
+        padding-top: 16px;
+      }
+
+      .masthead {
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+
+      .brand-copy {
+        display: none;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .masthead-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .score-pill {
+        min-width: 82px;
+        padding: 8px 10px;
+      }
+
+      .primary-button,
+      .secondary-button {
+        min-height: 38px;
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+
+      .game-stage {
+        width: calc(100vw - 16px);
+        min-height: 250px;
+        aspect-ratio: auto;
+        padding: 10px;
+        border-radius: 17px;
+      }
+
+      .canvas-wrap {
+        aspect-ratio: auto;
+      }
+
+      .canvas {
+        min-height: 250px;
+      }
+
+      .wall-label {
+        font-size: 8px;
+      }
+
+      .wall-label.ceiling,
+      .wall-label.floor {
+        left: 10px;
+      }
+
+      .wall-label.left {
+        right: 10px;
+      }
+
+      .wall-label.right {
+        left: 10px;
+      }
+
+      .canvas-hint {
+        display: none;
+      }
+
+      .mobile-hint {
+        display: flex;
+        justify-content: center;
+        margin-top: 8px;
+        color: #83909c;
+        font-size: 10px;
+      }
+
+      .side-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .control-card,
+      .info-card {
+        padding: 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdn.jsdelivr.net/@marcus-12/arcade-bounce-lab@1.0.0"></script>
+  <script src="https://cdn.jsdelivr.net/@marcus-12/arcade-bounce-lab@1.0.0"></script>
+  <script src="https://cdn.jsdelivr.net/@marcus-12/arcade-bounce-lab@1.0.0"></script>
+
+  <script type="module">
+    const { useEffect, useRef, useState } = React;
+
+    const WALL_TOP_Y = 18;
+    const WALL_TOP_H = 46;
+    const WALL_LEFT_X = 18;
+    const WALL_LEFT_W = 46;
+    const WALL_RIGHT_W = 46;
+    const WALL_FLOOR_H = 46;
+    const CANVAS_W = 600;
+    const CANVAS_H = 420;
+
+    const INITIAL_BLOCKS = [
+      { id: 1, x: 92, y: 104, width: 120, height: 78 },
+      { id: 2, x: 318, y: 126, width: 140, height: 84 },
+      { id: 3, x: 148, y: 254, width: 112, height: 72 },
+      { id: 4, x: 392, y: 276, width: 124, height: 72 },
+      { id: 5, x: 252, y: 348, width: 140, height: 60 }
+    ];
+
+    const INITIAL_BALL = { x: 500, y: 74, direction: 1 };
+
+    const SPEED = 17;
+    const SCORE_TARGET = 10;
+    const BLOCK_DEATH_DELAY = 950;
+
+    function BrandMark() {
+      return (
+        <div className="brand-mark" aria-hidden="true"></div>
+      );
+    }
+
+    function WallCanvas({ x, y, width, height, label }) {
+      const style = {
+        left: `${x}%`,
+        top: `${y}%`,
+        width: `${width}%`,
+        height: `${height}%`
+      };
+
+      if (label === "ceiling") {
+        return <div className="wall wall-top" style={style}><span className="wall-label ceiling">Ceiling</span></div>;
+      }
+
+      if (label === "floor") {
+        return (
+          <div className="wall wall-floor" style={style}>
+            <span className="wall-label floor">Floor</span>
+          </div>
+        );
+      }
+
+      if (label === "left") {
+        return <div className="wall wall-left" style={style}><span className="wall-label left">Left wall</span></div>;
+      }
+
+      return <div className="wall wall-right" style={style}><span className="wall-label right">Right wall</span></div>;
+    }
+
+    function BlockCanvas({ block, removed, label }) {
+      const style = {
+        left: `${block.x}%`,
+        top: `${block.y}%`,
+        width: `${block.width}%`,
+        height: `${block.height}%`
+      };
+
+      return (
+        <div
+          className={`block ${removed ? "is-removed" : ""}`}
+          style={style}
+          aria-hidden="true"
+        >
+          {label && <span className="block-label">{label}</span>}
+        </div>
+      );
+    }
+
+    function ScoreCard({ score, playing, onReset }) {
+      return (
+        <section className="control-card" aria-label="Game score and controls">
+          <p className="card-kicker">Live score</p>
+          <div className="score-pill" aria-live="polite">
+            <strong>{score}</strong>
+            <span>/ {SCORE_TARGET}</span>
+          </div>
+
+          <div className="control-buttons">
+            <button
+              className="primary-button"
+              type="button"
+              onClick={onReset}
+              disabled={playing || score >= SCORE_TARGET}
+            >
+              {playing ? "Pause" : score >= SCORE_TARGET ? "Score reached" : "Reset game"}
+            </button>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={onReset}
+              disabled={playing || score >= SCORE_TARGET}
+            >
+              New game
+            </button>
+          </div>
+
+          <div className="status-line">
+            <span className={`status-dot ${playing ? "playing" : ""}`} aria-hidden="true"></span>
+            {playing ? "Ball is moving" : score >= SCORE_TARGET ? "Game complete" : "Awaiting your next move"}
+          </div>
+        </section>
+      );
+    }
+
+    function GuideCard() {
+      return (
+        <section className="info-card">
+          <p className="card-kicker">Quick guide</p>
+          <h2>Three ways to play</h2>
+          <ol>
+            <li>Use the left and right arrow keys to move a pile.</li>
+            <li>Jump over gaps with the space bar.</li>
+            <li>Watch for the ball; it disappears when it hits a pile.</li>
+          </ol>
+        </section>
+      );
+    }
+
+    function GameOver({ score, onRestart }) {
+      return (
+        <div className="game-over">
+          <div className="game-over-mark" aria-hidden="true">✓</div>
+          <p className="card-kicker">Game complete</p>
+          <h2>You kept the ball in play.</h2>
+          <p>
+            All five piles were cleared. Your final score is <strong>{score} of {SCORE_TARGET}</strong>.
+            Press start again to begin another run.
+          </p>
+          <button className="primary-button" type="button" onClick={onRestart}>
+            Start another game
+          </button>
+        </div>
+      );
+    }
+
+    function App() {
+      const stageRef = useRef(null);
+      const [blocks, setBlocks] = useState(INITIAL_BLOCKS);
+      const [ball, setBall] = useState(INITIAL_BALL);
+      const [score, setScore] = useState(0);
+      const [playing, setPlaying] = useState(false);
+      const [lastAction, setLastAction] = useState("");
+      const [timerId, setTimerId] = useState(null);
+
+      useEffect(() => {
+        const stage = stageRef.current;
+        const scale = stage ? stage.clientWidth / CANVAS_W : 0;
+        stage.style.transform = `scale(${scale})`;
+        stage.style.transformOrigin = "top left";
+      }, []);
+
+      useEffect(() => {
+        const handleKeyDown = (event) => {
+          const target = event.target;
+          const isInteractive = target instanceof HTMLElement &&
+            (target.tagName === "BUTTON" || target.tagName === "A" || target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT");
+
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            setBall(current => ({ ...current, direction: 1 }));
+          }
+
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            setBall(current => ({ ...current, direction: -1 }));
+          }
+
+          if (event.key === " " && !isInteractive) {
+            event.preventDefault();
+            setBall(current => ({ ...current, direction: 0 }));
+          }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+      }, []);
+
+      useEffect(() => () => {
+        if (timerId) window.clearTimeout(timerId);
+      }, []);
+
+      const moveBall = () => {
+        const current = ball;
+        let next = { ...current };
+        let action = "";
+
+        if (next.x <= WALL_LEFT_X) {
+          next.x = WALL_RIGHT_X;
+          action = "hit right wall";
+        } else if (next.x >= WALL_RIGHT_X) {
+          next.x = WALL_LEFT_X;
+          action = "hit left wall";
+        } else if (next.y <= WALL_TOP_Y) {
+          next.y = WALL_TOP_Y;
+          action = "hit ceiling";
+        } else if (next.y >= WALL_FLOOR_H) {
+          next.y = WALL_FLOOR_H;
+          action = "hit floor";
+        } else if (next.y === WALL_FLOOR_H && current.direction === 1) {
+          next.y = WALL_TOP_Y;
+          action = "bounce off floor";
+        }
+
+        setBall(next);
+        setLastAction(action);
+      };
+
+      const handleBlockHit = (block) => {
+        setBlocks(current => current.filter(item => item.id !== block.id));
+        setScore(current => current + 1);
+        setLastAction(`hit pile ${block.id}`);
+        setTimerId(window.setTimeout(() => {
+          if (blocks.length === 0) setPlaying(false);
+        }, BLOCK_DEATH_DELAY);
+      };
+
+      const restartGame = () => {
+        setBlocks(INITIAL_BLOCKS);
+        setBall(INITIAL_BALL);
+        setScore(0);
+        setPlaying(false);
+        setLastAction("game reset");
+        setTimerId(null);
+      };
+
+      const allRemoved = blocks.length === 0;
+
+      return (
+        <div className="app-shell">
+          <header className="masthead">
+            <a className="brand" href="#game-area" aria-label="Bounce Lab home">
+              <BrandMark />
+              <span className="brand-copy">
+                <span className="brand-name">Bounce Lab</span>
+                <span className="brand-edition">Browser arcade edition</span>
+              </span>
+            </a>
+
+            <div className="masthead-actions">
+              <div className="score-pill" aria-live="polite">
+                <strong>{score}</strong> / {SCORE_TARGET}
+              </div>
+              <button
+                className="secondary-button"
+                type="button"
+                onClick={restartGame}
+                disabled={playing || allRemoved}
+                style={{ opacity: allRemoved ? 0.45 : 1 }}
+              >
+                New game
+              </button>
+            </div>
+          </header>
+
+          <main id="game-area">
+            <div className="game-layout">
+              <section className="game-stage" ref={stageRef} aria-label="Bounce Lab game canvas">
+                <div className="canvas-wrap">
+                  <div className="canvas" aria-hidden="true">
+                    <WallCanvas
+                      x={WALL_TOP_Y}
+                      y={WALL_TOP_Y}
+                      width={100}
+                      height={WALL_TOP_H}
+                      label="ceiling"
+                    />
+                    <WallCanvas
+                      x={WALL_LEFT_X}
+                      y={WALL_TOP_Y}
+                      width={WALL_LEFT_W}
+                      height={100}
+                      label="left"
+                    />
+                    <WallCanvas
+                      x={WALL_TOP_Y}
+                      y={WALL_RIGHT_X}
+                      width={WALL_RIGHT_W}
+                      height={100}
+                      label="right"
+                    />
+                    <WallCanvas
+                      x={WALL_LEFT_X}
+                      y={WALL_FLOOR_H}
+                      width={100}
+                      height={WALL_FLOOR_H}
+                      label="floor"
+                    />
+
+                    {blocks.map(block => (
+                      <BlockCanvas
+                        key={block.id}
+                        block={block}
+                        removed={false}
+                        label={`Pile ${block.id}`}
+                      />
+                    ))}
+
+                    <div
+                      className="game-object ball"
+                      style={{
+                        left: `${ball.x}%`,
+                        top: `${ball.y}%`,
+                        width: 34,
+                        height: 34
+                      }}
+                      aria-hidden="true"
+                    ></div>
+                    <div className="canvas-hint">Use ← → to paddle · Space to jump</div>
+                  </div>
+                </div>
+                <div className="mobile-hint">Use the arrow keys to move piles and space to jump.</div>
+              </section>
+
+              <aside className="side-panel" aria-label="Game information">
+                <ScoreCard
+                  score={score}
+                  playing={playing}
+                  onReset={restartGame}
+                />
+                <GuideCard />
+              </aside>
+            </div>
+          </main>
+
+          {allRemoved && (
+            <section className="game-over" style={{ marginTop: "18px" }}>
+              <GameOver score={score} onRestart={restartGame} />
+            </section>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
