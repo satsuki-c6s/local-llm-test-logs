@@ -7,9 +7,9 @@
 
 | 項目 / Item | 値 / Value |
 |---|---|
-| ランタイム・構成 / Runtime | 上のモデル名に併記 / stated in the model name above |
+| ランタイム・構成 / Runtime | 各 `T*.md` 冒頭の `runtime` (無い回は記録なし) / see `runtime` at the top of each `T*.md` (absent = not recorded) |
 | モデル digest / Model digest | — (この回は未記録 / not recorded) |
-| 生成パラメータ / Generation params | この回は記録していません / not recorded for this run |
+| 生成パラメータ / Generation params | 各 `T*.md` 冒頭の `optionsUsed` (無い回は記録なし) / see `optionsUsed` at the top of each `T*.md` (absent = not recorded) |
 | 縛り / Constraints | 単一HTML・外部ライブラリとCDN禁止 / single HTML, no external libs or CDNs |
 | 試行回数 / Attempts | 各問1件の記録 / one record per task |
 | 測定日 / Measured on | 2026-11-30 |
