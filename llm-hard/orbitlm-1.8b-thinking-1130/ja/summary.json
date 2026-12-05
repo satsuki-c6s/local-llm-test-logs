@@ -1,0 +1,51 @@
+{
+  "set": "ja",
+  "model": "OrbitLM-1.8B-Thinking",
+  "backend": "openai",
+  "baseUrl": "http://127.0.0.1:8000/",
+  "digest": "unknown",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "openaiExtra": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "runAt": "2026-11-30T09:46:36.298Z",
+  "results": [
+    {
+      "id": "JH1",
+      "seconds": 7,
+      "doneReason": "stop",
+      "tokPerSec": null,
+      "evalCount": 633,
+      "chars": 756,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH2",
+      "seconds": 2,
+      "doneReason": "stop",
+      "tokPerSec": null,
+      "evalCount": 226,
+      "chars": 300,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH3",
+      "seconds": 7,
+      "doneReason": "stop",
+      "tokPerSec": null,
+      "evalCount": 694,
+      "chars": 977,
+      "thinkingChars": 0
+    }
+  ]
+}

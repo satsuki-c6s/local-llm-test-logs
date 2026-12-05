@@ -1,0 +1,51 @@
+{
+  "set": "ja",
+  "model": "llm.asm",
+  "backend": "openai",
+  "baseUrl": "http://127.0.0.1:18112/",
+  "digest": "unknown",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "openaiExtra": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "runAt": "2026-11-27T00:22:53.340Z",
+  "results": [
+    {
+      "id": "JH1",
+      "seconds": 5,
+      "doneReason": "stop",
+      "tokPerSec": 68.3,
+      "evalCount": 79,
+      "chars": 89,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH2",
+      "seconds": 5,
+      "doneReason": "stop",
+      "tokPerSec": 61.4,
+      "evalCount": 71,
+      "chars": 88,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH3",
+      "seconds": 5,
+      "doneReason": "stop",
+      "tokPerSec": 69.6,
+      "evalCount": 129,
+      "chars": 191,
+      "thinkingChars": 0
+    }
+  ]
+}

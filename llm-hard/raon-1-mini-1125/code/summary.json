@@ -1,0 +1,30 @@
+{
+  "set": "code",
+  "model": "Raon-1-mini",
+  "backend": "openai",
+  "baseUrl": "http://127.0.0.1:8099/",
+  "digest": "unknown",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": "(モデル既定)",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 16384,
+    "num_ctx": 16384
+  },
+  "openaiExtra": {},
+  "runAt": "2026-11-25T15:14:50.964Z",
+  "results": [
+    {
+      "id": "T4",
+      "seconds": 95,
+      "doneReason": "length",
+      "tokPerSec": 172.6,
+      "evalCount": 16384,
+      "chars": 0,
+      "thinkingChars": 51630,
+      "htmlExtracted": false
+    }
+  ]
+}

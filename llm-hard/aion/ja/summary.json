@@ -1,0 +1,47 @@
+{
+  "set": "ja",
+  "model": "aion-1.0-instruct-2.3b-Q4_K_M",
+  "backend": "openai",
+  "baseUrl": "http://127.0.0.1:8096/",
+  "digest": "unknown",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "openaiExtra": {},
+  "runAt": "2026-11-25T15:45:33.430Z",
+  "results": [
+    {
+      "id": "JH1",
+      "seconds": 1,
+      "doneReason": "stop",
+      "tokPerSec": 369.7,
+      "evalCount": 187,
+      "chars": 255,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH2",
+      "seconds": 0,
+      "doneReason": "stop",
+      "tokPerSec": 374.1,
+      "evalCount": 52,
+      "chars": 70,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH3",
+      "seconds": 0,
+      "doneReason": "stop",
+      "tokPerSec": 371.4,
+      "evalCount": 84,
+      "chars": 129,
+      "thinkingChars": 0
+    }
+  ]
+}

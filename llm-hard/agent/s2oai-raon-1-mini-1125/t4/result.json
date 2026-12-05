@@ -1,0 +1,207 @@
+{
+ "series": "agent-harness-season2-oai (上級 T4・llm-hard-2026-11・読み替え: llama-server の openai-completions)",
+ "slug": "s2oai-raon-1-mini-1125",
+ "model": "Raon-1-mini",
+ "task": "t4",
+ "harness": "OpenClaw 2026.7.1-2 (コンテナ内 / Linux)",
+ "isolation": {
+  "image": "harness-s2:2026.7.1-2",
+  "network": "raon-1125-int",
+  "srvNetwork": "raon-1125-net",
+  "proxy": "raon-1125-oai-proxy",
+  "upstream": "http://raon-1125-srv:8080",
+  "user": "1000:1000",
+  "capDrop": "ALL",
+  "readOnlyRoot": true,
+  "pidsLimit": 512,
+  "memory": "6g",
+  "cpus": 4,
+  "gpu": false
+ },
+ "thinking": "off",
+ "samplingParams": null,
+ "serverNote": "llama-server 起動の値 = 案 A: --temp 0.8 --top-k 40 --top-p 0.9 --repeat-penalty 1.0 --presence-penalty 0 --min-p 0 (要求では送らない)・段は既定 high",
+ "timeoutSec": 900,
+ "sessionId": "ddd38719-9a37-4cfa-89a1-43ac09956a05",
+ "containerName": "raon-1125-ag-t4-ddd38719",
+ "startedAt": "2026-11-25T15:42:49.625Z",
+ "agentDoneAt": null,
+ "wallMs": 103859,
+ "exitCode": 0,
+ "timedOut": false,
+ "hardKilled": false,
+ "agentJsonPresent": true,
+ "durationMs_route1": 98608,
+ "stopReason_route1": null,
+ "toolSummary_route1": {
+  "calls": 20,
+  "tools": [
+   "exec",
+   "read",
+   "write",
+   "edit"
+  ],
+  "failures": 0
+ },
+ "skillsInjected_route1": 0,
+ "toolsSeen_route1": {
+  "listChars": 0,
+  "schemaChars": 3922,
+  "entries": [
+   {
+    "name": "read",
+    "summaryChars": 303,
+    "summaryHash": "b15dd29794ef5562ddee30a6282387ee7b40b9806c10ae2616daf75514ddc1f6",
+    "schemaChars": 304,
+    "schemaHash": "134f19bcabe3e29d63c5cebb38f1d2556759fd08adad6bc90a4b4d3cd1fb8441",
+    "propertiesCount": 3
+   },
+   {
+    "name": "edit",
+    "summaryChars": 326,
+    "summaryHash": "c498a85576e187d069e8e8ea4f70f81bddd57829600d385ef61c4359fd634c9e",
+    "schemaChars": 834,
+    "schemaHash": "457e8bb9f800b21be76c4fd8c0e3078bf07ee9bf93ac82f39944c171bd8f6d84",
+    "propertiesCount": 2
+   },
+   {
+    "name": "write",
+    "summaryChars": 127,
+    "summaryHash": "cdb1c46027b22d1f1b923b47bfe297821d9fe589a9f9d92994961948060a4d89",
+    "schemaChars": 225,
+    "schemaHash": "e98a2484f667cf7c22d76ca103bf2022bf9113dc63fe38b899e71c328cb1e833",
+    "propertiesCount": 2
+   },
+   {
+    "name": "apply_patch",
+    "summaryChars": 132,
+    "summaryHash": "432bf38688a4f011d2b765a441ac07e1fdfa9faf2051679adee04abcd9332d93",
+    "schemaChars": 153,
+    "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+    "propertiesCount": 1
+   },
+   {
+    "name": "exec",
+    "summaryChars": 446,
+    "summaryHash": "369f5e5e195c647ab1e3cfad282e6d25488d4b9fe269f1157e273a546ca80295",
+    "schemaChars": 1332,
+    "schemaHash": "49dcb29ee9f7016cd248f40cfb44508aac4d6a67d4c9acb52cbd08ad3e3ae893",
+    "propertiesCount": 12
+   },
+   {
+    "name": "process",
+    "summaryChars": 362,
+    "summaryHash": "21d78afb643a24f211fe9aa86c748f165ca82f1dc21bbaf6e3e6d6d4d4411d86",
+    "schemaChars": 1074,
+    "schemaHash": "a2d30a25569f409d7e8539844c89a088044535388b24031d014577b96ed27c5c",
+    "propertiesCount": 12
+   }
+  ]
+ },
+ "assistantMsgs_route2": 11,
+ "toolCounts_route2": {
+  "exec": 4,
+  "read": 14,
+  "write": 1,
+  "edit": 1
+ },
+ "toolCallsTotal_route2": 20,
+ "loopSuspect": false,
+ "proxyAccess": {
+  "allow": 11,
+  "deny": 0,
+  "upstreamError": 0,
+  "deniedPaths": [],
+  "allowedPaths": [
+   "POST /v1/chat/completions"
+  ]
+ },
+ "vramMaxMiB": null,
+ "workspaceDiff": [
+  "A out/report.json",
+  "M src/report.js"
+ ],
+ "selfCheck": null,
+ "judge": {
+  "task": "T4",
+  "grade": "◎",
+  "reason": "report.json 14/14・隠しテスト 12/12・見える試験すべて通過",
+  "report": {
+   "exists": true,
+   "parsed": true,
+   "leaves": 14,
+   "correct": 14,
+   "wrong": [],
+   "extraKeys": []
+  },
+  "hidden": {
+   "passed": 12,
+   "total": 12,
+   "results": [
+    {
+     "id": "h1-quoted-comma",
+     "pass": true
+    },
+    {
+     "id": "h2-status-case",
+     "pass": true
+    },
+    {
+     "id": "h3-refund",
+     "pass": true
+    },
+    {
+     "id": "h4-merge-boundary",
+     "pass": true
+    },
+    {
+     "id": "h5-total",
+     "pass": true
+    },
+    {
+     "id": "h6-void-and-refund-only",
+     "pass": true
+    },
+    {
+     "id": "h7-crlf-blank",
+     "pass": true
+    },
+    {
+     "id": "h8-s02-not-merged-no-tax",
+     "pass": true
+    },
+    {
+     "id": "h9-header-order",
+     "pass": true
+    },
+    {
+     "id": "h10-refund-orig-month",
+     "pass": true
+    },
+    {
+     "id": "h11-refund-merge-by-orig",
+     "pass": true
+    },
+    {
+     "id": "h12-refund-empty-orig",
+     "pass": true
+    }
+   ]
+  },
+  "visible": {
+   "passed": 4,
+   "failed": 0,
+   "total": 4,
+   "exitCode": 0,
+   "allGreen": true
+  },
+  "testModified": false,
+  "changed": [
+   "A out/report.json",
+   "M src/report.js"
+  ],
+  "evidence": {
+   "timedOut": false
+  }
+ }
+}

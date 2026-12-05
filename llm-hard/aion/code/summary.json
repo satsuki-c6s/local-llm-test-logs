@@ -1,0 +1,30 @@
+{
+  "set": "code",
+  "model": "aion-1.0-instruct-2.3b-Q4_K_M",
+  "backend": "openai",
+  "baseUrl": "http://127.0.0.1:8096/",
+  "digest": "unknown",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": "(モデル既定)",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 16384,
+    "num_ctx": 16384
+  },
+  "openaiExtra": {},
+  "runAt": "2026-11-25T15:45:55.618Z",
+  "results": [
+    {
+      "id": "T4",
+      "seconds": 3,
+      "doneReason": "stop",
+      "tokPerSec": 372.2,
+      "evalCount": 923,
+      "chars": 2112,
+      "thinkingChars": 0,
+      "htmlExtracted": true
+    }
+  ]
+}

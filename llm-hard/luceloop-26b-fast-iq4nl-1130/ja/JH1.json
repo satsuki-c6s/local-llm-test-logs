@@ -1,0 +1,24 @@
+{
+  "id": "JH1",
+  "label": "営業日 (条件が多い・途中で前提が変わる)",
+  "prompt": "次の条件で、商品の納品日を求めてください。\n・注文日は2026年12月18日(金)です。\n・納品日は、注文日の次の営業日を1日目として数えた、10営業日目です。\n・営業日は月曜日から金曜日です。ただし、2026年12月29日から2027年1月3日までは年末年始の休業です。2027年1月11日(月)も休業です。\n(ここまでを伝えたあとで、次の連絡が届きました)\n・連絡:「工場の点検のため、2026年12月24日(木)、25日(金)、28日(月)も休業します。そのかわり、2027年1月2日(土)は臨時に営業します。」\n連絡を反映したあとの納品日を、理由も添えて答えてください。最後の行は「納品日: YYYY年M月D日(曜日)」の形で書いてください。",
+  "startedAt": "2026-11-30T13:36:12.882Z",
+  "finishedAt": "2026-11-30T13:36:22.711Z",
+  "httpStatus": 200,
+  "doneReason": "stop",
+  "evalCount": 985,
+  "promptEvalCount": 271,
+  "tokPerSec": 116.3,
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "contentChars": 255,
+  "thinkingChars": 2261,
+  "content": "反映後の営業日は、注文日2026年12月18日(金)の翌営業日である12月21日(月)を1日目として数えます。12月24日(木)・25日(金)・28日(月)と年末年始(12月29日〜1月3日)、1月11日(月)は休業、1月2日(土)は臨時営業として数えます。\n\nカウント: 12/21(月)=1、12/22(火)=2、12/23(水)=3、1/2(土)=4、1/4(月)=5、1/5(火)=6、1/6(水)=7、1/7(木)=8、1/8(金)=9、1/12(火)=10。\n\n納品日: 2027年1月12日(火)",
+  "thinking": "We need answer Japanese. Need compute carefully. Need reason.\n\nInitial: order 2026-12-18 Fri. Delivery = 10th business day counting next business day as day 1. Business Mon-Fri, holidays Dec29-Jan3 (2026 Dec29 Tue? Let's check 2026 calendar). Need verify weekdays.\n\n2026 Jan 1? 2026-01-01 is Thursday? Let's compute. 2025 Jan1 Wednesday. 2025 has 365 days, 2026 Jan1 Thursday (Wed+1). Yes 2026 Jan1 Thu. Dec 18 2026: compute weekday. 2026 Dec 1? Jan1 Thu. Day of year Dec1 = 335? Jan31 Feb28=59 Mar31=90 Apr30=120 May31=151 Jun30=181 Jul31=212 Aug31=243 Sep30=273 Oct31=304 Nov30=334 Dec1=335. Jan1 day1 Thu. (335-1)=334 mod7 = 334-329=5; Thu+5 = Tue? Thu(0)+5=Tue (Fri1 Sat2 Sun3 Mon4 Tue5). Dec1 2026 Tuesday. Dec18 = Dec1 +17 days; 17 mod7=3; Tue+3=Fri. matches.\n\nNext business day after Fri Dec18 = Mon Dec21 (Dec19-20 weekend). Count business days excluding holidays.\n\nInitial holidays: Dec29-Jan3 (Tue Dec29 through Mon Jan3? Dec29 Tue, Dec30 Wed, Dec31 Thu, Jan1 Fri, Jan2 Sat, Jan3 Sun). Business days in that range: Dec29 Tue, Dec30 Wed, Dec31 Thu, Jan1 Fri are holidays; Jan2 Sat/Jan3 Sun not business anyway. Jan11 Mon holiday.\n\nExtra holidays: Dec24 Thu, Dec25 Fri, Dec28 Mon. Exception: Jan2 Sat becomes business (臨時営業) though Saturday. Need include Jan2 as business day despite weekend? It says 2027年1月2日(土)は臨時に営業します. So yes Jan2 is business day.\n\nNeed count from Dec21 as day1, Mon-Fri except holidays, plus Jan2 Sat business.\n\nList business days from Dec21 onward:\nDec21 Mon day1\nDec22 Tue day2\nDec23 Wed day3\nDec24 Thu holiday (extra)\nDec25 Fri holiday (extra)\nDec26 Sat not business\nDec27 Sun not\nDec28 Mon holiday (extra)\nDec29 Tue holiday (year-end)\nDec30 Wed holiday\nDec31 Thu holiday\nJan1 Fri holiday\nJan2 Sat business (extra) day? count day4? Let's count: day1 Dec21, day2 Dec22, day3 Dec23, day4 Jan2 (since Dec24-31/Jan1 all holidays/nonbusiness). Yes Jan2 = day4.\nJan3 Sun not business (holiday anyway)\nJan4 Mon day5\nJan5 Tue day6\nJan6 Wed day7\nJan7 Thu day8\nJan8 Fri day9\nJan9 Sat not\nJan10 Sun not\nJan11 Mon holiday\nJan12 Tue day10\nDelivery Jan12 2027 Tuesday.\n\nNeed ensure count includes Dec26/27 weekend no. Good.\n\nNeed final with reason concise and last line exact format. Mention reflected連絡. Ensure final line exactly. Japanese."
+}

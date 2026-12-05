@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>薄暗い大聖堂 3D アニメーション</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+    }
+    canvas {
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="800" height="600"></canvas>
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+
+    // 1. WebGL で空間を描く (WebGL2)
+    ctx.webgl = true;
+    ctx.canvas.width = w;
+    ctx.canvas.height = h;
+
+    // 2. 全体に薄暗い色
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+
+    // 3. 色付き壁画 (1つの大きなパターン)
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillRect(0, 0, w, h / 2); // 背景壁画
+
+    // 4. 色ガラスのステンドグラス (コードで描く)
+    ctx.fillStyle = '#ff6b6b';
+    ctx.fillRect(0, h / 2, w, h / 4); // 上部のステンドグラス
+
+    // 5. 窓から斜めに差し込む光の筋 (コードで描く)
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, h / 2 + 20, w, 40); // 窓の下部の光の筋
+
+    // 6. カメラのゆっくり動き (無制御)
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, h / 2, w, 40); // 窓の下部を更新
+    }
+    animate();
+
+    // 7. ウィンドウサイズ変更に対応
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, h / 2, w, 40);
+    });
+  </script>
+</body>
+</html>

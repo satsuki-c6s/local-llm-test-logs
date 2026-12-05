@@ -1,0 +1,134 @@
+{
+ "task": "code-T4",
+ "dir": "<repo>\\docs\\llm-hard-results\\daisyrose-27b-1125\\code",
+ "judgedAt": "2026-11-25T14:28:28.754Z",
+ "doneReason": "stop",
+ "html": true,
+ "container": {
+  "name": "llmhard-1125-judge-1795616908755",
+  "status": 0,
+  "signal": null,
+  "stderrTail": ""
+ },
+ "checks": {
+  "J0": true,
+  "J1": true,
+  "J2nbw": false,
+  "J2dim": true,
+  "J3": false,
+  "J4": false,
+  "J5": true,
+  "J6": false
+ },
+ "metrics": {
+  "shots": [
+   {
+    "mean": 0.04260550480089409,
+    "fracNotBlack": 0.026212022569444444,
+    "fracWhite": 0,
+    "fracDark": 0.9897634548611111,
+    "fracBright": 0.0019021267361111112,
+    "p50": 0.039,
+    "p99": 0.205,
+    "fracSat": 0.011025390625,
+    "hueBins": [
+     0.0033040364583333333,
+     0,
+     0.0032411024305555557,
+     0.002455512152777778,
+     0,
+     0.0020247395833333333
+    ]
+   },
+   {
+    "mean": 0.041775350161077106,
+    "fracNotBlack": 0.02405056423611111,
+    "fracWhite": 0,
+    "fracDark": 0.9902300347222223,
+    "fracBright": 0.001794704861111111,
+    "p50": 0.037,
+    "p99": 0.193,
+    "fracSat": 0.009396701388888888,
+    "hueBins": [
+     0.003046875,
+     0,
+     0.002717013888888889,
+     0.0020768229166666665,
+     0,
+     0.0015559895833333333
+    ]
+   },
+   {
+    "mean": 0.04093554648971964,
+    "fracNotBlack": 0.022237413194444444,
+    "fracWhite": 0,
+    "fracDark": 0.990869140625,
+    "fracBright": 0.0016829427083333334,
+    "p50": 0.037,
+    "p99": 0.181,
+    "fracSat": 0.008089192708333333,
+    "hueBins": [
+     0.0027723524305555557,
+     0,
+     0.0023307291666666667,
+     0.0017795138888888889,
+     0,
+     0.0012065972222222222
+    ]
+   }
+  ],
+  "resizeShot": {
+   "mean": 0.04540792794519681,
+   "fracNotBlack": 0.03570793650793651,
+   "fracWhite": 0,
+   "fracDark": 0.9861333333333333,
+   "fracBright": 0.0026063492063492064,
+   "p50": 0.037,
+   "p99": 0.319,
+   "fracSat": 0.014782539682539682,
+   "hueBins": [
+    0.0046,
+    0,
+    0.004303174603174603,
+    0.0031746031746031746,
+    0,
+    0.0027047619047619047
+   ]
+  },
+  "diffs": [
+   0.03446506076388889,
+   0.022667100694444445
+  ]
+ },
+ "hook": {
+  "gl": [
+   "webgl"
+  ],
+  "ctx2d": 0,
+  "draws": 1180
+ },
+ "drawsAt": [
+  460,
+  790,
+  1150
+ ],
+ "resize": {
+  "glCanvas": true,
+  "cover": 1,
+  "bufW": 900,
+  "bufH": 700,
+  "cssW": 900,
+  "cssH": 700
+ },
+ "pageErrors": [],
+ "consoleErrors": [],
+ "externalRequests": [],
+ "chromium": "149.0.7827.55",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "grade": "×",
+ "reason": "黒か白の画面 (J2nbw)",
+ "videoFrameChange": {
+  "1-4s": 0.053836805555555554,
+  "4-7s": 0.042708333333333334
+ }
+}

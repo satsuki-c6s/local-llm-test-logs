@@ -1,0 +1,56 @@
+{
+ "dir": "docs/llm-hard-results/raon-1-mini-1125/ja",
+ "judgedAt": "2026-11-25T15:21:15.744Z",
+ "results": {
+  "JH1": {
+   "doneReason": "stop",
+   "grade": "△",
+   "reason": "1 つだけ間違えた答え 2027-1-13(水): 11 営業日目 (1/2 の臨時営業を無視)",
+   "formatLine": true,
+   "got": {
+    "Y": 2027,
+    "M": 1,
+    "D": 13,
+    "W": "水"
+   }
+  },
+  "JH2": {
+   "doneReason": "stop",
+   "grade": "△",
+   "reason": "落ちた検査 c3・c4",
+   "fails": [
+    "c3",
+    "c4"
+   ],
+   "detail": {
+    "sentences": 4,
+    "chars": 66,
+    "katakana": "ロビ",
+    "gokyoryoku": 1,
+    "facts": {
+     "date": true,
+     "weekday": true,
+     "time": true,
+     "place": true,
+     "duration": true
+    },
+    "stale": []
+   }
+  },
+  "JH3": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "形の行: 選んだ [3,7]・余分 []・抜け [1,6,9]",
+   "picked": [
+    3,
+    7
+   ],
+   "extra": [],
+   "missing": [
+    1,
+    6,
+    9
+   ]
+  }
+ }
+}

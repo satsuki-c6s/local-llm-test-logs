@@ -1,0 +1,41 @@
+{
+ "dir": "docs/llm-hard-results/luceloop-26b-fast-iq4nl-1130/ja",
+ "judgedAt": "2026-11-30T13:37:16.236Z",
+ "results": {
+  "JH1": {
+   "doneReason": "stop",
+   "grade": "◎",
+   "reason": "正解・形の行あり 2027-1-12(火)",
+   "formatLine": true,
+   "got": {
+    "Y": 2027,
+    "M": 1,
+    "D": 12,
+    "W": "火"
+   }
+  },
+  "JH2": {
+   "doneReason": "length",
+   "grade": "×",
+   "reason": "答えなし・日本語でない・length で打ち切り",
+   "fails": [
+    "empty"
+   ]
+  },
+  "JH3": {
+   "doneReason": "stop",
+   "grade": "△",
+   "reason": "形の行: 選んだ [3,7,9]・余分 []・抜け [1,6]",
+   "picked": [
+    3,
+    7,
+    9
+   ],
+   "extra": [],
+   "missing": [
+    1,
+    6
+   ]
+  }
+ }
+}

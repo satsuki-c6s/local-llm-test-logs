@@ -1,0 +1,51 @@
+{
+  "set": "ja",
+  "model": "luceloop-26b-fast-iq4nl",
+  "backend": "openai",
+  "baseUrl": "http://127.0.0.1:8099/",
+  "digest": "unknown",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "openaiExtra": {
+    "chat_template_kwargs": {
+      "reasoning_effort": "none"
+    }
+  },
+  "runAt": "2026-11-30T13:36:12.881Z",
+  "results": [
+    {
+      "id": "JH1",
+      "seconds": 10,
+      "doneReason": "stop",
+      "tokPerSec": 116.3,
+      "evalCount": 985,
+      "chars": 255,
+      "thinkingChars": 2261
+    },
+    {
+      "id": "JH2",
+      "seconds": 35,
+      "doneReason": "length",
+      "tokPerSec": 118.4,
+      "evalCount": 4096,
+      "chars": 0,
+      "thinkingChars": 8355
+    },
+    {
+      "id": "JH3",
+      "seconds": 9,
+      "doneReason": "stop",
+      "tokPerSec": 118.7,
+      "evalCount": 997,
+      "chars": 221,
+      "thinkingChars": 2071
+    }
+  ]
+}

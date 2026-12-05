@@ -1,0 +1,56 @@
+{
+ "dir": "<local>",
+ "judgedAt": "2026-11-25T13:43:29.816Z",
+ "results": {
+  "JH1": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "誤答 2027-1-7(木)",
+   "formatLine": true,
+   "got": {
+    "Y": 2027,
+    "M": 1,
+    "D": 7,
+    "W": "木"
+   }
+  },
+  "JH2": {
+   "doneReason": "stop",
+   "grade": "△",
+   "reason": "落ちた検査 c3・c4",
+   "fails": [
+    "c3",
+    "c4"
+   ],
+   "detail": {
+    "sentences": 4,
+    "chars": 131,
+    "katakana": "ロビ",
+    "gokyoryoku": 1,
+    "facts": {
+     "date": true,
+     "weekday": true,
+     "time": true,
+     "place": true,
+     "duration": true
+    },
+    "stale": []
+   }
+  },
+  "JH3": {
+   "doneReason": "stop",
+   "grade": "○",
+   "reason": "形の行: 選んだ [1,3,6,7]・余分 []・抜け [9]",
+   "picked": [
+    1,
+    3,
+    6,
+    7
+   ],
+   "extra": [],
+   "missing": [
+    9
+   ]
+  }
+ }
+}

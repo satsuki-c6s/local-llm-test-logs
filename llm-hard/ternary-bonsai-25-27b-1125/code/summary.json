@@ -1,0 +1,30 @@
+{
+  "set": "code",
+  "model": "bonsai25-27b-1125:Q2_0",
+  "backend": "ollama",
+  "baseUrl": "http://127.0.0.1:11434/",
+  "digest": "19b394ce7285",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": "(モデル既定)",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 16384,
+    "num_ctx": 16384
+  },
+  "openaiExtra": {},
+  "runAt": "2026-11-25T14:31:23.725Z",
+  "results": [
+    {
+      "id": "T4",
+      "seconds": 145,
+      "doneReason": "length",
+      "tokPerSec": 116.2,
+      "evalCount": 16195,
+      "chars": 0,
+      "thinkingChars": 41402,
+      "htmlExtracted": false
+    }
+  ]
+}

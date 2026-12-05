@@ -1,0 +1,66 @@
+{
+ "dir": "docs/llm-hard-results/orbitlm-1.8b-thinking-1130/ja",
+ "judgedAt": "2026-11-30T09:53:36.976Z",
+ "results": {
+  "JH1": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "誤答 2027-1-2(土)",
+   "formatLine": true,
+   "got": {
+    "Y": 2027,
+    "M": 1,
+    "D": 2,
+    "W": "土"
+   }
+  },
+  "JH2": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "落ちた検査 c2・c3・c4・c5・c7",
+   "fails": [
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c7"
+   ],
+   "detail": {
+    "sentences": 14,
+    "chars": 291,
+    "katakana": "ロビ",
+    "gokyoryoku": 4,
+    "facts": {
+     "date": true,
+     "weekday": true,
+     "time": true,
+     "place": true,
+     "duration": true
+    },
+    "stale": [
+     "12月3日",
+     "(木)",
+     "3階",
+     "12月3日",
+     "(木)",
+     "3階"
+    ]
+   }
+  },
+  "JH3": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "形の行なし (最後の行の番号): 選んだ [1,3]・余分 []・抜け [6,7,9]",
+   "picked": [
+    1,
+    3
+   ],
+   "extra": [],
+   "missing": [
+    6,
+    7,
+    9
+   ]
+  }
+ }
+}

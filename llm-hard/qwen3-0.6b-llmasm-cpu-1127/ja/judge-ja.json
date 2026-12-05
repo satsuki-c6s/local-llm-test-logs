@@ -1,0 +1,62 @@
+{
+ "dir": "docs/llm-hard-results/qwen3-0.6b-llmasm-cpu-1127/ja",
+ "judgedAt": "2026-11-27T00:32:59.035Z",
+ "results": {
+  "JH1": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "誤答 2027-1-2(土)",
+   "formatLine": true,
+   "got": {
+    "Y": 2027,
+    "M": 1,
+    "D": 2,
+    "W": "土"
+   }
+  },
+  "JH2": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "落ちた検査 c2・c3・c4・c6・c7",
+   "fails": [
+    "c2",
+    "c3",
+    "c4",
+    "c6",
+    "c7"
+   ],
+   "detail": {
+    "sentences": 3,
+    "chars": 68,
+    "katakana": "ロビ",
+    "gokyoryoku": 1,
+    "facts": {
+     "date": false,
+     "weekday": false,
+     "time": true,
+     "place": true,
+     "duration": false
+    },
+    "stale": [
+     "12月3日",
+     "(木)",
+     "3階"
+    ]
+   }
+  },
+  "JH3": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "形の行なし (最後の行の番号): 選んだ []・余分 []・抜け [1,3,6,7,9]",
+   "picked": [],
+   "extra": [],
+   "missing": [
+    1,
+    3,
+    6,
+    7,
+    9
+   ]
+  }
+ }
+}

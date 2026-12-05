@@ -1,0 +1,30 @@
+{
+  "set": "code",
+  "model": "daisyrose-27b-1125:Q4_K_M",
+  "backend": "ollama",
+  "baseUrl": "http://127.0.0.1:11434/",
+  "digest": "785b3377c427",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": "(モデル既定)",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 16384,
+    "num_ctx": 16384
+  },
+  "openaiExtra": {},
+  "runAt": "2026-11-25T14:21:27.593Z",
+  "results": [
+    {
+      "id": "T4",
+      "seconds": 154,
+      "doneReason": "stop",
+      "tokPerSec": 78.6,
+      "evalCount": 11544,
+      "chars": 11164,
+      "thinkingChars": 15510,
+      "htmlExtracted": true
+    }
+  ]
+}

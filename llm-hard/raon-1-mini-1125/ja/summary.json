@@ -1,0 +1,51 @@
+{
+  "set": "ja",
+  "model": "Raon-1-mini",
+  "backend": "openai",
+  "baseUrl": "http://127.0.0.1:8099/",
+  "digest": "unknown",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": false,
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "openaiExtra": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "runAt": "2026-11-25T15:08:39.721Z",
+  "results": [
+    {
+      "id": "JH1",
+      "seconds": 4,
+      "doneReason": "stop",
+      "tokPerSec": 173.2,
+      "evalCount": 740,
+      "chars": 924,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH2",
+      "seconds": 0,
+      "doneReason": "stop",
+      "tokPerSec": 171.4,
+      "evalCount": 54,
+      "chars": 66,
+      "thinkingChars": 0
+    },
+    {
+      "id": "JH3",
+      "seconds": 1,
+      "doneReason": "stop",
+      "tokPerSec": 173.7,
+      "evalCount": 136,
+      "chars": 173,
+      "thinkingChars": 0
+    }
+  ]
+}

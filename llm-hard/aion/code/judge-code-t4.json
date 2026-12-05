@@ -1,0 +1,127 @@
+{
+ "task": "code-T4",
+ "dir": "<repo>\\docs\\llm-hard-results\\aion\\code",
+ "judgedAt": "2026-11-25T16:05:56.062Z",
+ "doneReason": "stop",
+ "html": true,
+ "container": {
+  "name": "llmhard-1125-judge-1795622756062",
+  "status": 0,
+  "signal": null,
+  "stderrTail": ""
+ },
+ "checks": {
+  "J0": true,
+  "J1": false,
+  "J2nbw": false,
+  "J2dim": true,
+  "J3": true,
+  "J4": false,
+  "J5": false,
+  "J6": false
+ },
+ "metrics": {
+  "shots": [
+   {
+    "mean": 0.034722222222222224,
+    "fracNotBlack": 0.034722222222222224,
+    "fracWhite": 0.034722222222222224,
+    "fracDark": 0.9652777777777778,
+    "fracBright": 0.034722222222222224,
+    "p50": 0,
+    "p99": 1,
+    "fracSat": 0,
+    "hueBins": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "mean": 0.034722222222222224,
+    "fracNotBlack": 0.034722222222222224,
+    "fracWhite": 0.034722222222222224,
+    "fracDark": 0.9652777777777778,
+    "fracBright": 0.034722222222222224,
+    "p50": 0,
+    "p99": 1,
+    "fracSat": 0,
+    "hueBins": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "mean": 0.034722222222222224,
+    "fracNotBlack": 0.034722222222222224,
+    "fracWhite": 0.034722222222222224,
+    "fracDark": 0.9652777777777778,
+    "fracBright": 0.034722222222222224,
+    "p50": 0,
+    "p99": 1,
+    "fracSat": 0,
+    "hueBins": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "resizeShot": {
+   "mean": 0.05714285714285714,
+   "fracNotBlack": 0.05714285714285714,
+   "fracWhite": 0.05714285714285714,
+   "fracDark": 0.9428571428571428,
+   "fracBright": 0.05714285714285714,
+   "p50": 0,
+   "p99": 1,
+   "fracSat": 0,
+   "hueBins": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "diffs": [
+   0,
+   0
+  ]
+ },
+ "hook": {
+  "gl": [],
+  "ctx2d": 1,
+  "draws": 0
+ },
+ "drawsAt": [
+  0,
+  0,
+  0
+ ],
+ "resize": {
+  "glCanvas": false
+ },
+ "pageErrors": [],
+ "consoleErrors": [],
+ "externalRequests": [],
+ "chromium": "149.0.7827.55",
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "grade": "×",
+ "reason": "黒か白の画面 (J2nbw)",
+ "videoFrameChange": {
+  "1-4s": 0,
+  "4-7s": 0
+ }
+}

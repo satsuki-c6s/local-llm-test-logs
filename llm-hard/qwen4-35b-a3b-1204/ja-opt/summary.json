@@ -1,0 +1,51 @@
+{
+  "set": "ja",
+  "model": "qwen4:35b-a3b",
+  "backend": "ollama",
+  "baseUrl": "http://127.0.0.1:11436/",
+  "digest": "2590105c1e3f",
+  "promptsSha256": "bc162b00f1c1be08b40eb8af0a460bb33107c6706b7d25ce93625e6ad7626627",
+  "think": true,
+  "options": {
+    "temperature": 1,
+    "top_p": 0.95,
+    "seed": 42,
+    "num_predict": 16384,
+    "num_ctx": 16384,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repeat_penalty": 1
+  },
+  "openaiExtra": {},
+  "runAt": "2026-12-04T12:52:38.843Z",
+  "results": [
+    {
+      "id": "JH1",
+      "seconds": 16,
+      "doneReason": "stop",
+      "tokPerSec": 199.4,
+      "evalCount": 1964,
+      "chars": 959,
+      "thinkingChars": 2891
+    },
+    {
+      "id": "JH2",
+      "seconds": 28,
+      "doneReason": "stop",
+      "tokPerSec": 178.3,
+      "evalCount": 4960,
+      "chars": 101,
+      "thinkingChars": 11541
+    },
+    {
+      "id": "JH3",
+      "seconds": 35,
+      "doneReason": "stop",
+      "tokPerSec": 162.5,
+      "evalCount": 5666,
+      "chars": 764,
+      "thinkingChars": 14232
+    }
+  ]
+}

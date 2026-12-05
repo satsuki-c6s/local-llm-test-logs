@@ -1,0 +1,9 @@
+{
+ "task": "code-T4",
+ "dir": "<repo>\\docs\\llm-hard-results\\ternary-bonsai-25-27b-1125\\code",
+ "judgedAt": "2026-11-25T14:46:25.623Z",
+ "doneReason": "length",
+ "html": false,
+ "grade": "×",
+ "reason": "length で書き終わらず HTML が無い"
+}

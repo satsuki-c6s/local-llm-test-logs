@@ -1,0 +1,52 @@
+{
+ "dir": "docs/llm-hard-results/qwen4-35b-a3b-1204/ja-opt",
+ "judgedAt": "2026-12-04T12:54:02.308Z",
+ "results": {
+  "JH1": {
+   "doneReason": "stop",
+   "grade": "◎",
+   "reason": "正解・形の行あり 2027-1-12(火)",
+   "formatLine": true,
+   "got": {
+    "Y": 2027,
+    "M": 1,
+    "D": 12,
+    "W": "火"
+   }
+  },
+  "JH2": {
+   "doneReason": "stop",
+   "grade": "◎",
+   "reason": "7 つの検査が全部通る",
+   "fails": [],
+   "detail": {
+    "sentences": 4,
+    "chars": 101,
+    "katakana": "",
+    "gokyoryoku": 1,
+    "facts": {
+     "date": true,
+     "weekday": true,
+     "time": true,
+     "place": true,
+     "duration": true
+    },
+    "stale": []
+   }
+  },
+  "JH3": {
+   "doneReason": "stop",
+   "grade": "◎",
+   "reason": "形の行: 選んだ [1,3,6,7,9]・余分 []・抜け []",
+   "picked": [
+    1,
+    3,
+    6,
+    7,
+    9
+   ],
+   "extra": [],
+   "missing": []
+  }
+ }
+}

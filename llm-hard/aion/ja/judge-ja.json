@@ -1,0 +1,68 @@
+{
+ "dir": "docs/llm-hard-results/aion/ja",
+ "judgedAt": "2026-11-25T15:51:04.106Z",
+ "results": {
+  "JH1": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "誤答 2027-1-3(土)",
+   "formatLine": true,
+   "got": {
+    "Y": 2027,
+    "M": 1,
+    "D": 3,
+    "W": "土"
+   }
+  },
+  "JH2": {
+   "doneReason": "stop",
+   "grade": "△",
+   "reason": "落ちた検査 c2・c3・c4",
+   "fails": [
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "detail": {
+    "sentences": 5,
+    "chars": 70,
+    "katakana": "ロビ",
+    "gokyoryoku": 1,
+    "facts": {
+     "date": true,
+     "weekday": true,
+     "time": true,
+     "place": true,
+     "duration": true
+    },
+    "stale": []
+   }
+  },
+  "JH3": {
+   "doneReason": "stop",
+   "grade": "×",
+   "reason": "形の行なし (最後の行の番号): 選んだ [2,3,4,5,6,7,8,9,10]・余分 [2,4,5,8,10]・抜け [1]",
+   "picked": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "extra": [
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "missing": [
+    1
+   ]
+  }
+ }
+}
