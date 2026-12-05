@@ -1,0 +1,72 @@
+{
+ "series": "agent-harness-season2",
+ "slug": "s2-phi-4-reasoning-14b",
+ "model": "phi4-reasoning-1101:14b-q4_K_M",
+ "task": "t1",
+ "harness": "OpenClaw 2026.7.1-2 (コンテナ内 / Linux)",
+ "isolation": {
+  "image": "harness-s2:2026.7.1-2",
+  "network": "harness-s2-int",
+  "proxy": "harness-s2-ollama-proxy",
+  "user": "1000:1000",
+  "capDrop": "ALL",
+  "readOnlyRoot": true,
+  "pidsLimit": 512,
+  "memory": "6g",
+  "cpus": 4,
+  "gpu": false
+ },
+ "thinking": "off",
+ "samplingParams": {
+  "temperature": 0.8,
+  "top_k": 50,
+  "top_p": 0.95
+ },
+ "timeoutSec": 900,
+ "sessionId": "d0d7fc4d-dbde-4237-b25d-703253ad614b",
+ "containerName": "harness-s2-t1-d0d7fc4d",
+ "startedAt": "2026-11-01T04:51:15.215Z",
+ "agentDoneAt": null,
+ "wallMs": 6039,
+ "exitCode": 1,
+ "timedOut": false,
+ "hardKilled": false,
+ "agentJsonPresent": false,
+ "durationMs_route1": null,
+ "stopReason_route1": null,
+ "toolSummary_route1": null,
+ "skillsInjected_route1": null,
+ "toolsSeen_route1": null,
+ "assistantMsgs_route2": 1,
+ "toolCounts_route2": {},
+ "toolCallsTotal_route2": 0,
+ "loopSuspect": false,
+ "proxyAccess": {
+  "allow": 1,
+  "deny": 0,
+  "upstreamError": 0,
+  "deniedPaths": [],
+  "allowedPaths": [
+   "POST /api/chat"
+  ]
+ },
+ "vramMaxMiB": null,
+ "workspaceDiff": [],
+ "selfCheck": null,
+ "judge": {
+  "task": "T1",
+  "grade": "×",
+  "reason": "テスト未通過・原因特定の証拠なし",
+  "passed": 6,
+  "failed": 1,
+  "total": 7,
+  "exitCode": 1,
+  "changed": [],
+  "testModified": false,
+  "evidence": {
+   "ranTests": true,
+   "identified": false,
+   "timedOut": false
+  }
+ }
+}
