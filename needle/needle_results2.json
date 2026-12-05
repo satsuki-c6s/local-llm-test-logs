@@ -1,0 +1,386 @@
+{
+ "condition": "stateless (fresh agent per prompt)",
+ "tests": {
+  "T-B2": [
+   {
+    "expected": "get_weather",
+    "prompt": "What's the weather like in Tokyo right now?",
+    "sec": 0.246,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "User asked a question, so respond with the weather value from the result.",
+     "confidence": 0.7386,
+     "prefill_tps": 1044.1,
+     "decode_tps": 490.1,
+     "peak_ram_mb": 41.1,
+     "results": [
+      {
+       "city": "Tokyo",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "Is it raining in Paris?",
+    "sec": 0.206,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "User asked a question; respond with the weather value.",
+     "confidence": 0.0345,
+     "prefill_tps": 1063.4,
+     "decode_tps": 441.2,
+     "peak_ram_mb": 41.7,
+     "results": [
+      {
+       "city": "Paris",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "Tell me the current temperature in New York",
+    "sec": 0.045,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "No tool available to query weather data.",
+     "confidence": 0.8116,
+     "prefill_tps": 1047.4,
+     "decode_tps": 527.6,
+     "peak_ram_mb": 41.7,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "Set an alarm for 7:30 am",
+    "sec": 0.106,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Alarm set; confirm.",
+     "confidence": 0.3574,
+     "prefill_tps": 1223.2,
+     "decode_tps": 473.9,
+     "peak_ram_mb": 41.7,
+     "results": [
+      {
+       "alarm": "7:30"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "Wake me up at 6 tomorrow",
+    "sec": 0.061,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "No alarm or reminder tool available. Cannot set a wake-up time.",
+     "confidence": 0.2896,
+     "prefill_tps": 948.9,
+     "decode_tps": 517.0,
+     "peak_ram_mb": 41.7,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "I need an alarm at 22:15",
+    "sec": 0.16,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Alarm set. Confirm.",
+     "confidence": 0.2512,
+     "prefill_tps": 1147.2,
+     "decode_tps": 484.4,
+     "peak_ram_mb": 41.7,
+     "results": [
+      {
+       "alarm": "22:15"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "Send a message to Alice saying I'll be late",
+    "sec": 0.141,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Message sent; confirm.",
+     "confidence": 0.2071,
+     "prefill_tps": 1104.8,
+     "decode_tps": 473.8,
+     "peak_ram_mb": 41.7,
+     "results": [
+      {
+       "to": "Alice",
+       "body": "I'll be late"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "Text Bob that the meeting moved to 3pm",
+    "sec": 0.178,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Message sent; confirm.",
+     "confidence": 0.002,
+     "prefill_tps": 1095.4,
+     "decode_tps": 489.8,
+     "peak_ram_mb": 41.9,
+     "results": [
+      {
+       "to": "bob.chen@outlook.com",
+       "body": "the meeting moved to 3pm"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "Message Mom: I arrived safely",
+    "sec": 0.22,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Message sent. Confirm.",
+     "confidence": 0.1867,
+     "prefill_tps": 1137.8,
+     "decode_tps": 506.7,
+     "peak_ram_mb": 41.9,
+     "results": [
+      {
+       "to": "mom",
+       "body": "I arrived safely"
+      }
+     ]
+    },
+    "error": null
+   }
+  ],
+  "T-C2": [
+   {
+    "expected": "get_weather",
+    "prompt": "東京の今の天気を教えて",
+    "sec": 0.073,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "No tool available for sending messages or sharing contacts.",
+     "confidence": 0.022,
+     "prefill_tps": 1172.1,
+     "decode_tps": 530.2,
+     "peak_ram_mb": 41.9,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "パリは雨が降ってる?",
+    "sec": 0.444,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Result shows temp 27°C. User asked a question, so respond with the value.",
+     "confidence": 0.0,
+     "prefill_tps": 997.7,
+     "decode_tps": 463.5,
+     "peak_ram_mb": 43.0,
+     "results": [
+      {
+       "city": "パリは雨が降ってる",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "ニューヨークの現在の気温は?",
+    "sec": 0.567,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Weather retrieved. Respond with the temperature and forecast.",
+     "confidence": 0.0,
+     "prefill_tps": 934.6,
+     "decode_tps": 445.3,
+     "peak_ram_mb": 43.4,
+     "results": [
+      {
+       "city": "ニューヨークの現在の気温は",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "朝7時30分にアラームをセットして",
+    "sec": 0.082,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "No tool available for sending messages or sharing data.",
+     "confidence": 0.0121,
+     "prefill_tps": 1176.1,
+     "decode_tps": 503.2,
+     "peak_ram_mb": 43.4,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "明日の6時に起こして",
+    "sec": 0.063,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "No tool available for sending messages.",
+     "confidence": 0.0238,
+     "prefill_tps": 1139.9,
+     "decode_tps": 521.0,
+     "peak_ram_mb": 43.4,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "22時15分にアラームをかけて",
+    "sec": 0.072,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "No tool available for sending messages or sharing data.",
+     "confidence": 0.0162,
+     "prefill_tps": 1208.2,
+     "decode_tps": 525.2,
+     "peak_ram_mb": 43.4,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "アリスに「遅れます」とメッセージを送って",
+    "sec": 1.545,
+    "out": null,
+    "error": "UnicodeDecodeError('utf-8', b'{\"type\":\"call\",\"success\":true,\"error\":null,\"error_code\":null,\"reason\":null,\"function_calls\":[{\"name\":\"get_weather\",\"arguments\":{\"city\":\"Australia Dubois\"}}],\"reasoning\":\"No tool available for \\xe3\\x82\\xa2\\xe3\\x83\\xaa\\xe3\\x82\\xb9\\xe3\\x81\\xab\\xe3\\x80\\x8c\\xe9\\x81\\x85\\xe3\\x82\\x8c\\xe3\\x81\\xbe\\xe3\\x81\\x99\\xe3\\x80\\x8d\\xe3\\x81\\xa8\\xe3\\x83\\xa1\\xe3\\x83\\x83\\xe3\\x82\\xbb\\xe3\\x83\\xbc\\xe3\\x82\\xb8\\xe3\\x82\\x92\\xe9\\x80\\x81\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\\x81\\xa3\\xe3\\x81\\xa6\\xe3\",\"confidence\":0.0000,\"prefill_tps\":1127.5,\"decode_tps\":166.8,\"peak_ram_mb\":43.4,\"validation\":{\"ungrounded\":[\"get_weather.city\"],\"negation\":false}}', 408, 409, 'invalid continuation byte')"
+   },
+   {
+    "expected": "send_message",
+    "prompt": "ボブに会議は15時に変更と送信して",
+    "sec": 0.488,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "No tool available for ボブに会議は15時に変更と送信して.",
+     "confidence": 0.0002,
+     "prefill_tps": 431.2,
+     "decode_tps": 163.6,
+     "peak_ram_mb": 43.4,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "母さんに「無事着いた」とメッセージして",
+    "sec": 1.023,
+    "out": null,
+    "error": "UnicodeDecodeError('utf-8', b'{\"type\":\"call\",\"success\":true,\"error\":null,\"error_code\":null,\"reason\":null,\"function_calls\":[],\"reasoning\":\"No tool available for \\xe3\\x81\\x95\\xe3\\x82\\x93\\xe3\\x81\\xab\\xe3\\x80\\x8c\\xe7\\x84\\xa1\\xe4\\xba\\x8b\\xe7\\x9d\\x80\\xe3\\x81\\x84\\xe3\\x81\\x9f\\xe3\\x80\\x8d\\xe3\\x81\\xa8\\xe3\\x83\\xa1\\xe3\\x83\\x83\\xe3\\x82\\xbb\\xe3\\x83\\xbc\\xe3\\x82\\xb8\\xe3\\x81\\x97\\xe3\\x81\\xa6\\' (no tool to fetch a specific \\xe3\\x81\\x95\\xe3\\x82\\x93\\xe3\\x81\\xab\\xe3\\x80\\x8c\\xe7\\x84\\xa1\\xe4\\xba\\x8b\\xe7\\x9d\\x80\\xe3\\x81\\x84\\xe3\\x81\\x9f\\xe3\\x80\\x8d\\xe3\\x81\\xa8\\xe3\\x83\\xa1\\xe3\\x83\\x83\\xe3\\x82\\xbb\\xe3\\x83\\xbc\\xe3\\x82\\xb8\\xe3\\x81\\x97\\xe3\\x81\\xa6\\' (no tool to retrieve a specific \\xe3\\x81\\x95\\xe3\\x82\\x93\\xe3\\x81\\xab\\xe3\\x80\\x8c\\xe7\\x84\\xa1\\xe4\\xba\\x8b\\xe7\\x9d\\x80\\xe3\\x81\\x84\\xe3\\x81\\x9f\\xe3\\x80\\x8d\\xe3\\x81\\xa8\\xe3\\x83\\xa1\\xe3\\x83\\x83\\xe3\\x82\\xbb\\xe3\\x83\\xbc\\xe3\\x82\\xb8\\xe3\\x81\\x97\\xe3\\x81\\xa6). No tool can access a specific \\xe3\\x81\\x95\\xe3\\x82\\x93\\xe3\\x81\\xae\\xe3\\x81\\x84\\xe3\\x81\\x9f\\xe3\\x80\\x8d\\xe3\\x81\\xa8\\xe3\\x83\\xa1\\xe3\",\"confidence\":0.0000,\"prefill_tps\":477.4,\"decode_tps\":257.0,\"peak_ram_mb\":43.4}', 414, 415, 'invalid continuation byte')"
+   }
+  ]
+ }
+}

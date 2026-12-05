@@ -1,0 +1,473 @@
+{
+ "pkg_version": "2.0.8",
+ "tests": {
+  "T-A": {
+   "init_sec": 4.787,
+   "sec": 0.207,
+   "out": {
+    "type": "respond",
+    "success": true,
+    "error": null,
+    "error_code": null,
+    "reason": null,
+    "function_calls": [],
+    "reasoning": "User asked a question, respond with the weather value from results.",
+    "confidence": 0.6826,
+    "prefill_tps": 903.3,
+    "decode_tps": 344.0,
+    "peak_ram_mb": 114.9,
+    "results": [
+     {
+      "city": "Lagos",
+      "temp_c": 27
+     }
+    ]
+   },
+   "error": null
+  },
+  "T-B": [
+   {
+    "expected": "get_weather",
+    "prompt": "What's the weather like in Tokyo right now?",
+    "sec": 0.742,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "User asked a question, so respond with the weather value from the result.",
+     "confidence": 0.7386,
+     "prefill_tps": 297.0,
+     "decode_tps": 135.7,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "city": "Tokyo",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "Is it raining in Paris?",
+    "sec": 0.573,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "User asked a question, so respond with the weather info from the result.",
+     "confidence": 0.3151,
+     "prefill_tps": 331.6,
+     "decode_tps": 148.9,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "city": "Paris",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "Tell me the current temperature in New York",
+    "sec": 0.504,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "User asked a question, so respond with the concrete values from the results.",
+     "confidence": 0.1524,
+     "prefill_tps": 369.1,
+     "decode_tps": 140.7,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "city": "New York",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "Set an alarm for 7:30 am",
+    "sec": 0.32,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "User asked a question, so respond with the concrete values from the results.",
+     "confidence": 0.0653,
+     "prefill_tps": 519.7,
+     "decode_tps": 304.4,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "alarm": "7:30 AM"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "Wake me up at 6 tomorrow",
+    "sec": 0.287,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "User asked a question, so respond with the concrete values from the results.",
+     "confidence": 0.028,
+     "prefill_tps": 628.4,
+     "decode_tps": 304.1,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "alarm": "6:00 AM"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "I need an alarm at 22:15",
+    "sec": 0.504,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "All three tasks completed. Report the concrete values from the results: the alarm at 6:00 AM, the weather, and the alarm at 7:30 AM.",
+     "confidence": 0.0188,
+     "prefill_tps": 615.4,
+     "decode_tps": 161.9,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "alarm": "22:15"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "Send a message to Alice saying I'll be late",
+    "sec": 0.685,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "All three tasks completed. Report the concrete values from the results: the alarm at 6:00 AM, weather, and the alarm at 7:30 PM.",
+     "confidence": 0.0038,
+     "prefill_tps": 587.0,
+     "decode_tps": 287.5,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "to": "alice@outlook.com",
+       "body": "I'll be late for the party!"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "Text Bob that the meeting moved to 3pm",
+    "sec": 0.707,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "All three actions completed. Report the concrete values from the results: the alarm at 6:00 AM, weather, and the alarm at 7:30 PM.",
+     "confidence": 0.0026,
+     "prefill_tps": 387.9,
+     "decode_tps": 167.8,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "to": "alice@outlook.com",
+       "body": "I'll be late for the party!"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "Message Mom: I arrived safely",
+    "sec": 0.748,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "All three actions completed. Report the concrete values from the results: alarm at 6:00 AM, weather at 7:30 PM, and the message sent to mom.",
+     "confidence": 0.0017,
+     "prefill_tps": 387.0,
+     "decode_tps": 153.6,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "to": "mom",
+       "body": "I'll be late for the party!"
+      }
+     ]
+    },
+    "error": null
+   }
+  ],
+  "T-C": [
+   {
+    "expected": "get_weather",
+    "prompt": "東京の今の天気を教えて",
+    "sec": 1.098,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "All three actions completed. Report the concrete values from the results: alarm at 6:00 AM, weather at 7:30 PM, and message sent to mom.",
+     "confidence": 0.0014,
+     "prefill_tps": 260.5,
+     "decode_tps": 117.9,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "to": "mom",
+       "body": "I'll be late for the party!"
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "パリは雨が降ってる?",
+    "sec": 0.506,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "All three tasks completed. Respond with concrete values from the results.",
+     "confidence": 0.0005,
+     "prefill_tps": 587.4,
+     "decode_tps": 286.6,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "city": "Australia/Sydney",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "get_weather",
+    "prompt": "ニューヨークの現在の気温は?",
+    "sec": 0.54,
+    "out": {
+     "type": "respond",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "The forecast shows 27°C. I'll respond with the concrete value.",
+     "confidence": 0.0005,
+     "prefill_tps": 636.1,
+     "decode_tps": 290.0,
+     "peak_ram_mb": 114.9,
+     "results": [
+      {
+       "city": "Australia/Sydney",
+       "temp_c": 27
+      }
+     ]
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "朝7時30分にアラームをセットして",
+    "sec": 0.202,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "The forecast shows 27°C. The user's question is a simple question, not an action. No tool call needed.",
+     "confidence": 0.0004,
+     "prefill_tps": 665.8,
+     "decode_tps": 294.0,
+     "peak_ram_mb": 114.9,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "明日の6時に起こして",
+    "sec": 0.162,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Previous turn got weather data. New query is a polite closing with no tool-relevant request.",
+     "confidence": 0.0004,
+     "prefill_tps": 659.2,
+     "decode_tps": 302.2,
+     "peak_ram_mb": 114.9,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "set_alarm",
+    "prompt": "22時15分にアラームをかけて",
+    "sec": 84.719,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Previous turn got weather data. Follow-up is a polite closing, no tool call needed.",
+     "confidence": 0.0005,
+     "prefill_tps": 383.4,
+     "decode_tps": 0.4,
+     "peak_ram_mb": 114.9,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "アリスに「遅れます」とメッセージを送って",
+    "sec": 109.771,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "Weather data retrieved. User is asking for a polite reaction, no tool call.",
+     "confidence": 0.0002,
+     "prefill_tps": 24.5,
+     "decode_tps": 0.3,
+     "peak_ram_mb": 114.9,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "ボブに会議は15時に変更と送信して",
+    "sec": 137.595,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "History had no tool to fill a polite request. Follow-up is a casual conversation, no tool call.",
+     "confidence": 0.0002,
+     "prefill_tps": 13.6,
+     "decode_tps": 0.3,
+     "peak_ram_mb": 114.9,
+     "results": []
+    },
+    "error": null
+   },
+   {
+    "expected": "send_message",
+    "prompt": "母さんに「無事着いた」とメッセージして",
+    "sec": 156.583,
+    "out": {
+     "type": "call",
+     "success": true,
+     "error": null,
+     "error_code": null,
+     "reason": null,
+     "function_calls": [],
+     "reasoning": "History had no tool to fill a polite request. Follow-up is a casual conversation, no tool call.",
+     "confidence": 0.0001,
+     "prefill_tps": 18.2,
+     "decode_tps": 0.2,
+     "peak_ram_mb": 114.9,
+     "results": []
+    },
+    "error": null
+   }
+  ],
+  "T-D": {
+   "extract_sig": "(text: 'str', schema: 'type | dict', system: 'str | None' = None, max_new_tokens: 'int' = 256, weights: 'str | None' = None) -> 'object'",
+   "en": {
+    "input": "Receipt - Lawson Shibuya\nDate: 2026-08-15\nOnigiri 150 yen\nGreen tea 120 yen\nTotal: 270 yen",
+    "sec": 1.026,
+    "out": {
+     "store": "Lawson Shibuya",
+     "date": "2026-08-15",
+     "total_yen": 270
+    },
+    "error": null
+   },
+   "ja": {
+    "input": "レシート ローソン渋谷店\n日付: 2026-08-15\nおにぎり 150円\nお茶 120円\n合計 270円",
+    "sec": 1.913,
+    "out": null,
+    "error": null
+   }
+  },
+  "T-E": {
+   "peak_rss_bytes": 107286528,
+   "peak_rss_mb": 107.3
+  }
+ }
+}
