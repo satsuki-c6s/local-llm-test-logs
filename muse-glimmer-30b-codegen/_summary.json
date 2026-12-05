@@ -1,0 +1,32 @@
+{
+  "model": "muse-glimmer-30B",
+  "api": "(公開用に伏せています)",
+  "runAt": "2026-08-11T04:20:50.024Z",
+  "maxTokens": 16384,
+  "results": [
+    {
+      "id": "T1",
+      "elapsedSec": 40,
+      "doneReason": "stop",
+      "tokPerSec": 68.06998996925235,
+      "htmlLines": 141,
+      "thinkingChars": 5948
+    },
+    {
+      "id": "T2",
+      "elapsedSec": 27,
+      "doneReason": "stop",
+      "tokPerSec": 68.23263908857204,
+      "htmlLines": 163,
+      "thinkingChars": 1826
+    },
+    {
+      "id": "T3",
+      "elapsedSec": 25,
+      "doneReason": "stop",
+      "tokPerSec": 68.09427361266245,
+      "htmlLines": 120,
+      "thinkingChars": 2388
+    }
+  ]
+}

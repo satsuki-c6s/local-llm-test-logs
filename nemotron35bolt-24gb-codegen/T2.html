@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブロック崩し</title>
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: #1a1a1a;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+  }
+  canvas {
+    background: #000;
+    border: 4px solid #fff;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  }
+  #score {
+    margin-bottom: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+  #overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: none;
+    background: rgba(0,0,0,0.85);
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  }
+  #overlay h1 {
+    margin: 0 0 10px;
+    font-size: 36px;
+    color: #fff;
+  }
+  #overlay p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: #ccc;
+  }
+  button {
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background: #ddd;
+  }
+</style>
+</head>
+<body>
+<div id="score">スコア: 0</div>
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+<div id="overlay">
+  <h1 id="overlayTitle">ゲームオーバー</h1>
+  <p id="overlayScore">スコア: 0</p>
+  <button onclick="resetGame()">リスタート</button>
+</div>
+<script>
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const overlay = document.getElementById('overlay');
+  const overlayTitle = document.getElementById('overlayTitle');
+  const overlayScore = document.getElementById('overlayScore');
+
+  const W = canvas.width;
+  const H = canvas.height;
+
+  // ボール
+  const ball = {
+    x: W / 2,
+    y: H / 2,
+    radius: 8,
+    dx: 4,
+    dy: -4
+  };
+
+  // パドル
+  const paddle = {
+    x: W / 2 - 75,
+    y: H - 30,
+    width: 150,
+    height: 20,
+    speed: 7
+  };
+
+  // ブロック
+  const blocks = [];
+  const bw = 60;
+  const bh = 20;
+  const bp = 10; // padding
+  const rows = 5;
+  const cols = 8;
+
+  let score = 0;
+  let running = true;
+  const keys = {};
+
+  function initBlocks() {
+    blocks.length = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        blocks.push({
+          x: c * (bw + bp) + bp,
+          y: r * (bh + bp) + bp,
+          w: bw,
+          h: bh,
+          visible: true
+        });
+      }
+    }
+  }
+
+  function drawBall() {
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.closePath();
+  }
+
+  function drawPaddle() {
+    ctx.beginPath();
+    ctx.rect(paddle.x, paddle.y, paddle.width, paddle.height);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.closePath();
+  }
+
+  function drawBlocks() {
+    blocks.forEach(b => {
+      if (!b.visible) return;
+      ctx.beginPath();
+      ctx.rect(b.x, b.y, b.w, b.h);
+      // 行ごとに色を変える
+      ctx.fillStyle = `hsl(${b.y / 2}, 70%, 60%)`;
+      ctx.fill();
+      ctx.closePath();
+    });
+  }
+
+  function update() {
+    if (!running) return;
+
+    // パドル移動
+    if (keys['ArrowLeft'] && paddle.x > 0) {
+      paddle.x -= paddle.speed;
+    }
+    if (keys['ArrowRight'] && paddle.x + paddle.width < W) {
+      paddle.x += paddle.speed;
+    }
+
+    // ボール移動
+    ball.x += ball.dx;
+    ball.y += ball.dy;
+
+    // 壁（左右）反射
+    if (ball.x + ball.radius > W || ball.x - ball.radius < 0) {
+      ball.dx = -ball.dx;
+    }
+
+    // 天井反射
+    if (ball.y - ball.radius < 0) {
+      ball.dy = -ball.dy;
+    }
+
+    // パドル衝突
+    if (
+      ball.x > paddle.x &&
+      ball.x < paddle.x + paddle.width &&
+      ball.y + ball.radius > paddle.y &&
+      ball.y - ball.radius < paddle.y + paddle.height
+    ) {
+      ball.dy = -ball.dy;
+      ball.y = paddle.y - ball.radius; // 重なりを解消
+      // 打った位置で横方向の角度をつける
+      const hitPos = (ball.x - (paddle.x + paddle.width / 2)) / (paddle.width / 2);
+      ball.dx = hitPos * 6;
+    }
+
+    // ブロック衝突
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (!b.visible) continue;
+
+      if (
+        ball.x + ball.radius > b.x &&
+        ball.x - ball.radius < b.x + b.w &&
+        ball.y + ball.radius > b.y &&
+        ball.y - ball.radius < b.y + b.h
+      ) {
+        b.visible = false;
+        score += 10;
+        scoreEl.textContent = `スコア: ${score}`;
+
+        // どの面に当たったかで反射方向を決める
+        const ol = ball.x + ball.radius - b.x;
+        const or = b.x + b.w - (ball.x - ball.radius);
+        const ot = ball.y + ball.radius - b.y;
+        const ob = b.y + b.h - (ball.y - ball.radius);
+        const min = Math.min(ol, or, ot, ob);
+
+        if (min === ot || min === ob) {
+          ball.dy = -ball.dy;
+        } else {
+          ball.dx = -ball.dx;
+        }
+
+        // 重なりを解消
+        if (min === ot) ball.y = b.y - ball.radius;
+        else if (min === ob) ball.y = b.y + b.h + ball.radius;
+        else if (min === ol) ball.x = b.x - ball.radius;
+        else if (min === or) ball.x = b.x + b.w + ball.radius;
+
+        break; // 1フレームに1ブロックまで
+      }
+    }
+
+    // ゲームオーバー（ボール落下）
+    if (ball.y + ball.radius > H) {
+      running = false;
+      overlayTitle.textContent = 'ゲームオーバー';
+      overlayScore.textContent = `スコア: ${score}`;
+      overlay.style.display = 'block';
+    }
+
+    // クリア判定
+    if (blocks.every(b => !b.visible)) {
+      running = false;
+      overlayTitle.textContent = 'クリア！';
+      overlayScore.textContent = `スコア: ${score}`;
+      overlay.style.display = 'block';
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    drawBlocks();
+    drawPaddle();
+    drawBall();
+  }
+
+  function loop() {
+    update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function resetGame() {
+    ball.x = W / 2;
+    ball.y = H / 2;
+    ball.dx = 4;
+    ball.dy = -4;
+    paddle.x = W / 2 - paddle.width / 2;
+    score = 0;
+    scoreEl.textContent = `スコア: ${score}`;
+    running = true;
+    overlay.style.display = 'none';
+    initBlocks();
+  }
+
+  // キー入力
+  window.addEventListener('keydown', e => {
+    keys[e.key] = true;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); // ページスクロール防止
+    }
+  });
+
+  window.addEventListener('keyup', e => {
+    keys[e.key] = false;
+  });
+
+  // 初期化
+  initBlocks();
+  loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "model": "mimo-v26-distill-9b-bf16",
+  "runAt": "2026-09-23T00:53:40.732Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 57,
+      "doneReason": "stop",
+      "tokPerSec": 89.2,
+      "evalCount": 4578,
+      "htmlExtracted": true,
+      "htmlLines": 549
+    },
+    {
+      "id": "T2",
+      "seconds": 45,
+      "doneReason": "stop",
+      "tokPerSec": 89.3,
+      "evalCount": 4023,
+      "htmlExtracted": true,
+      "htmlLines": 394
+    },
+    {
+      "id": "T3",
+      "seconds": 189,
+      "doneReason": "length",
+      "tokPerSec": 85.6,
+      "evalCount": 16201,
+      "htmlExtracted": false,
+      "htmlLines": 0
+    }
+  ]
+}

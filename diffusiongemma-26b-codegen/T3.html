@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>地球・太陽・月の軌道シミュレーター</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #050505;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+        canvas {
+            display: block;
+            cursor: crosshair;
+        }
+        .controls {
+            padding: 15px;
+            background: rgba(40, 40, 40, 0.8);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            z-index: 10;
+        }
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+            background: #444;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+        }
+        button:hover {
+            background: #666;
+        }
+        select {
+            padding: 5px;
+            background: #444;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <div class="control-group">
+            <button id="playPauseBtn">一時停止</button>
+        </div>
+        <div class="control-group">
+            <label for="speedSelect">速度:</label>
+            <select id="speedSelect">
+                <option value="0.2">遅い</option>
+                <option value="1.0" selected>普通</option>
+                <option value="5.0">速い</option>
+            </select>
+        </div>
+    </div>
+    <canvas id="simCanvas"></canvas>
+
+<script>
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const speedSelect = document.getElementById('speedSelect');
+
+    // シミュレーション設定
+    let isPaused = false;
+    let timeMultiplier = 1.0;
+    let angleEarth = 0; // 地球の公転角度
+    let angleMoon = 0;   // 月の公転角度
+
+    // 定数設定
+    const earthOrbitRadius = 200; // 地球の公転半径
+    const moonOrbitRadius = 40;   // 月の公転半径
+    const moonRatio = 12;         // 地球が1周する間に月が12回回る
+    const earthSpeed = 0.005;     // 地球の公転速度基準
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight - 60;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    playPauseBtn.addEventListener('click', () => {
+        isPaused = !isPaused;
+        playPauseBtn.innerText = isPaused ? "再開" : "一時停止";
+    });
+
+    speedSelect.addEventListener('change', () => {
+        timeMultiplier = parseFloat(speedSelect.value);
+    });
+
+    function drawOrbit(x, y, radius, color) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]); // 破線にする
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    function drawBody(x, y, radius, color, label) {
+        // 天体の描画
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+
+        // ラベルの描画
+        ctx.fillStyle = "white";
+        ctx.font = "14px Arial";
+        ctx.fillText(label, x + radius + 5, y + 5);
+    }
+
+    function update() {
+        if (!isPaused) {
+            // 地球の角度更新
+            angleEarth += earthSpeed * timeMultiplier;
+            // 月の角度更新 (地球の12倍の速さ)
+            angleMoon += (earthSpeed * moonRatio) * timeMultiplier;
+        }
+    }
+
+    function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        // 1. 太陽の軌道（中心点）
+        drawOrbit(centerX, centerY, earthOrbitRadius, "rgba(255, 255, 255, 0.2)");
+
+        // 2. 太陽の描画
+        drawBody(centerX, centerY, 30, "#ffcc00", "太陽");
+
+        // 3. 地球の計算
+        const earthX = centerX + Math.cos(angleEarth) * earthOrbitRadius;
+        const earthY = centerY + Math.sin(angleEarth) * earthOrbitRadius;
+
+        // 4. 月の軌道を表示
+        drawOrbit(earthX, earthY, moonOrbitRadius, "rgba(200, 200, 255, 0.4)");
+
+        // 5. 地球の描画
+        drawBody(earthX, earthY, 12, "#2266ff", "地球");
+
+        // 6. 月の計算
+        const moonX = earthX + Math.cos(angleMoon) * moonOrbitRadius;
+        const moonY = earthY + Math.sin(angleMoon) * moonOrbitRadius;
+
+        // 7. 月の描画
+        drawBody(moonX, moonY, 4, "#aaaaaa", "月");
+
+        update();
+        requestAnimationFrame(render);
+    }
+
+    render();
+</script>
+</body>
+</html>

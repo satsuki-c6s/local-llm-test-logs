@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ToDo アプリ</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f9f9f9;
+  }
+  h1 {
+    text-align: center;
+  }
+  #app {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  #taskInput {
+    width: 70%;
+    padding: 8px;
+    font-size: 14px;
+  }
+  #addBtn {
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #filters {
+    margin: 10px 0;
+  }
+  #filters label {
+    margin-right: 15px;
+    cursor: pointer;
+  }
+  .task {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .task.completed .text {
+    text-decoration: line-through;
+    color: #777;
+  }
+  .task .text {
+    flex-grow: 1;
+    cursor: pointer;
+  }
+  .delete-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 0 5px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  #counter {
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<h1>ToDo アプリ</h1>
+<div id="app">
+  <input type="text" id="taskInput" placeholder="新しいタスクを入力...">
+  <button id="addBtn">追加</button>
+  <div id="filters">
+    <label><input type="radio" name="filter" value="all" checked> すべて</label>
+    <label><input type="radio" name="filter" value="incomplete"> 未完了</label>
+    <label><input type="radio" name="filter" value="completed"> 完了</label>
+  </div>
+  <div id="counter"></div>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+  let tasks = [];
+  let currentFilter = 'all';
+
+  const taskInput = document.getElementById('taskInput');
+  const addBtn = document.getElementById('addBtn');
+  const taskList = document.getElementById('taskList');
+  const counter = document.getElementById('counter');
+  const filterRadios = document.querySelectorAll('input[name="filter"]');
+
+  // Load tasks from localStorage
+  function loadTasks() {
+    const stored = localStorage.getItem('todoTasks');
+    if (stored) {
+      try {
+        tasks = JSON.parse(stored);
+      } catch (e) {
+        tasks = [];
+      }
+    }
+  }
+
+  // Save tasks to localStorage
+  function saveTasks() {
+    localStorage.setItem('todoTasks', JSON.stringify(tasks));
+  }
+
+  // Render the task list based on current filter
+  function render() {
+    taskList.innerHTML = '';
+    // Filter tasks
+    const filtered = tasks.filter(task => {
+      if (currentFilter === 'all') return true;
+      if (currentFilter === 'incomplete') return !task.completed;
+      if (currentFilter === 'completed') return task.completed;
+      return true;
+    });
+
+    filtered.forEach(task => {
+      const li = document.createElement('li');
+      li.className = 'task' + (task.completed ? ' completed' : '');
+      li.dataset.id = task.id;
+
+      // Checkbox
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = task.completed;
+      checkbox.addEventListener('change', () => toggleTask(task.id));
+
+      // Text span
+      const textSpan = document.createElement('span');
+      textSpan.className = 'text';
+      textSpan.textContent = task.text;
+      textSpan.addEventListener('dblclick', () => editTask(li, task.id));
+
+      // Delete button
+      const delBtn = document.createElement('button');
+      delBtn.className = 'delete-btn';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', () => deleteTask(task.id));
+
+      li.appendChild(checkbox);
+      li.appendChild(textSpan);
+      li.appendChild(delBtn);
+
+      taskList.appendChild(li);
+    });
+
+    // Update incomplete count (total)
+    const incompleteCount = tasks.filter(t => !t.completed).length;
+    counter.textContent = `未完了: ${incompleteCount}`;
+  }
+
+  // Add a new task
+  function addTask() {
+    const text = taskInput.value.trim();
+    if (!text) return;
+    const newTask = {
+      id: Date.now().toString(),
+      text: text,
+      completed: false
+    };
+    tasks.push(newTask);
+    saveTasks();
+    render();
+    taskInput.value = '';
+  }
+
+  // Toggle completion
+  function toggleTask(id) {
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+      task.completed = !task.completed;
+      saveTasks();
+      render();
+    }
+  }
+
+  // Delete a task
+  function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks();
+    render();
+  }
+
+  // Edit task text by double-click
+  function editTask(li, id) {
+    const textSpan = li.querySelector('.text');
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = textSpan.textContent;
+    // Insert input before the span
+    li.insertBefore(input, textSpan);
+    input.focus();
+
+    function commit() {
+      const newText = input.value.trim();
+      if (newText !== '') {
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+          task.text = newText;
+          saveTasks();
+          render();
+        }
+      } else {
+        // If empty, revert to original text
+        li.insertBefore(textSpan, input);
+      }
+    }
+
+    input.addEventListener('blur', commit);
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') commit();
+    });
+  }
+
+  // Event listeners
+  addBtn.addEventListener('click', addTask);
+  taskInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') addTask();
+  });
+
+  filterRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      currentFilter = radio.value;
+      render();
+    });
+  });
+
+  // Initialize
+  loadTasks();
+  render();
+</script>
+</body>
+</html>

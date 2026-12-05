@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブロック崩しゲーム</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    overflow: hidden;
+  }
+  #wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    background: #10151d;
+    border: 2px solid #2a3441;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="800" height="600"></canvas>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var canvas = document.getElementById("game");
+  var ctx = canvas.getContext("2d");
+
+  var W = canvas.width;
+  var H = canvas.height;
+
+  // ---- 定数 ----
+  var BALL_R = 10;
+  var PADDLE_W = 110;
+  var PADDLE_H = 12;
+  var PADDLE_SPEED = 7.5;
+  var BLOCK_GAP_X = 6;
+  var BLOCK_GAP_Y = 6;
+  var BLOCK_ROWS = 5;
+  var BLOCK_COLS = 10;
+  var BLOCK_H = 22;
+  var BLOCK_W = (W - BLOCK_GAP_X * (BLOCK_COLS - 1)) / BLOCK_COLS;
+
+  var COLORS = ["#ff5f57", "#ffbd2e", "#28c840", "#00b4d8", "#7b5cff"];
+
+  // ---- 状態 ----
+  var state = "start"; // start, playing, paused, gameover, clear
+  var score = 0;
+  var lives = 3;
+  var level = 1;
+  var combo = 0;
+  var comboTimer = 0;
+  var lastTime = 0;
+  var delayTimer = 0;
+  var shake = 0;
+
+  var paddle = { x: (W - PADDLE_W) / 2, y: H - 30 };
+
+  var ball = {
+    x: W / 2,
+    y: H / 2,
+    vx: 0,
+    vy: 0,
+    r: BALL_R
+  };
+
+  var blocks = [];
+
+  // ---- 初期化 ----
+  function resetBall() {
+    ball.x = W / 2;
+    ball.y = H / 2 - 100;
+    ball.vx = 0;
+    ball.vy = 0;
+  }
+
+  function createBlocks() {
+    blocks = [];
+    for (var row = 0; row < BLOCK_ROWS; row++) {
+      for (var col = 0; col < BLOCK_COLS; col++) {
+        blocks.push({
+          x: col * (BLOCK_W + BLOCK_GAP_X),
+          y: 60 + row * (BLOCK_H + BLOCK_GAP_Y),
+          w: BLOCK_W,
+          h: BLOCK_H,
+          alive: true,
+          color: COLORS[row]
+        });
+      }
+    }
+  }
+
+  function startGame() {
+    score = 0;
+    lives = 3;
+    level = 1;
+    combo = 0;
+    comboTimer = 0;
+    shake = 0;
+    paddle.x = (W - PADDLE_W) / 2;
+    resetBall();
+    createBlocks();
+    state = "playing";
+  }
+
+  function nextLevel() {
+    level++;
+    combo = 0;
+    comboTimer = 0;
+    paddle.x = (W - PADDLE_W) / 2;
+    resetBall();
+    createBlocks();
+    state = "playing";
+  }
+
+  // ---- 入力 ----
+  var keys = {};
+  window.addEventListener("keydown", function (e) {
+    keys[e.code] = true;
+    if (["ArrowLeft", "ArrowRight", "Space"].indexOf(e.code) !== -1) {
+      e.preventDefault();
+    }
+    if (e.code === "Space" && state === "start") {
+      startGame();
+    } else if (e.code === "Space" && (state === "gameover" || state === "clear")) {
+      startGame();
+    } else if (e.code === "KeyP" || e.code === "Escape") {
+      if (state === "playing") state = "paused";
+      else if (state === "paused") state = "playing";
+    }
+  });
+  window.addEventListener("keyup", function (e) {
+    keys[e.code] = false;
+  });
+
+  // ---- 物理 ----
+  function updatePaddle(dt) {
+    var dir = 0;
+    if (keys["ArrowLeft"]) dir -= 1;
+    if (keys["ArrowRight"]) dir += 1;
+    paddle.x += dir * PADDLE_SPEED * dt;
+    paddle.x = Math.max(0, Math.min(W - PADDLE_W, paddle.x));
+  }
+
+  function updateBall(dt) {
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+
+    // 左右の壁
+    if (ball.x - ball.r < 0) {
+      ball.x = ball.r;
+      ball.vx = Math.abs(ball.vx);
+      shake = Math.max(shake, 2);
+    } else if (ball.x + ball.r > W) {
+      ball.x = W - ball.r;
+      ball.vx = -Math.abs(ball.vx);
+      shake = Math.max(shake, 2);
+    }
+
+    // 天井
+    if (ball.y - ball.r < 0) {
+      ball.y = ball.r;
+      ball.vy = Math.abs(ball.vy);
+      shake = Math.max(shake, 2);
+    }
+
+    // パドルとの衝突
+    if (
+      ball.vy > 0 &&
+      ball.y + ball.r >= paddle.y &&
+      ball.y - ball.r <= paddle.y + PADDLE_H &&
+      ball.x >= paddle.x &&
+      ball.x <= paddle.x + PADDLE_W
+    ) {
+      var hitPos = (ball.x - (paddle.x + PADDLE_W / 2)) / (PADDLE_W / 2); // -1 ~ 1
+      var speed = Math.min(12, 4.5 + level * 0.55);
+      var angle = hitPos * (Math.PI / 3);
+      ball.vx = Math.sin(angle) * speed;
+      ball.vy = -Math.cos(angle) * speed;
+      ball.y = paddle.y - ball.r;
+      shake = Math.max(shake, 3);
+    }
+
+    // ブロックとの衝突
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (!b.alive) continue;
+      if (
+        ball.x + ball.r > b.x &&
+        ball.x - ball.r < b.x + b.w &&
+        ball.y + ball.r > b.y &&
+        ball.y - ball.r < b.y + b.h
+      ) {
+        var nx = (ball.x + ball.r - b.x) / b.w;
+        var ny = (ball.y + ball.r - b.y) / b.h;
+        var normal = Math.abs(nx) > Math.abs(ny) ? "x" : "y";
+        if (normal === "x") {
+          ball.vx = -Math.abs(ball.vx);
+        } else {
+          ball.vy = -Math.abs(ball.vy);
+        }
+        b.alive = false;
+        combo++;
+        comboTimer = 1.2;
+        var points = 10 + (combo - 1) * 5;
+        score += points;
+        shake = Math.max(shake, 4);
+        break;
+      }
+    }
+
+    // 床へ落下
+    if (ball.y - ball.r > H) {
+      loseLife();
+    }
+  }
+
+  function loseLife() {
+    lives--;
+    combo = 0;
+    comboTimer = 0;
+    if (lives <= 0) {
+      state = "gameover";
+    } else {
+      delayTimer = 1.6;
+      resetBall();
+    }
+  }
+
+  function update(dt) {
+    if (state === "playing") {
+      updatePaddle(dt);
+      updateBall(dt);
+    } else if (state === "paused") {
+      updatePaddle(dt);
+    } else if (state === "gameover" || state === "clear") {
+      updatePaddle(dt);
+    }
+
+    if (comboTimer > 0) {
+      comboTimer -= dt;
+      if (comboTimer <= 0) combo = 0;
+    }
+
+    if (delayTimer > 0) {
+      delayTimer -= dt;
+      if (delayTimer <= 0) {
+        resetBall();
+        state = "playing";
+      }
+    }
+
+    if (shake > 0) shake = Math.max(0, shake - dt * 20);
+  }
+
+  // ---- 描画 ----
+  function drawBackground() {
+    ctx.fillStyle = "#10151d";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.035)";
+    ctx.lineWidth = 1;
+    for (var x = 0; x < W; x += 40) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (var y = 0; y < H; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+  }
+
+  function drawBlocks() {
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (!b.alive) continue;
+      ctx.fillStyle = b.color;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.fillStyle = "rgba(255,255,255,0.25)";
+      ctx.fillRect(b.x, b.y, b.w, 3);
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillRect(b.x, b.y + b.h - 4, b.w, 4);
+    }
+  }
+
+  function drawPaddle() {
+    ctx.fillStyle = "#e6edf3";
+    ctx.fillRect(paddle.x, paddle.y, PADDLE_W, PADDLE_H);
+    ctx.fillStyle = "#7b8794";
+    ctx.fillRect(paddle.x, paddle.y + PADDLE_H - 3, PADDLE_W, 3);
+  }
+
+  function drawBall() {
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#9aa5b1";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(ball.x - 3, ball.y - 3, 3, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.7)";
+    ctx.fill();
+  }
+
+  function drawText(text, x, y, size, color, align) {
+    ctx.font = size + "px 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif";
+    ctx.textAlign = align || "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+
+  function drawHUD() {
+    drawText("SCORE", 24, 24, 14, "#7b8794", "left");
+    drawText(String(score).padStart(6, "0"), 24, 46, 22, "#e6edf3", "left");
+    drawText("LIVES", 800 - 24, 24, 14, "#7b8794", "right");
+    for (var i = 0; i < lives; i++) {
+      ctx.beginPath();
+      ctx.arc(800 - 24 - (lives - 1 - i) * 26, 46, 8, 0, Math.PI * 2);
+      ctx.fillStyle = "#ff5f57";
+      ctx.fill();
+    }
+    drawText("LEVEL " + level, 800 - 24, 78, 14, "#7b8794", "right");
+  }
+
+  function drawOverlay(title, subtitle, subColor) {
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(0, 0, W, H);
+    drawText(title, W / 2, H / 2 - 20, 48, "#ffffff", "center");
+    drawText(subtitle, W / 2, H / 2 + 30, 20, subColor || "#9aa5b1", "center");
+  }
+
+  function draw() {
+    ctx.save();
+    if (shake > 0) {
+      ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+    }
+    drawBackground();
+    drawBlocks();
+    drawPaddle();
+    drawBall();
+    drawHUD();
+    ctx.restore();
+
+    if (state === "start") {
+      drawOverlay("ブロック崩し", "スペースキーでスタート", "#7b8794");
+    } else if (state === "paused") {
+      drawOverlay("一時停止", "P キーで再開", "#7b8794");
+    } else if (state === "gameover") {
+      drawOverlay("ゲームオーバー", "スコア " + score, "#ff5f57");
+    } else if (state === "clear") {
+      drawOverlay("クリア！", "スコア " + score, "#28c840");
+    }
+  }
+
+  // ---- メインループ ----
+  function loop(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    var dt = Math.min(0.033, (timestamp - lastTime) / 1000);
+    lastTime = timestamp;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  createBlocks();
+  resetBall();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブロック崩しゲーム</title>
+<style>
+    body { margin: 0; background: #222; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    canvas { border: 2px solid #555; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="480" height="640"></canvas>
+<script>
+// ==================== 設定 ====================
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+// パドル
+const PADDLE_WIDTH = 80;
+const PADDLE_HEIGHT = 10;
+const PADDLE_SPEED = 5;
+
+// ボール
+const BALL_RADIUS = 8;
+
+// ブロック（ブロック崩し）
+const ROWS = 5;          // 行数
+const COLS = 8;          // 列数
+const BLOCK_WIDTH = 40;
+const BLOCK_HEIGHT = 40;
+const GAP = 5;           // ブロック間の空き
+const MARGIN = 20;       // 画面端からの余白
+
+// ==================== 変数宣言 ====================
+let blocks = [];                     // ブロック配列
+let ball = { x: 0, y: 0, dx: 3, dy: -2 };   // ボールの位置と速度
+let paddle = { x: 0, y: 0, width: PADDLE_WIDTH, height: PADDLE_HEIGHT };
+let score = 0;
+let gameOver = false;
+let win = false;
+
+// 入力状態
+const keys = { left: false, right: false };
+
+// ==================== 初期化 ====================
+function initBlocks() {
+    blocks = [];
+    for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+            blocks.push({
+                x: MARGIN + c * (BLOCK_WIDTH + GAP),
+                y: MARGIN + r * (BLOCK_HEIGHT + GAP),
+                alive: true
+            });
+        }
+    }
+}
+initBlocks();
+
+function resetPositions() {
+    ball.x = canvas.width / 2;
+    ball.y = 30;
+    paddle.x = canvas.width / 2 - PADDLE_WIDTH / 2;
+    paddle.y = canvas.height - 50;
+    score = 0;
+    gameOver = false;
+    win = false;
+    keys.left = false;
+    keys.right = false;
+}
+
+// ==================== ゲーム再開 ====================
+function restart() {
+    resetPositions();
+    initBlocks();
+}
+
+// ==================== イベントハンドリング ====================
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') keys.left = true;
+    else if (e.key === 'ArrowRight') keys.right = true;
+    else if (e.key === 'r' || e.key === 'R') {
+        restart();
+    }
+});
+document.addEventListener('keyup', (e) => {
+    if (e.key === 'ArrowLeft') keys.left = false;
+    if (e.key === 'ArrowRight') keys.right = false;
+});
+
+// ==================== 衝突判定 ====================
+function checkCollisions() {
+    // パドルとの衝突
+    if (ball.y + BALL_RADIUS >= paddle.y && ball.y - BALL_RADIUS <= paddle.y + paddle.height) {
+        if (ball.x >= paddle.x && ball.x <= paddle.x + paddle.width) {
+            // ボールを跳ね返す
+            ball.dy = -ball.dy;
+            // 打った位置に応じて角度を少し変える
+            let hitPos = (ball.x - paddle.x) / paddle.width; // 0〜1
+            ball.dx = (hitPos - 0.5) * 4; // 速度変化
+        }
+    }
+
+    // ブロックとの衝突
+    for (let i = 0; i < blocks.length; i++) {
+        let b = blocks[i];
+        if (!b.alive) continue;
+        // AABB 判定
+        if (ball.x + BALL_RADIUS > b.x && ball.x - BALL_RADIUS < b.x + BLOCK_WIDTH &&
+            ball.y + BALL_RADIUS > b.y && ball.y - BALL_RADIUS < b.y + BLOCK_HEIGHT) {
+            // ブロックを消す
+            b.alive = false;
+            score++;
+            // 方向転換
+            ball.dy = -ball.dy;
+            break; // フレーム内で1つだけ処理
+        }
+    }
+
+    // 勝利判定（ブロック全消失）
+    let anyAlive = false;
+    for (let b of blocks) {
+        if (b.alive) {
+            anyAlive = true;
+            break;
+        }
+    }
+    if (!anyAlive) win = true;
+}
+
+// ==================== 更新ループ ====================
+function update() {
+    if (gameOver || win) return;
+
+    // パドルの移動
+    if (keys.left && paddle.x > 0) {
+        paddle.x -= PADDLE_SPEED;
+    }
+    if (keys.right && paddle.x + paddle.width < canvas.width) {
+        paddle.x += PADDLE_SPEED;
+    }
+
+    // ボール移動
+    ball.x += ball.dx;
+    ball.y += ball.dy;
+
+    // 左右の壁衝突
+    if (ball.x <= BALL_RADIUS) {
+        ball.x = BALL_RADIUS;
+        ball.dx = -ball.dx;
+    }
+    if (ball.x >= canvas.width - BALL_RADIUS) {
+        ball.x = canvas.width - BALL_RADIUS;
+        ball.dx = -ball.dx;
+    }
+
+    // 天井衝突
+    if (ball.y <= BALL_RADIUS) {
+        ball.y = BALL_RADIUS;
+        ball.dy = -ball.dy;
+    }
+
+    // 床（ゲームオーバー）
+    if (ball.y > canvas.height - BALL_RADIUS) {
+        gameOver = true;
+        return;
+    }
+
+    // 衝突判定
+    checkCollisions();
+}
+
+// ==================== 描画 ====================
+function draw() {
+    // 背景
+    ctx.fillStyle = '#111';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // ブロック描画
+    for (let b of blocks) {
+        if (b.alive) {
+            ctx.fillStyle = '#0f0';
+            ctx.fillRect(b.x, b.y, BLOCK_WIDTH, BLOCK_HEIGHT);
+        }
+    }
+
+    // ボール描画
+    ctx.fillStyle = '#ff0';
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, BALL_RADIUS, 0, Math.PI * 2);
+    ctx.fill();
+
+    // パドル描画
+    ctx.fillStyle = '#00f';
+    ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+
+    // スコア表示
+    ctx.fillStyle = '#fff';
+    ctx.font = '20px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('Score: ' + score, canvas.width / 2, 30);
+
+    // ゲームオーバー表示
+    if (gameOver) {
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#f00';
+        ctx.font = '40px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Game Over', canvas.width / 2, canvas.height / 2);
+        ctx.font = '20px Arial';
+        ctx.fillText('Press R to restart', canvas.width / 2, canvas.height / 2 + 40);
+    }
+
+    // クリア表示
+    if (win) {
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0f0';
+        ctx.font = '40px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('You Win!', canvas.width / 2, canvas.height / 2);
+        ctx.font = '20px Arial';
+        ctx.fillText('Press R to restart', canvas.width / 2, canvas.height / 2 + 40);
+    }
+}
+
+// ==================== メインループ ====================
+function gameLoop() {
+    update();
+    draw();
+    requestAnimationFrame(gameLoop);
+}
+
+// 開始
+gameLoop();
+</script>
+</body>
+</html>

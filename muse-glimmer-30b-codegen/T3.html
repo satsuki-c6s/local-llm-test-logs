@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>地球・太陽・月 軌道シミュレーター</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:sans-serif;overflow:hidden}
+  canvas{display:block}
+  #ui{position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.6);padding:10px 14px;border-radius:8px}
+  button,select{background:#222;color:#fff;border:1px solid #555;padding:6px 10px;border-radius:4px;cursor:pointer}
+  button:hover{background:#333}
+  label{margin-right:8px}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="ui">
+  <button id="pauseBtn">一時停止</button>
+  <label>速度:
+    <select id="speedSel">
+      <option value="0.5">遅い</option>
+      <option value="1" selected>普通</option>
+      <option value="2">速い</option>
+    </select>
+  </label>
+</div>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const pauseBtn = document.getElementById('pauseBtn');
+const speedSel = document.getElementById('speedSel');
+
+let w, h, cx, cy;
+function resize(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  cx = w/2;
+  cy = h/2;
+}
+window.addEventListener('resize', resize);
+resize();
+
+let paused = false;
+let speed = 1;
+pauseBtn.onclick = ()=>{paused=!paused; pauseBtn.textContent = paused?'再開':'一時停止';};
+speedSel.onchange = ()=>{speed = parseFloat(speedSel.value);};
+
+let angleEarth = 0;
+let angleMoon = 0;
+const earthOrbitR = 180;
+const moonOrbitR = 50;
+const sunR = 22;
+const earthR = 8;
+const moonR = 4;
+
+let last = performance.now();
+function loop(now){
+  const dt = Math.min(32, now - last);
+  last = now;
+  if(!paused){
+    // 地球1周に対する月の約12周
+    angleEarth += 0.0003 * speed * dt;
+    angleMoon += 0.0003 * 12 * speed * dt;
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function draw(){
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0,0,w,h);
+
+  // 軌道線
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, earthOrbitR, 0, Math.PI*2);
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(200,200,255,0.15)';
+  ctx.beginPath();
+  const ex = cx + Math.cos(angleEarth)*earthOrbitR;
+  const ey = cy + Math.sin(angleEarth)*earthOrbitR;
+  ctx.arc(ex, ey, moonOrbitR, 0, Math.PI*2);
+  ctx.stroke();
+
+  // 太陽
+  ctx.fillStyle = '#ffcc00';
+  ctx.beginPath();
+  ctx.arc(cx, cy, sunR, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = '14px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('太陽', cx, cy + sunR + 18);
+
+  // 地球
+  const ex2 = cx + Math.cos(angleEarth)*earthOrbitR;
+  const ey2 = cy + Math.sin(angleEarth)*earthOrbitR;
+  ctx.fillStyle = '#4aa3ff';
+  ctx.beginPath();
+  ctx.arc(ex2, ey2, earthR, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText('地球', ex2, ey2 - earthR - 8);
+
+  // 月
+  const mx = ex2 + Math.cos(angleMoon)*moonOrbitR;
+  const my = ey2 + Math.sin(angleMoon)*moonOrbitR;
+  ctx.fillStyle = '#ddd';
+  ctx.beginPath();
+  ctx.arc(mx, my, moonR, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText('月', mx, my - moonR - 8);
+}
+</script>
+</body>
+</html>

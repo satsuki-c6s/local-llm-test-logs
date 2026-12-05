@@ -1,0 +1,33 @@
+{
+  "model": "hf.co/empero-ai/Qwen3.8-9B-Distill-GGUF:Q4_K_M",
+  "runAt": "2026-08-22T04:42:39.809Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 21,
+      "doneReason": "stop",
+      "tokPerSec": 202.4,
+      "evalCount": 3594,
+      "htmlExtracted": true,
+      "htmlLines": 435
+    },
+    {
+      "id": "T2",
+      "seconds": 15,
+      "doneReason": "stop",
+      "tokPerSec": 200.3,
+      "evalCount": 2929,
+      "htmlExtracted": true,
+      "htmlLines": 275
+    },
+    {
+      "id": "T3",
+      "seconds": 17,
+      "doneReason": "stop",
+      "tokPerSec": 196.1,
+      "evalCount": 3325,
+      "htmlExtracted": true,
+      "htmlLines": 312
+    }
+  ]
+}

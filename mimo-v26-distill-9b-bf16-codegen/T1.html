@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToDoアプリ</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --text: #2b2d31;
+    --muted: #8a8f98;
+    --border: #e2e5e9;
+    --primary: #4f6ef7;
+    --primary-dark: #3b56d8;
+    --danger: #e5484d;
+    --done: #2f9e63;
+    --shadow: 0 10px 30px rgba(30, 35, 50, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .count {
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+
+  .count strong {
+    color: var(--primary);
+    font-size: 16px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .input-row input {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .input-row input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.15);
+  }
+
+  .input-row input::placeholder { color: var(--muted); }
+
+  .add-btn {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    padding: 0 24px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+  }
+
+  .add-btn:hover { background: var(--primary-dark); }
+  .add-btn:active { transform: translateY(1px); }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  .filter-btn.active {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(30, 35, 50, 0.04);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .task:hover { border-color: #cfd4dc; }
+
+  .task.is-done { opacity: 0.62; }
+
+  .task.is-done .task-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .task.is-entering {
+    animation: slideIn 0.25s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .task.is-leaving {
+    animation: slideOut 0.2s ease-in forwards;
+  }
+
+  @keyframes slideOut {
+    to { opacity: 0; transform: translateX(24px); }
+  }
+
+  .checkbox {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s;
+    padding: 0;
+  }
+
+  .checkbox:hover { border-color: var(--primary); }
+
+  .checkbox svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all 0.15s;
+  }
+
+  .task.is-done .checkbox {
+    background: var(--done);
+    border-color: var(--done);
+  }
+
+  .task.is-done .checkbox svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .task-text {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: break-word;
+    cursor: text;
+  }
+
+  .task-text:focus {
+    outline: none;
+    background: #f2f4ff;
+    border-radius: 6px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+  }
+
+  .task-actions {
+    display: flex;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .icon-btn:hover {
+    color: var(--danger);
+    background: #fff0f0;
+  }
+
+  .icon-btn svg { width: 17px; height: 17px; }
+
+  .empty {
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .empty strong {
+    display: block;
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer button {
+    font-size: 12px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 1px dashed var(--border);
+    padding: 0 0 2px;
+    cursor: pointer;
+  }
+
+  .footer button:hover { color: var(--danger); border-color: var(--danger); }
+</style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>ToDoアプリ</h1>
+      <div class="count">未完了 <strong id="count">0</strong>件</div>
+    </header>
+
+    <div class="input-row">
+      <input id="taskInput" type="text" placeholder="新しいタスクを入力..." autocomplete="off">
+      <button class="add-btn" id="addBtn">追加</button>
+    </div>
+
+    <div class="filters" role="tablist">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="active">未完了</button>
+      <button class="filter-btn" data-filter="done">完了</button>
+    </div>
+
+    <ul class="task-list" id="taskList"></ul>
+
+    <div class="footer">
+      タスクをダブルクリックして編集できます
+      <button id="clearBtn" style="margin-left:12px;">完了済みを一括削除</button>
+    </div>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "todo-app-tasks-v1";
+  var input = document.getElementById("taskInput");
+  var addBtn = document.getElementById("addBtn");
+  var list = document.getElementById("taskList");
+  var countEl = document.getElementById("count");
+  var clearBtn = document.getElementById("clearBtn");
+
+  var filter = "all";
+  var tasks = [];
+
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      tasks = Array.isArray(saved) ? saved : [];
+    } catch (e) {
+      tasks = [];
+    }
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  }
+
+  function render() {
+    var visible = tasks.filter(function (t) {
+      if (filter === "all") return true;
+      if (filter === "active") return !t.done;
+      return t.done;
+    });
+
+    countEl.textContent = tasks.filter(function (t) { return !t.done; }).length;
+
+    if (visible.length === 0) {
+      list.innerHTML =
+        '<li class="empty">' +
+        (tasks.length === 0
+          ? '<strong>まだタスクがありません</strong>入力欄から追加しましょう'
+          : '<strong>表示するタスクがありません</strong>別のフィルターで確認してください') +
+        '</li>';
+      return;
+    }
+
+    list.innerHTML = visible.map(function (t, index) {
+      return (
+        '<li class="task' + (t.done ? " is-done" : "") + ' is-entering">' +
+          '<button class="checkbox" aria-label="' + (t.done ? "未完了にする" : "完了にする") + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">' +
+              '<polyline points="20 6 9 17 4 12"></polyline>' +
+            '</svg>' +
+          '</button>' +
+          '<span class="task-text" contenteditable="false" role="textbox" aria-label="タスクの内容">' +
+            escapeHtml(t.text) +
+          '</span>' +
+          '<div class="task-actions">' +
+            '<button class="icon-btn edit-btn" aria-label="編集" title="編集">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>' +
+                '<path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z"></path>' +
+              '</svg>' +
+            '</button>' +
+            '<button class="icon-btn del-btn" aria-label="削除" title="削除">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path>' +
+                '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>' +
+                '<path d="M10 11v6M14 11v6"></path>' +
+              '</svg>' +
+            '</button>' +
+          '</div>' +
+        '</li>'
+      );
+    }).join("");
+
+    bindTaskEvents();
+  }
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function bindTaskEvents() {
+    var items = list.querySelectorAll(".task");
+
+    items.forEach(function (item) {
+      var textEl = item.querySelector(".task-text");
+      var checkbox = item.querySelector(".checkbox");
+      var editBtn = item.querySelector(".edit-btn");
+      var delBtn = item.querySelector(".del-btn");
+
+      checkbox.addEventListener("click", function () {
+        var task = tasks.find(function (t) { return t.id === item.dataset.id; });
+        if (task) {
+          task.done = !task.done;
+          save();
+          render();
+        }
+      });
+
+      editBtn.addEventListener("click", function () {
+        startEdit(item, textEl);
+      });
+
+      delBtn.addEventListener("click", function () {
+        var id = item.dataset.id;
+        var idx = tasks.findIndex(function (t) { return t.id === id; });
+        if (idx === -1) return;
+
+        var task = tasks[idx];
+        var el = item;
+        el.classList.add("is-leaving");
+
+        setTimeout(function () {
+          tasks.splice(idx, 1);
+          save();
+          render();
+        }, 180);
+      });
+
+      textEl.addEventListener("click", function () {
+        startEdit(item, textEl);
+      });
+
+      textEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          textEl.blur();
+        }
+      });
+
+      textEl.addEventListener("blur", function () {
+        var task = tasks.find(function (t) { return t.id === item.dataset.id; });
+        if (!task) return;
+        var newText = textEl.textContent.trim();
+        if (newText !== task.text) {
+          task.text = newText;
+          save();
+          render();
+        }
+      });
+    });
+  }
+
+  function startEdit(item, textEl) {
+    var task = tasks.find(function (t) { return t.id === item.dataset.id; });
+    if (!task) return;
+
+    textEl.contentEditable = "true";
+    textEl.focus();
+    var range = document.createRange();
+    range.selectNodeContents(textEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    textEl.addEventListener("blur", function () {
+      var newText = textEl.textContent.trim();
+      if (newText !== task.text) {
+        task.text = newText;
+        save();
+        render();
+      }
+    }, { once: true });
+  }
+
+  function addTask() {
+    var text = input.value.trim();
+    if (!text) {
+      input.focus();
+      return;
+    }
+
+    tasks.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      text: text,
+      done: false
+    });
+
+    input.value = "";
+    save();
+    render();
+  }
+
+  addBtn.addEventListener("click", addTask);
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      addTask();
+    }
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      render();
+    });
+  });
+
+  clearBtn.addEventListener("click", function () {
+    if (tasks.length === 0) return;
+    var doneCount = tasks.filter(function (t) { return t.done; }).length;
+    if (doneCount === 0) return;
+
+    var items = list.querySelectorAll(".task");
+    items.forEach(function (item) {
+      if (item.classList.contains("is-done")) {
+        item.classList.add("is-leaving");
+      }
+    });
+
+    setTimeout(function () {
+      tasks = tasks.filter(function (t) { return !t.done; });
+      save();
+      render();
+    }, 180);
+  });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

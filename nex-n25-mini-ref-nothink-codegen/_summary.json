@@ -1,0 +1,33 @@
+{
+  "model": "nex-n25-mini",
+  "runAt": "2026-09-12T04:09:51.216Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 17,
+      "doneReason": "stop",
+      "tokPerSec": 232.2,
+      "evalCount": 3916,
+      "htmlExtracted": true,
+      "htmlLines": 438
+    },
+    {
+      "id": "T2",
+      "seconds": 15,
+      "doneReason": "stop",
+      "tokPerSec": 231.8,
+      "evalCount": 3436,
+      "htmlExtracted": true,
+      "htmlLines": 387
+    },
+    {
+      "id": "T3",
+      "seconds": 14,
+      "doneReason": "stop",
+      "tokPerSec": 232.2,
+      "evalCount": 3255,
+      "htmlExtracted": true,
+      "htmlLines": 310
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブロック崩し</title>
+<style>
+  html,body{margin:0;padding:0;background:#111;color:#fff;font-family:sans-serif;text-align:center}
+  canvas{background:#222;display:block;margin:20px auto;border:2px solid #555}
+  #info{margin-top:8px}
+</style>
+</head>
+<body>
+<h1>ブロック崩し</h1>
+<canvas id="game" width="800" height="600"></canvas>
+<div id="info">スコア: <span id="score">0</span> | 左矢印 / 右矢印でパドル移動</div>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const scoreEl = document.getElementById('score');
+
+const W = canvas.width, H = canvas.height;
+
+const paddle = { w:100, h:12, x:W/2-50, y:H-40, speed:8 };
+const ball = { x:W/2, y:H/2, r:8, dx:4, dy:-4 };
+
+const blockW = 70, blockH = 25, gap = 10;
+const cols = 10, rows = 5;
+const blocks = [];
+for(let r=0;r<rows;r++){
+  for(let c=0;c<cols;c++){
+    blocks.push({
+      x: gap + c*(blockW+gap),
+      y: gap + 60 + r*(blockH+gap),
+      w:blockW, h:blockH,
+      alive:true
+    });
+  }
+}
+
+let score = 0;
+let gameOver = false;
+let cleared = false;
+let leftPressed = false, rightPressed = false;
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowLeft') leftPressed=true;
+  if(e.key==='ArrowRight') rightPressed=true;
+  if(e.key.toLowerCase()==='r') reset();
+});
+document.addEventListener('keyup', e=>{
+  if(e.key==='ArrowLeft') leftPressed=false;
+  if(e.key==='ArrowRight') rightPressed=false;
+});
+
+function reset(){
+  ball.x=W/2; ball.y=H/2; ball.dx=4; ball.dy=-4;
+  paddle.x=W/2-50;
+  score=0; scoreEl.textContent=0;
+  blocks.forEach(b=>b.alive=true);
+  gameOver=false; cleared=false;
+}
+
+function update(){
+  if(gameOver||cleared) return;
+
+  if(leftPressed) paddle.x -= paddle.speed;
+  if(rightPressed) paddle.x += paddle.speed;
+  paddle.x = Math.max(0, Math.min(W-paddle.w, paddle.x));
+
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+
+  // 壁・天井
+  if(ball.x - ball.r < 0 || ball.x + ball.r > W){ ball.dx *= -1; }
+  if(ball.y - ball.r < 0){ ball.dy *= -1; }
+
+  // パドル
+  if(ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h &&
+     ball.x >= paddle.x && ball.x <= paddle.x + paddle.w){
+    ball.dy = -Math.abs(ball.dy);
+    // 当たり位置で角度変化
+    let hitPos = (ball.x - (paddle.x + paddle.w/2)) / (paddle.w/2);
+    ball.dx = hitPos * 6;
+  }
+
+  // ブロック
+  for(let b of blocks){
+    if(!b.alive) continue;
+    if(ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w &&
+       ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h){
+      ball.dy *= -1;
+      b.alive = false;
+      score += 10;
+      scoreEl.textContent = score;
+      break;
+    }
+  }
+
+  // ゲームオーバー
+  if(ball.y - ball.r > H){
+    gameOver = true;
+  }
+
+  // クリア
+  if(blocks.every(b=>!b.alive)){
+    cleared = true;
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+
+  // パドル
+  ctx.fillStyle='#0af';
+  ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+
+  // ボール
+  ctx.fillStyle='#fff';
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2);
+  ctx.fill();
+
+  // ブロック
+  for(let b of blocks){
+    if(!b.alive) continue;
+    ctx.fillStyle='#e33';
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.strokeStyle='#900';
+    ctx.strokeRect(b.x, b.y, b.w, b.h);
+  }
+
+  if(gameOver){
+    ctx.fillStyle='rgba(0,0,0,0.7)';
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';
+    ctx.font='48px sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('ゲームオーバー', W/2, H/2);
+    ctx.font='20px sans-serif';
+    ctx.fillText('Rキーでリスタート', W/2, H/2+40);
+  }
+  if(cleared){
+    ctx.fillStyle='rgba(0,0,0,0.7)';
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#0f0';
+    ctx.font='48px sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('クリア！', W/2, H/2);
+    ctx.font='20px sans-serif';
+    ctx.fillStyle='#fff';
+    ctx.fillText('Rキーでリスタート', W/2, H/2+40);
+  }
+}
+
+function loop(){
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

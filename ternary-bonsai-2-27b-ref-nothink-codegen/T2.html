@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブロック崩し</title>
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#0b0e1a; overflow:hidden; }
+  #wrap { display:flex; justify-content:center; align-items:center; min-height:100vh; }
+  canvas { box-shadow:0 0 40px rgba(80,120,255,.25); border-radius:10px; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<script>
+(function(){
+  const W=640, H=480;
+  const c=document.getElementById('c');
+  c.width=W; c.height=H;
+  const ctx=c.getContext('2d');
+
+  const PAD_W=110, PAD_H=14, PAD_Y=H-40;
+  const BALL_R=7;
+  const BALL_SPEED=5.2;
+  const PADDLE_SPEED=7;
+
+  const colors=['#ff5d5d','#ff9f43','#ffd43b','#69db7c','#4dabf7','#a78bfa','#f783ac','#74c0fc','#82e06a','#ffa94d'];
+
+  let blocks, score, lives, state, ball, paddle, keys, particles, flash;
+  let lastTime=0;
+
+  function makeBlocks(){
+    blocks=[];
+    const rows=5, cols=10;
+    const gap=6, bw=52, bh=20;
+    const totalW=cols*bw+(cols-1)*gap;
+    const startX=(W-totalW)/2, startY=80;
+    for(let r=0;r<rows;r++){
+      for(let col=0;col<cols;col++){
+        blocks.push({x:startX+col*(bw+gap), y:startY+r*(bh+gap), w:bw, h:bh, color:colors[(r+col)%colors.length], alive:true});
+      }
+    }
+  }
+
+  function resetBall(){
+    ball={x:W/2, y:PAD_Y-20, dx:BALL_SPEED*(Math.random()<.5?-1:1), dy:-BALL_SPEED*0.8, r:BALL_R};
+  }
+
+  function init(){
+    makeBlocks();
+    score=0; lives=3; state='ready';
+    paddle={x:W/2-PAD_W/2, y:PAD_Y};
+    keys={left:false,right:false};
+    particles=[];
+    flash=0;
+    resetBall();
+  }
+
+  function addParticles(x,y,color,n){
+    for(let i=0;i<n;i++){
+      const a=Math.random()*Math.PI*2, sp=1+Math.random()*3;
+      particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,life:1,color});
+    }
+  }
+
+  function ballInBlock(b){
+    const bx=b.x, by=b.y, bw=b.w, bh=b.h;
+    const cx=Math.max(bx, Math.min(ball.x, bx+bw));
+    const cy=Math.max(by, Math.min(ball.y, by+bh));
+    const dx=ball.x-cx, dy=ball.y-cy;
+    return dx*dx+dy*dy < ball.r*ball.r;
+  }
+
+  function update(dt){
+    if(state==='playing'){
+      // paddle
+      if(keys.left)  paddle.x-=PADDLE_SPEED*dt*60;
+      if(keys.right) paddle.x+=PADDLE_SPEED*dt*60;
+      paddle.x=Math.max(0, Math.min(W-PAD_W, paddle.x));
+
+      // ball
+      ball.x+=ball.dx*dt*60;
+      ball.y+=ball.dy*dt*60;
+
+      // walls
+      if(ball.x-ball.r<0){ ball.x=ball.r; ball.dx=Math.abs(ball.dx); }
+      if(ball.x+ball.r>W){ ball.x=W-ball.r; ball.dx=-Math.abs(ball.dx); }
+      if(ball.y-ball.r<0){ ball.y=ball.r; ball.dy=Math.abs(ball.dy); }
+
+      // paddle
+      if(ball.dy>0 &&
+         ball.y+ball.r>=paddle.y && ball.y+ball.r<=paddle.y+PAD_H+6 &&
+         ball.x>=paddle.x && ball.x<=paddle.x+PAD_W){
+        const hit=(ball.x-(paddle.x+PAD_W/2))/(PAD_W/2); // -1..1
+        const ang=Math.max(-75, Math.min(75, hit*75))*Math.PI/180;
+        const spd=Math.hypot(ball.dx,ball.dy);
+        ball.dx=Math.cos(ang)*spd;
+        ball.dy=-Math.sin(ang)*spd;
+        ball.y=paddle.y-ball.r;
+      }
+
+      // blocks
+      for(const b of blocks){
+        if(!b.alive) continue;
+        if(ballInBlock(b)){
+          b.alive=false;
+          score+=10;
+          addParticles(ball.x, ball.y, b.color, 14);
+          // simple bounce: flip vertical
+          ball.dy=-Math.abs(ball.dy);
+          break;
+        }
+      }
+
+      // ball fell
+      if(ball.y-ball.r>H){
+        lives--;
+        flash=1;
+        if(lives<=0){ state='over'; }
+        else { resetBall(); state='ready'; }
+      }
+
+      // clear
+      if(blocks.every(b=>!b.alive)){ state='win'; }
+    }
+
+    // particles
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      p.x+=p.vx*dt*60; p.y+=p.vy*dt*60;
+      p.vy+=0.15*dt*60;
+      p.life-=dt*2;
+      if(p.life<=0) particles.splice(i,1);
+    }
+    if(flash>0) flash=Math.max(0, flash-dt*3);
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // background
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#10142a'); g.addColorStop(1,'#0b0e1a');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+    // subtle grid
+    ctx.strokeStyle='rgba(255,255,255,.04)';
+    ctx.lineWidth=1;
+    for(let x=0;x<W;x+=32){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for(let y=0;y<H;y+=32){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+    // blocks
+    for(const b of blocks){
+      if(!b.alive) continue;
+      ctx.fillStyle=b.color;
+      ctx.fillRect(b.x,b.y,b.w,b.h);
+      ctx.fillStyle='rgba(255,255,255,.25)';
+      ctx.fillRect(b.x,b.y,b.w,4);
+      ctx.fillStyle='rgba(0,0,0,.25)';
+      ctx.fillRect(b.x,b.y+b.h-4,b.w,4);
+    }
+
+    // paddle
+    const pg=ctx.createLinearGradient(0,paddle.y,0,paddle.y+PAD_H);
+    pg.addColorStop(0,'#74c0fc'); pg.addColorStop(1,'#2b6cb0');
+    ctx.fillStyle=pg;
+    ctx.beginPath();
+    ctx.roundRect(paddle.x,paddle.y,PAD_W,PAD_H,7);
+    ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.35)';
+    ctx.fillRect(paddle.x+4,paddle.y+2,PAD_W-8,3);
+
+    // ball
+    const bg=ctx.createRadialGradient(ball.x-2,ball.y-2,1,ball.x,ball.y,ball.r);
+    bg.addColorStop(0,'#fff'); bg.addColorStop(1,'#ffd43b');
+    ctx.fillStyle=bg;
+    ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2); ctx.fill();
+
+    // particles
+    for(const p of particles){
+      ctx.globalAlpha=Math.max(0,p.life);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(p.x-2,p.y-2,4,4);
+    }
+    ctx.globalAlpha=1;
+
+    // flash
+    if(flash>0){ ctx.fillStyle='rgba(255,80,80,'+flash+')'; ctx.fillRect(0,0,W,H); }
+
+    // HUD
+    ctx.font='bold 20px monospace';
+    ctx.fillStyle='#ffd43b';
+    ctx.fillText('SCORE '+score, 16, 30);
+    ctx.fillStyle='#74c0fc';
+    ctx.fillText('LIVES '+lives, W-100, 30);
+
+    // overlays
+    ctx.textAlign='center';
+    ctx.font='bold 42px monospace';
+    if(state==='ready'){
+      ctx.fillStyle='#fff';
+      ctx.fillText('READY', W/2, H/2-20);
+      ctx.font='bold 18px monospace';
+      ctx.fillStyle='#9aa0b8';
+      ctx.fillText('← → でパドルを動かす', W/2, H/2+20);
+      ctx.fillText('ENTER で開始', W/2, H/2+50);
+    } else if(state==='over'){
+      ctx.fillStyle='#ff5d5d';
+      ctx.fillText('GAME OVER', W/2, H/2-20);
+      ctx.font='bold 20px monospace';
+      ctx.fillStyle='#9aa0b8';
+      ctx.fillText('SCORE '+score, W/2, H/2+20);
+      ctx.fillText('ENTER で再挑戦', W/2, H/2+50);
+    } else if(state==='win'){
+      ctx.fillStyle='#69db7c';
+      ctx.fillText('CLEAR!', W/2, H/2-20);
+      ctx.font='bold 20px monospace';
+      ctx.fillStyle='#9aa0b8';
+      ctx.fillText('SCORE '+score, W/2, H/2+20);
+      ctx.fillText('ENTER で再挑戦', W/2, H/2+50);
+    }
+    ctx.textAlign='left';
+  }
+
+  function loop(t){
+    const dt=Math.min((t-lastTime)/1000, 0.05);
+    lastTime=t;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('keydown', e=>{
+    if(e.key==='ArrowLeft')  keys.left=true;
+    if(e.key==='ArrowRight') keys.right=true;
+    if(e.key==='Enter' || e.key===' '){
+      if(state==='ready' || state==='over' || state==='win'){
+        init(); state='ready';
+      }
+    }
+    if(['ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+  });
+  window.addEventListener('keyup', e=>{
+    if(e.key==='ArrowLeft')  keys.left=false;
+    if(e.key==='ArrowRight') keys.right=false;
+  });
+
+  init();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太陽・地球・月 シミュレーター</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin: 10px 0;
+            font-size: 1.2rem;
+            color: #58a6ff;
+        }
+
+        #canvas-container {
+            position: relative;
+            flex-grow: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            background-color: #0d1117;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(22, 27, 34, 0.9);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        button {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #2ea043;
+        }
+
+        button.stop {
+            background-color: #da3633;
+        }
+
+        button.stop:hover {
+            background-color: #f85149;
+        }
+
+        .speed-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .speed-btn {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            color: #8b949e;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .speed-btn.active {
+            background-color: #1f6feb;
+            color: white;
+            border-color: #1f6feb;
+        }
+
+        .speed-btn:hover:not(.active) {
+            background-color: #30363d;
+            color: white;
+        }
+
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 12px;
+            color: #8b949e;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>太陽・地球・月 シミュレーター</h1>
+
+    <div id="canvas-container">
+        <canvas id="simCanvas"></canvas>
+        <div id="info">
+            地球公転周期：12 月<br>
+            月公転周期：1 月
+        </div>
+    </div>
+
+    <div id="controls">
+        <button id="btn-toggle" class="stop">一時停止</button>
+        <div class="speed-group">
+            <span>速度:</span>
+            <button class="speed-btn active" data-speed="1">普通</button>
+            <button class="speed-btn" data-speed="0.5">遅い</button>
+            <button class="speed-btn" data-speed="3">速い</button>
+        </div>
+    </div>
+
+<script>
+    /**
+     * 単一 HTML ファイルで動作する太陽系シミュレーター
+     * 外部ライブラリ不使用
+     */
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const btnToggle = document.getElementById('btn-toggle');
+    const btnsSpeed = document.querySelectorAll('.speed-btn');
+
+    // 設定
+    const CONFIG = {
+        sunRadius: 25,
+        earthRadius: 10,
+        moonRadius: 3,
+        orbitEarthRadius: 200,
+        orbitMoonRadius: 35,
+        baseSpeed: 0.005, // 地球の基準角速度 (rad/frame)
+        moonSpeedRatio: 12, // 地球 1 周で月 12 周
+        starCount: 200
+    };
+
+    // 状態管理
+    let state = {
+        isRunning: true,
+        speedMultiplier: 1,
+        time: 0
+    };
+
+    // 天体クラス
+    class CelestialBody {
+        constructor(name, x, y, radius, color, label) {
+            this.name = name;
+            this.x = x;
+            this.y = y;
+            this.radius = radius;
+            this.color = color;
+            this.label = label;
+        }
+
+        draw(ctx) {
+            // 軌道線（描画用）
+            if (this.name === 'Sun') {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, CONFIG.orbitEarthRadius, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            } else if (this.name === 'Earth') {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, CONFIG.orbitMoonRadius, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            // 本体
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // ラベル
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(this.label, this.x, this.y);
+        }
+    }
+
+    // 天体の初期化
+    const bodies = [
+        new CelestialBody('Sun', 0, 0, CONFIG.sunRadius, '#f2cc11', '☀ 太陽'),
+        new CelestialBody('Earth', 0, 0, CONFIG.earthRadius, '#3b82f6', '🌍 地球'),
+        new CelestialBody('Moon', 0, 0, CONFIG.moonRadius, '#9ca3af', '🌕 月')
+    ];
+
+    // 星空の描画
+    function drawStars() {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        for (let i = 0; i < CONFIG.starCount; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const size = Math.random() * 1.5;
+            ctx.fillRect(x, y, size, size);
+        }
+    }
+
+    // 更新処理
+    function update() {
+        if (!state.isRunning) return;
+
+        // 時間経過
+        // 地球の角速度を基準に
+        const dt = 0.01 * state.speedMultiplier;
+        state.time += dt;
+
+        // 地球の角度
+        const earthAngle = state.time * CONFIG.baseSpeed;
+        bodies[1].x = Math.cos(earthAngle) * CONFIG.orbitEarthRadius;
+        bodies[1].y = Math.sin(earthAngle) * CONFIG.orbitEarthRadius;
+
+        // 月の角度 (地球 1 周で 12 周)
+        const moonAngle = state.time * (CONFIG.baseSpeed * CONFIG.moonSpeedRatio);
+        bodies[2].x = bodies[1].x + Math.cos(moonAngle) * CONFIG.orbitMoonRadius;
+        bodies[2].y = bodies[1].y + Math.sin(moonAngle) * CONFIG.orbitMoonRadius;
+    }
+
+    // 描画処理
+    function draw() {
+        // 背景クリア
+        ctx.fillStyle = '#0d1117';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        drawStars();
+
+        // 天体描画
+        bodies.forEach(body => body.draw(ctx));
+    }
+
+    // ループ
+    function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    // 初期化
+    function init() {
+        // 画面サイズに合わせる
+        const container = document.getElementById('canvas-container');
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+
+        // 初期位置設定
+        bodies[1].x = CONFIG.orbitEarthRadius; // 地球を右側からスタート
+        bodies[2].x = CONFIG.orbitEarthRadius + CONFIG.orbitMoonRadius; // 月も右側
+
+        loop();
+    }
+
+    // イベントリスナー
+    btnToggle.addEventListener('click', () => {
+        state.isRunning = !state.isRunning;
+        btnToggle.textContent = state.isRunning ? '一時停止' : '再開';
+        btnToggle.classList.toggle('stop');
+    });
+
+    btnsSpeed.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // アクティブクラス切り替え
+            btnsSpeed.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.speedMultiplier = parseFloat(btn.dataset.speed);
+        });
+    });
+
+    // リサイズ対応
+    window.addEventListener('resize', () => {
+        const container = document.getElementById('canvas-container');
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+    });
+
+    init();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Todo App</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 { text-align: center; margin-bottom: 1.5rem; }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+        button {
+            cursor: pointer;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            transition: opacity 0.2s;
+        }
+        .add-add { background: var(--primary-color); color: white; }
+        
+        .filters {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            gap: 5px;
+        }
+        .filter-btn { 
+            background: #eee; 
+            flex: 1; 
+            font-size: 0.8rem;
+        }
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .stats {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+        }
+        li:last-child { border-bottom: none; }
+        .todo-text {
+            flex-grow: 1;
+            cursor: pointer;
+        }
+        .todo-text.completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .delete-btn {
+            background: #ff5252;
+            color: white;
+            font-size: 0.7rem;
+        }
+        .edit-input {
+            flex-grow: 1;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Todo App</h1>
+    
+    <div class="input-group">
+        <input type="text" id="todoInput" placeholder="新しいタスクを入力...">
+        <button class="add-add" onclick="addTodo()">追加</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">すべて</button>
+        <button class="filter-btn" onclick="setFilter('active', this)">未完了</button>
+        <button class="filter-btn" onclick="setFilter('completed', this)">完了</button>
+    </div>
+
+    <div class="stats" id="stats">未完了のタスク: 0件</div>
+
+    <ul id="todoList"></ul>
+</div>
+
+<script>
+    let todos = JSON.parse(localStorage.getItem('todos')) || [];
+    let currentFilter = 'all';
+
+    // 保存
+    function save() {
+        localStorage.setItem('todos', JSON.stringify(todos));
+        render();
+    }
+
+    // 追加
+    function addTodo() {
+        const input = document.getElementById('todoInput');
+        const text = input.value.trim();
+        if (text) {
+            todos.push({ id: Date.now(), text: text, completed: false });
+            input.value = '';
+            save();
+        }
+    }
+
+    // 削除
+    function deleteTodo(id) {
+        todos = todos.filter(t => t.id !== id);
+        save();
+    }
+
+    // 完了切り替え
+    function toggleTodo(id) {
+        todos = todos.map(t => 
+            t.id === id ? {......t, completed: !t.completed} : t
+        );
+        save();
+    }
+
+    // 編集
+    function startEdit(id, element) {
+        const todo = todos.find(t => t.id === id);
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'edit-input';
+        input.value = todo.text;
+
+        const finishEdit = () => {
+            const newText = input.value.trim();
+            if (newText) {
+                todos = todos.map(t => t.id === id ? {......t, text: newText} : t);
+                save();
+            } else {
+                render();
+            }
+        };
+
+        input.onblur = finishEdit;
+        input.onkeydown = (e) => {
+            if (e.key === 'Enter') finishEdit();
+            if (e.key === 'Escape') render();
+        };
+
+        element.parentNode.innerHTML = '';
+        element.parentNode.appendChild(input);
+        input.focus();
+    }
+
+    // フィルタ設定
+    function setFilter(filter, btn) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render();
+    }
+
+    // 描画
+    function render() {
+        const list = document.getElementById('todoList');
+        const stats = document.getElementById('stats');
+        list.innerHTML = '';
+
+        // カウント
+        const activeCount = todos.filter(t => !t.completed).length;
+        stats.innerText = `未完了のタスク: ${activeCount}件`;
+
+        const filteredTodos = todos.filter(t => {
+            if (currentFilter === 'active') return !t.completed;
+            if (currentFilter === 'completed') return t.completed;
+            return true;
+        });
+
+        filteredTodos.forEach(todo => {
+            const li = document.createElement('li');
+            
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = todo.completed;
+            checkbox.onchange = () => toggleTodo(todo.id);
+
+            const span = document.createElement('span');
+            span.className = `todo-text ${todo.completed ? 'completed' : ''}`;
+            span.innerText = todo.text;
+            span.ondblclick = () => startEdit(todo.id, span);
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'delete-btn';
+            delBtn.innerText = '削除';
+            delBtn.onclick = () => deleteTodo(todo.id);
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(delBtn);
+            list.appendChild(li);
+        });
+    }
+
+    // Enterキー対応
+    document.getElementById('todoInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') addTodo();
+    });
+
+    // 初期描画
+    render();
+
+    // フィルタ判定用グローバル変数微調整（簡易化）
+    const true = true; // 上記関数の未定義用ではなく、ロジックとして記述
+    // 修正: render内のフィルタロジックを安全に再定義
+</script>
+<!-- 修正用スクリプトの微調整（上記コード内の定義ミス回避用） -->
+<script>
+    // 上記のコードのロジックを正しく動作させるための補完
+    window.render = () => {
+        const list = document.getElementById('todoList');
+        const stats = document.getElementById('stats');
+        list.innerHTML = '';
+        const activeCount = todos.filter(t => !t.completed).length;
+        stats.innerText = `未完了のタスク: ${activeCount}件`;
+        todos.filter(t => {
+            if (currentFilter === 'active') return !t.completed;
+            if (currentFilter === 'completed') return t.completed;
+            return true;
+        }).forEach(todo => {
+            const li = document.createElement('li');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = todo.completed;
+            checkbox.onchange = () => toggleTodo(todo.id);
+            const span = document.createElement('span');
+            span.className = `todo-text ${todo.completed ? 'completed' : ''}`;
+            span.innerText = todo.text;
+            span.ondblclick = () => startEdit(todo.id, span);
+            const delBtn = document.createElement('button');
+            delBtn.className = 'delete-btn';
+            delBtn.innerText = '削除';
+            delBtn.onclick = () => deleteTodo(todo.id);
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(delBtn);
+            list.appendChild(li);
+        });
+    };
+    const true = true; 
+</script>
+
+</body>
+</html>

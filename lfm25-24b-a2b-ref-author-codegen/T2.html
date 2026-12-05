@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブロック崩しゲーム</title>
+<style>
+  body {
+    margin: 0;
+    background: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+    color: #fff;
+  }
+  #gameContainer {
+    position: relative;
+    width: 600px;
+    height: 400px;
+  }
+  canvas {
+    background: #000;
+    display: block;
+  }
+  #overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+  }
+  #overlay.show {
+    visibility: visible;
+  }
+  #overlay h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div id="gameContainer">
+  <canvas id="gameCanvas" width="600" height="400"></canvas>
+  <div id="overlay">
+    <h1 id="overlayText">Game Over</h1>
+  </div>
+</div>
+<script>
+// ==================== 変数定義 ====================
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+const paddle = {
+  width: 100,
+  height: 10,
+  y: 0,
+  x: 0
+};
+
+const ball = {
+  x: 300,
+  y: 200,
+  radius: 8,
+  dx: 3,
+  dy: -3
+};
+
+let blocks = [];
+const blockSize = 20;
+const rows = 5;
+const cols = 10;
+const offsetX = 30;
+const offsetY = 30;
+
+let score = 0;
+let gameOver = false;
+let win = false;
+
+const overlay = document.getElementById('overlay');
+const overlayText = document.getElementById('overlayText');
+
+// ==================== ブロック生成 ====================
+for (let r = 0; r < rows; r++) {
+  for (let c = 0; c < cols; c++) {
+    blocks.push({
+      x: offsetX + c * blockSize,
+      y: offsetY + r * blockSize,
+      w: blockSize,
+      h: blockSize,
+      alive: true
+    });
+  }
+}
+
+// ==================== キー操作 ====================
+const keys = { ArrowLeft: false, ArrowRight: false };
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') keys.ArrowLeft = true;
+  if (e.key === 'ArrowRight') keys.ArrowRight = true;
+});
+window.addEventListener('keyup', (e) => {
+  if (e.key === 'ArrowLeft') keys.ArrowLeft = false;
+  if (e.key === 'ArrowRight') keys.ArrowRight = false;
+});
+
+// ==================== 描画関数 ====================
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // ブロック描画
+  for (let b of blocks) {
+    if (b.alive) {
+      ctx.fillStyle = '#888';
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+    }
+  }
+
+  // パドル描画
+  ctx.fillStyle = '#0f0';
+  ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+
+  // ボール描画
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+  ctx.fillStyle = '#ff0';
+  ctx.fill();
+
+  // スコア表示
+  ctx.fillStyle = '#fff';
+  ctx.font = '16px sans-serif';
+  ctx.fillText('Score: ' + score, 10, 30);
+}
+
+// ==================== ゲームロジック ====================
+function showOverlay(message) {
+  overlayText.textContent = message;
+  overlay.classList.add('show');
+}
+
+function resetGame() {
+  ball.x = canvas.width / 2;
+  ball.y = canvas.height / 2;
+  ball.dx = 3;
+  ball.dy = -3;
+  paddle.x = (canvas.width - paddle.width) / 2;
+  score = 0;
+  gameOver = false;
+  win = false;
+}
+
+function update() {
+  if (gameOver || win) return;
+
+  // パドルの移動
+  if (keys.ArrowLeft) paddle.x -= 5;
+  if (keys.ArrowRight) paddle.x += 5;
+  // パドルを範囲内に保つ
+  if (paddle.x < 0) paddle.x = 0;
+  if (paddle.x + paddle.width > canvas.width) paddle.x = canvas.width - paddle.width;
+
+  // ボール移動
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+
+  // 壁衝突（左右）
+  if (ball.x - ball.radius < 0 || ball.x + ball.radius > canvas.width) {
+    ball.dx = -ball.dx;
+  }
+  // 上部壁
+  if (ball.y - ball.radius < 0) {
+    ball.dy = -ball.dy;
+  }
+
+  // ボールが下に落ちた場合
+  if (ball.y - ball.radius > canvas.height) {
+    gameOver = true;
+    showOverlay('Game Over');
+    return;
+  }
+
+  // パドルとの衝突
+  if (ball.x + ball.radius >= paddle.x && ball.x - ball.radius <= paddle.x + paddle.width &&
+      ball.y + ball.radius >= paddle.y && ball.y - ball.radius <= paddle.y + paddle.height &&
+      ball.dy > 0) {
+    ball.dy = -ball.dy;
+  }
+
+  // ブロックとの衝突
+  for (let i = blocks.length - 1; i >= 0; i--) {
+    const b = blocks[i];
+    if (!b.alive) continue;
+    // AABB 判定
+    if (ball.x + ball.radius >= b.x && ball.x - ball.radius <= b.x + b.w &&
+        ball.y + ball.radius >= b.y && ball.y - ball.radius <= b.y + b.h) {
+      b.alive = false;
+      score++;
+      // ボールを跳ね返す
+      ball.dy = -ball.dy;
+    }
+  }
+
+  // 勝利判定
+  const aliveBlocks = blocks.filter(b => b.alive).length;
+  if (aliveBlocks === 0) {
+    win = true;
+    showOverlay('You Win! All blocks cleared!');
+    return;
+  }
+
+  // 描画
+  draw();
+  requestAnimationFrame(update);
+}
+
+// ==================== 初期化 ====================
+paddle.y = canvas.height - paddle.height - 10; // 下に少し余白
+paddle.x = (canvas.width - paddle.width) / 2;
+resetGame();
+draw();
+requestAnimationFrame(update);
+</script>
+</body>
+</html>

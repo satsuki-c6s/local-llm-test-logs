@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブロック崩しゲーム</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #202020;
+            color: white;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+        canvas {
+            border: 2px solid #fff;
+            background-color: #000;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        #ui {
+            margin-bottom: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        #message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            display: none;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid white;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="ui">スコア: <span id="score">0</span></div>
+
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <div id="message">
+        <h1 id="messageText">ゲームオーバー</h1>
+        <button onclick="resetGame()" id="restartBtn">再挑戦</button>
+    </div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreElement = document.getElementById('score');
+    const messageEl = document.getElementById('message');
+    const messageText = document.getElementById('messageText');
+    const restartBtn = document.getElementById('restartBtn');
+
+    // ゲーム設定
+    const ballRadius = 8;
+    const paddleHeight = 15;
+    const paddleWidth = 120;
+    const brickRowCount = 5;
+    const brickColumnCount = 10;
+    const brickHeight = 30;
+    const brickPadding = 15;
+    const brickOffsetTop = 50;
+    const brickOffsetLeft = 50;
+
+    // ゲーム状態
+    let dx = 4;
+    let dy = -4;
+    let ballX = canvas.width / 2;
+    let ballY = canvas.height - 30;
+    let paddleX = (canvas.width - paddleWidth) / 2;
+    let score = 0;
+    let rightPressed = false;
+    let leftPressed = false;
+    let gameRunning = true;
+    let bricks = [];
+
+    // ブロックの初期化
+    function initBricks() {
+        bricks = [];
+        for (let row = 0; row < brickRowCount; row++) {
+            for (let col = 0; col < brickColumnCount; col++) {
+                const brickX = col * (brickWidth + brickPadding) + brickOffsetLeft;
+                const brickY = row * (brickHeight + brickPadding) + brickOffsetTop;
+                bricks.push({
+                    x: brickX,
+                    y: brickY,
+                    width: brickWidth,
+                    height: brickHeight,
+                    isVisible: true
+                });
+            }
+        }
+    }
+
+    // ブロック幅の計算 (動的に決定)
+    const brickWidth = (canvas.width - (brickPadding * (brickColumnCount + 1))) / brickColumnCount;
+
+    // キー入力ハンドリング
+    document.addEventListener('keydown', keyDownHandler, false);
+    document.addEventListener('keyup', keyUpHandler, false);
+
+    function keyDownHandler(e) {
+        if (e.key === 'Right') rightPressed = true;
+        if (e.key === 'Left') leftPressed = true;
+    }
+
+    function keyUpHandler(e) {
+        if (e.key === 'Right') rightPressed = false;
+        if (e.key === 'Left') leftPressed = false;
+    }
+
+    // 描画関数
+    function drawBall() {
+        ctx.beginPath();
+        ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+        ctx.closePath();
+    }
+
+    function drawPaddle() {
+        ctx.beginPath();
+        ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+        ctx.closePath();
+    }
+
+    function drawBricks() {
+        for (let i = 0; i < bricks.length; i++) {
+            const b = bricks[i];
+            if (b.isVisible) {
+                ctx.beginPath();
+                ctx.rect(b.x, b.y, b.width, b.height);
+                ctx.fillStyle = `hsl(${i * 2}, 70%, 60%)`;
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+    }
+
+    function drawScore() {
+        // scoreElementで管理しているため、ここでは何もしない
+    }
+
+    // 衝突判定
+    function collisionDetection() {
+        for (let i = 0; i < bricks.length; i++) {
+            const b = bricks[i];
+            if (b.isVisible) {
+                if (ballX > b.x && ballX < b.x + b.width && ballY > b.y && ballY < b.y + b.height) {
+                    dy = -dy;
+                    b.isVisible = false;
+                    score++;
+                    scoreElement.innerText = score;
+                }
+            }
+        }
+    }
+
+    // メインループ
+    function draw() {
+        if (!gameRunning) return;
+
+        // 背景クリア
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        drawBricks();
+        drawBall();
+        drawPaddle();
+
+        // ボールの移動
+        ballX += dx;
+        ballY += dy;
+
+        // 壁との衝突
+        if (ballX + ballRadius > canvas.width || ballX - ballRadius < 0) {
+            dx = -dx;
+        }
+        if (ballY - ballRadius < 0) {
+            dy = -dy;
+        }
+
+        // パドルとの衝突
+        if (ballX > paddleX && ballX < paddleX + paddleWidth && ballY + ballRadius > canvas.height - paddleHeight) {
+            dy = -dy;
+        }
+
+        // ブロックとの衝突
+        collisionDetection();
+
+        // ゲームオーバー判定 (ボールが底を抜けた場合)
+        if (ballY + ballRadius > canvas.height) {
+            gameOver();
+        }
+
+        // クリア判定
+        const remainingBricks = bricks.filter(b => b.isVisible).length;
+        if (remainingBricks === 0) {
+            gameClear();
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    function gameOver() {
+        gameRunning = false;
+        messageText.innerText = "ゲームオーバー";
+        messageEl.style.display = "block";
+    }
+
+    function gameClear() {
+        gameRunning = false;
+        messageText.innerText = "クリア!";
+        messageEl.style.display = "block";
+    }
+
+    function resetGame() {
+        ballX = canvas.width / 2;
+        ballY = canvas.height - 30;
+        dx = 4;
+        dy = -4;
+        paddleX = (canvas.width - paddleWidth) / 2;
+        score = 0;
+        scoreElement.innerText = score;
+        gameRunning = true;
+        messageEl.style.display = "none";
+        initBricks();
+    }
+
+    // ゲーム開始
+    initBricks();
+    draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>太陽・地球・月 軌道シミュレータ</title>
+<style>
+    body { margin:0; font-family:sans-serif; background:#111; color:#eee;}
+    #sim { display:block; margin:auto; background:#111; }
+    #controls {
+        position:absolute; top:10px; left:50%; transform:translateX(-50%);
+        background:#222; padding:8px 16px; border-radius:6px;
+        color:#fff; font-size:14px;
+    }
+    #controls button, #controls select {
+        background:#444; border:none; color:#fff; padding:4px 8px;
+        cursor:pointer; margin-right:8px; border-radius:4px;
+    }
+    #controls button:hover, #controls select:hover { background:#555; }
+</style>
+</head>
+<body>
+
+<canvas id="sim" width="800" height="600"></canvas>
+
+<div id="controls">
+    <button id="pauseBtn">▶︎ 再生</button>
+    <select id="speedSelect">
+        <option value="0.25">遅い</option>
+        <option value="1" selected>普通</option>
+        <option value="2">速い</option>
+    </select>
+</div>
+
+<script>
+// ---------------------------------------------------
+// 基本パラメータ
+// ---------------------------------------------------
+const canvas = document.getElementById('sim');
+const ctx = canvas.getContext('2d');
+
+const CENTER_X = canvas.width / 2;
+const CENTER_Y = canvas.height / 2;
+
+// 描画サイズ（実寸ではなく見やすさ重視）
+const SUN_RADIUS      = 20;
+const EARTH_ORBIT_R   = 150;   // 太陽から地球までの平均距離
+const MOON_ORBIT_R    = 40;    // 地球から月までの平均距離
+
+// 色
+const COLORS = {
+    sun: '#ffdd33',
+    earth: '#66c2a5',
+    moon: '#d9d9d9',
+    orbit: '#555'
+};
+
+// ---------------------------------------------------
+// アニメーション制御
+// ---------------------------------------------------
+let paused = false;
+let speed = 1;               // 0.25, 1, 2 など
+let startTime = null;       // アニメーション開始時刻（ms）
+let elapsed = 0;            // 経過時間（秒）
+
+// 周期比：地球 1 周 → 月 約 12 周
+const EARTH_PERIOD = 30;     // 任意単位（秒）で地球の公転周期
+const MOON_PERIOD  = EARTH_PERIOD / 12;
+
+const OMEGA_EARTH = 2 * Math.PI / EARTH_PERIOD;   // rad/s
+const OMEGA_MOON  = 2 * Math.PI / MOON_PERIOD;    // rad/s (=12 * OMEGA_EARTH)
+
+// ---------------------------------------------------
+// UI ハンドラ
+// ---------------------------------------------------
+document.getElementById('pauseBtn').addEventListener('click', () => {
+    paused = !paused;
+    const btn = document.getElementById('pauseBtn');
+    btn.textContent = paused ? '⏸︎ 一時停止' : '▶︎ 再生';
+});
+
+document.getElementById('speedSelect').addEventListener('change', e => {
+    speed = parseFloat(e.target.value);
+});
+
+// ---------------------------------------------------
+// 描画関数
+// ---------------------------------------------------
+function draw() {
+    // 背景クリア
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // ---- 軌道線 ----
+    ctx.strokeStyle = COLORS.orbit;
+    ctx.lineWidth = 1;
+
+    // 地球の軌道（太陽中心）
+    ctx.beginPath();
+    ctx.arc(CENTER_X, CENTER_Y, EARTH_ORBIT_R, 0, 2 * Math.PI);
+    ctx.stroke();
+
+    // 月の軌道（地球中心）※円は地球位置に合わせて描く
+    // （描画は毎フレーム行うので、ここでは何もしない）
+
+    // ---- ラベル用フォント設定 ----
+    ctx.font = "14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // ---- 太陽 ----
+    ctx.fillStyle = COLORS.sun;
+    ctx.beginPath();
+    ctx.arc(CENTER_X, CENTER_Y, SUN_RADIUS, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#000";
+    ctx.fillText("太陽", CENTER_X, CENTER_Y - SUN_RADIUS - 8);
+
+    // ---- 地球 ----
+    const earthAngle = OMEGA_EARTH * elapsed * speed;
+    const earthX = CENTER_X + EARTH_ORBIT_R * Math.cos(earthAngle);
+    const earthY = CENTER_Y + EARTH_ORBIT_R * Math.sin(earthAngle);
+
+    ctx.fillStyle = COLORS.earth;
+    ctx.beginPath();
+    ctx.arc(earthX, earthY, 12, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#000";
+    ctx.fillText("地球", earthX, earthY - 15);
+
+    // ---- 月 ----
+    const moonAngle = OMEGA_MOON * elapsed * speed;
+    const moonX = earthX + MOON_ORBIT_R * Math.cos(moonAngle);
+    const moonY = earthY + MOON_ORBIT_R * Math.sin(moonAngle);
+
+    ctx.fillStyle = COLORS.moon;
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, 6, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#000";
+    ctx.fillText("月", moonX, moonY - 8);
+
+    // ---- 月の軌道（地球中心） ----
+    ctx.strokeStyle = COLORS.orbit;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(earthX, earthY, MOON_ORBIT_R, 0, 2 * Math.PI);
+    ctx.stroke();
+
+    // 次フレームへ
+    if (!paused) {
+        requestAnimationFrame(draw);
+    } else {
+        // 一時停止中は再描画しない（必要なら setInterval 等で更新可）
+    }
+}
+
+// ---------------------------------------------------
+// メインループ開始
+// ---------------------------------------------------
+function startSimulation() {
+    startTime = performance.now();
+    draw();
+}
+startSimulation();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "model": "nemotron-3.5-lightning:30b",
+  "runAt": "2026-08-12T02:00:21.291Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 44,
+      "doneReason": "stop",
+      "tokPerSec": 147.5,
+      "evalCount": 5024,
+      "htmlExtracted": false,
+      "htmlLines": 0
+    },
+    {
+      "id": "T2",
+      "seconds": 47,
+      "doneReason": "stop",
+      "tokPerSec": 143,
+      "evalCount": 6565,
+      "htmlExtracted": true,
+      "htmlLines": 225
+    },
+    {
+      "id": "T3",
+      "seconds": 56,
+      "doneReason": "stop",
+      "tokPerSec": 145.1,
+      "evalCount": 8005,
+      "htmlExtracted": false,
+      "htmlLines": 0
+    }
+  ]
+}

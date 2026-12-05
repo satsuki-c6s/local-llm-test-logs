@@ -1,0 +1,33 @@
+{
+  "model": "hf.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
+  "runAt": "2026-10-16T11:24:10.194Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 75,
+      "doneReason": "stop",
+      "tokPerSec": 113.3,
+      "evalCount": 7635,
+      "htmlExtracted": true,
+      "htmlLines": 317
+    },
+    {
+      "id": "T2",
+      "seconds": 61,
+      "doneReason": "stop",
+      "tokPerSec": 112,
+      "evalCount": 6769,
+      "htmlExtracted": true,
+      "htmlLines": 298
+    },
+    {
+      "id": "T3",
+      "seconds": 28,
+      "doneReason": "stop",
+      "tokPerSec": 113.7,
+      "evalCount": 3122,
+      "htmlExtracted": true,
+      "htmlLines": 287
+    }
+  ]
+}

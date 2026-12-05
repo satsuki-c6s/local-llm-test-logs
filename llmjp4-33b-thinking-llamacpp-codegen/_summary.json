@@ -1,0 +1,30 @@
+{
+  "model": "llm-jp-4-33b-thinking",
+  "api": "(公開用に伏せています)",
+  "runAt": "2026-08-21T01:11:36.442Z",
+  "maxTokens": 16384,
+  "note": "llama-server (llm-jp fork) 特別編。temperature 0.2 / top_p 0.9 / seed 42 の標準条件を送信。思考は reasoning_content 分離",
+  "results": [
+    {
+      "id": "T1",
+      "elapsedSec": 47,
+      "doneReason": "stop",
+      "tokPerSec": 65.5,
+      "htmlLines": 260
+    },
+    {
+      "id": "T2",
+      "elapsedSec": 36,
+      "doneReason": "stop",
+      "tokPerSec": 64.5,
+      "htmlLines": 162
+    },
+    {
+      "id": "T3",
+      "elapsedSec": 40,
+      "doneReason": "stop",
+      "tokPerSec": 64.7,
+      "htmlLines": 167
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブロック崩し</title>
+<style>
+    body{margin:0;background:#111;color:#fff;font-family:sans-serif;}
+    #info{position:absolute;top:10px;left:10px;z-index:10;}
+    #msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+        font-size:2rem;font-weight:bold;text-align:center;width:100%;z-index:20;}
+    canvas{display:block;background:#000;}
+</style>
+</head>
+<body>
+<div id="info"><span id="score">Score: 0</span></div>
+<div id="msg" style="display:none;"></div>
+<canvas id="game" width="800" height="600"></canvas>
+
+<script>
+// ------------------- 設定 -------------------
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+const W=canvas.width, H=canvas.height;
+
+// ボール
+let ball={x:W/2, y:H/2, r:10, vx:3, vy:-3};
+
+// パドル
+let paddle={w:100, h:20, y:H-40, x:(W-100)/2, vx:0};
+
+// ブロック
+let rows=5, cols=8, bw=70, bh=25, gap=5;
+let bricks=[];
+for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+        bricks.push({
+            x:c*(bw+gap)+gap,
+            y:r*(bh+gap)+gap,
+            w:bw,
+            h:bh,
+            color:'#'+(Math.random()*0xffffff|0x800000).toString(16),
+            alive:true
+        });
+    }
+}
+
+// スコア・状態
+let score=0;
+let gameOver=false, cleared=false;
+
+// キー入力
+let keys={};
+window.addEventListener('keydown',e=>{keys[e.key]=true;});
+window.addEventListener('keyup',e=>{keys[e.key]=false;});
+
+// ------------------- 描画 -------------------
+function draw(){
+    ctx.clearRect(0,0,W,H);
+    // ボール
+    ctx.beginPath();
+    ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+    ctx.fillStyle='#0ff';
+    ctx.fill();
+
+    // パドル
+    ctx.fillStyle='#0f0';
+    ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
+
+    // ブロック
+    for(const b of bricks){
+        if(!b.alive) continue;
+        ctx.fillStyle=b.color;
+        ctx.fillRect(b.x,b.y,b.w,b.h);
+    }
+
+    // メッセージ
+    const msg=document.getElementById('msg');
+    if(gameOver){
+        msg.textContent='Game Over';
+        msg.style.display='block';
+    }else if(cleared){
+        msg.textContent='Clear!';
+        msg.style.display='block';
+    }else{
+        msg.style.display='none';
+    }
+
+    // スコア
+    document.getElementById('score').textContent='Score: '+score;
+}
+
+// ------------------- 当たり判定 -------------------
+function rectCircleCollision(rect,circle){
+    const cx=circle.x, cy=circle.y, r=circle.r;
+    const left=rect.x, right=rect.x+rect.w, top=rect.y, bottom=rect.y+rect.h;
+    let testX=cx, testY=cy;
+    if(cx<left)   testX=left;
+    else if(cx>right) testX=right;
+    if(cy<top)    testY=top;
+    else if(cy>bottom) testY=bottom;
+    const dx=cx-testX, dy=cy-testY;
+    return dx*dx+dy*dy<r*r;
+}
+
+// ------------------- 更新 -------------------
+function update(){
+    if(gameOver||cleared) return;
+
+    // パドル移動
+    if(keys['ArrowLeft'] && paddle.x>0) paddle.x-=5;
+    if(keys['ArrowRight'] && paddle.x+paddle.w<W) paddle.x+=5;
+
+    // ボール移動
+    ball.x+=ball.vx;
+    ball.y+=ball.vy;
+
+    // 壁・天井反射
+    if(ball.x-ball.r<0||ball.x+ball.r>W) ball.vx*=-1;
+    if(ball.y-ball.r<0) ball.vy*=-1;
+
+    // パドル衝突
+    if(ball.y+ball.r>=paddle.y &&
+       ball.x>paddle.x && ball.x<paddle.x+paddle.w){
+        ball.vy*=-1;
+        // 打ち返し角度調整（簡易）
+        const offset=(ball.x-(paddle.x+paddle.w/2))/paddle.w; // -0.5 ~ 0.5
+        ball.vx=offset*4;
+    }
+
+    // ブロック衝突
+    for(const b of bricks){
+        if(!b.alive) continue;
+        if(rectCircleCollision(b,ball)){
+            b.alive=false;
+            score+=10;
+            // 簡易的に垂直方向へ反転
+            ball.vy*=-1;
+            break;
+        }
+    }
+
+    // 落下チェック
+    if(ball.y-ball.r>H){
+        gameOver=true;
+    }
+
+    // 全ブロック破壊チェック
+    if(bricks.every(b=>!b.alive)){
+        cleared=true;
+    }
+}
+
+// ------------------- メインループ -------------------
+function loop(){
+    update();
+    draw();
+    requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地球・太陽・月の軌道シミュレーター</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #050505;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        canvas {
+            background-color: #000;
+            border: 1px solid #333;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            max-width: 90vw;
+            max-height: 70vh;
+        }
+        #controls {
+            margin-top: 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .control-group {
+            display: inline-block;
+            margin-right: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #444;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #555;
+        }
+        button.active {
+            background: #007bff;
+            border-color: #007bff;
+        }
+        select {
+            padding: 8px;
+            font-size: 14px;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        h1 {
+            margin-bottom: 10px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        .legend {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>太陽系軌道シミュレーション</h1>
+    
+    <canvas id="orbitalCanvas"></canvas>
+
+    <div id="controls">
+        <div class="control-group">
+            <label>再生制御</label>
+            <button id="btnPlay" class="active">一時停止</button>
+        </div>
+        <div class="control-group">
+            <label>速度</label>
+            <select id="speedSelect">
+                <option value="0.5">遅い</option>
+                <option value="1" selected>普通</option>
+                <option value="2">速い</option>
+            </select>
+        </div>
+        <div class="legend">
+            黄: 太陽 / 青: 地球 / 灰: 月<br>
+            線: 軌道
+        </div>
+    </div>
+
+<script>
+    const canvas = document.getElementById('orbitalCanvas');
+    const ctx = canvas.getContext('2d');
+    const btnPlay = document.getElementById('btnPlay');
+    const speedSelect = document.getElementById('speedSelect');
+
+    // 設定
+    const config = {
+        sunRadius: 25,
+        earthRadius: 10,
+        moonRadius: 4,
+        earthOrbitRadius: 180,
+        moonOrbitRadius: 35,
+        earthSpeed: 0.01, // 1 フレームあたりの角度 (ラジアン)
+        moonSpeedRatio: 12, // 地球の 12 倍の速度で公転
+        colors: {
+            sun: '#FFCC00',
+            earth: '#4A90E2',
+            moon: '#D3D3D3',
+            orbit: '#333'
+        }
+    };
+
+    // 状態
+    let state = {
+        isPaused: false,
+        speedMultiplier: 1,
+        earthAngle: 0,
+        moonAngle: 0,
+        width: 0,
+        height: 0,
+        centerX: 0,
+        centerY: 0
+    };
+
+    // キャンバスサイズ調整
+    function resize() {
+        // 親要素のサイズに合わせるか、固定サイズ。ここでは見やすい固定サイズを想定し、
+        // ウィンドウリサイズに合わせて動的に調整する。
+        const rect = canvas.parentElement.getBoundingClientRect();
+        // 最大サイズ制限
+        const maxW = window.innerWidth * 0.8;
+        const maxH = window.innerHeight * 0.6;
+        
+        // アスペクト比を維持してサイズを決定
+        let w = 600;
+        let h = 600;
+        
+        if (w > maxW) w = maxW;
+        if (h > maxH) h = maxH;
+        
+        // 正方形にする
+        const size = Math.min(w, h);
+        
+        canvas.width = size;
+        canvas.height = size;
+        
+        state.width = size;
+        state.height = size;
+        state.centerX = size / 2;
+        state.centerY = size / 2;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    // 描画関数
+    function draw() {
+        // キャンバスクリア
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, state.width, state.height);
+
+        // 星座（背景）を描画（オプション：雰囲気出し）
+        drawStars();
+
+        // 太陽の軌道線（描画しないが、位置は固定）
+
+        // 地球の軌道線
+        ctx.beginPath();
+        ctx.arc(state.centerX, state.centerY, config.earthOrbitRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = config.colors.orbit;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 月の軌道線（地球中心を動的に計算）
+        const earthX = state.centerX + Math.cos(state.earthAngle) * config.earthOrbitRadius;
+        const earthY = state.centerY + Math.sin(state.earthAngle) * config.earthOrbitRadius;
+
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, config.moonOrbitRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = config.colors.orbit;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 太陽描画
+        ctx.beginPath();
+        ctx.arc(state.centerX, state.centerY, config.sunRadius, 0, Math.PI * 2);
+        ctx.fillStyle = config.colors.sun;
+        ctx.fill();
+        // 太陽の輝き
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = config.colors.sun;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // 地球描画
+        ctx.beginPath();
+        ctx.arc(earthX, earthY, config.earthRadius, 0, Math.PI * 2);
+        ctx.fillStyle = config.colors.earth;
+        ctx.fill();
+        // 地球ラベル
+        ctx.fillStyle = 'white';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('地球', earthX, earthY - config.earthRadius - 15);
+
+        // 月描画
+        const moonAngle = state.moonAngle;
+        const moonX = earthX + Math.cos(moonAngle) * config.moonOrbitRadius;
+        const moonY = earthY + Math.sin(moonAngle) * config.moonOrbitRadius;
+
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, config.moonRadius, 0, Math.PI * 2);
+        ctx.fillStyle = config.colors.moon;
+        ctx.fill();
+        // 月ラベル
+        ctx.fillText('月', moonX, moonY - config.moonRadius - 10);
+
+        // 太陽ラベル
+        ctx.fillText('太陽', state.centerX, state.centerY + config.sunRadius + 20);
+    }
+
+    function drawStars() {
+        ctx.fillStyle = 'white';
+        for (let i = 0; i < 100; i++) {
+            const x = Math.random() * state.width;
+            const y = Math.random() * state.height;
+            const size = Math.random() * 1.5;
+            ctx.fillRect(x, y, size, size);
+        }
+    }
+
+    // 更新関数
+    function update() {
+        if (state.isPaused) return;
+
+        const speed = config.earthSpeed * state.speedMultiplier;
+
+        // 地球の公転角更新
+        state.earthAngle += speed;
+
+        // 月の公転角更新（地球の 12 倍）
+        state.moonAngle += speed * config.moonSpeedRatio;
+    }
+
+    // メインループ
+    function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+    }
+
+    // イベントリスナー
+    btnPlay.addEventListener('click', () => {
+        state.isPaused = !state.isPaused;
+        btnPlay.textContent = state.isPaused ? '再生' : '一時停止';
+        btnPlay.classList.toggle('active');
+    });
+
+    speedSelect.addEventListener('change', (e) => {
+        state.speedMultiplier = parseFloat(e.target.value);
+    });
+
+    // 開始
+    loop();
+
+</script>
+</body>
+</html>

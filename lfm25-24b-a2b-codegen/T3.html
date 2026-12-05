@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>太陽・地球・月 軌道シミュレーター</title>
+<style>
+  body {
+    margin: 0;
+    background: #111;
+    color: #fff;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    border: 1px solid #555;
+    background: #000;
+  }
+  .controls {
+    margin: 10px;
+  }
+  button, select {
+    margin: 5px;
+  }
+</style>
+</head>
+<body>
+<h2>太陽・地球・月 軌道シミュレーター</h2>
+<canvas id="orbitCanvas" width="800" height="600"></canvas>
+<div class="controls">
+  <button id="pauseBtn">一時停止</button>
+  <label for="speedSelect">速度:</label>
+  <select id="speedSelect">
+    <option value="0.5">遅い</option>
+    <option value="1" selected>普通</option>
+    <option value="2">速い</option>
+  </select>
+</div>
+
+<script>
+const canvas = document.getElementById('orbitCanvas');
+const ctx = canvas.getContext('2d');
+
+const cx = canvas.width / 2;
+const cy = canvas.height / 2;
+
+// 軌道半径（ピクセル）
+const R_EARTH = 150; // 地球の軌道半径
+const R_MOON  = 50;  // 月-地球間の簡易的な軌道半径
+
+// 角速度 (rad/秒)
+const OMEGA_EARTH = 1;   // 1周 ≈ 2π 秒
+const OMEGA_MOON  = 12;  // 月は地球の約12倍速く公転
+
+let t = 0;
+let paused = false;
+let speedFactor = 1; // 0.5:遅い, 1:普通, 2:速い
+
+// UI イベント
+document.getElementById('pauseBtn').addEventListener('click', () => {
+  paused = !paused;
+  document.getElementById('pauseBtn').textContent = paused ? '再開' : '一時停止';
+});
+
+document.getElementById('speedSelect').addEventListener('change', (e) => {
+  speedFactor = parseFloat(e.target.value);
+});
+
+function draw() {
+  // 背景クリア
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // --- 軌道線 ---
+  // 地球の軌道（太陽中心）
+  ctx.beginPath();
+  ctx.arc(cx, cy, R_EARTH, 0, Math.PI * 2);
+  ctx.strokeStyle = '#ff6600';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // 月-地球の軌道（簡易的に太陽中心の円として表示）
+  ctx.beginPath();
+  ctx.arc(cx, cy, R_MOON, 0, Math.PI * 2);
+  ctx.strokeStyle = '#66ccff';
+  ctx.setLineDash([5, 5]);
+  ctx.stroke();
+
+  // --- 天体 ---
+  // 太陽
+  ctx.beginPath();
+  ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffff00';
+  ctx.fill();
+
+  // 地球の位置
+  const earthAngle = OMEGA_EARTH * t;
+  const ex = cx + R_EARTH * Math.cos(earthAngle);
+  const ey = cy + R_EARTH * Math.sin(earthAngle);
+
+  // 地球本体
+  ctx.beginPath();
+  ctx.arc(ex, ey, 10, 0, Math.PI * 2);
+  ctx.fillStyle = '#00aaff';
+  ctx.fill();
+
+  // 月（地球からの相対位置）
+  const moonAngle = OMEGA_MOON * t;
+  const mx = ex + R_MOON * Math.cos(moonAngle);
+  const my = ey + R_MOON * Math.sin(moonAngle);
+
+  // 月本体
+  ctx.beginPath();
+  ctx.arc(mx, my, 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  // --- ラベル ---
+  ctx.fillStyle = '#000000';
+  ctx.font = 'bold 14px sans-serif';
+  // 太陽ラベル
+  ctx.fillText('Sun', cx, cy - R_EARTH - 30);
+  // 地球ラベル
+  ctx.fillText('Earth', ex, ey + 15);
+  // 月ラベル
+  ctx.fillText('Moon', mx, my + 5);
+}
+
+function animate(timestamp) {
+  if (!paused) {
+    const dt = (timestamp - (animate.lastTimestamp || 0)) / 1000;
+    animate.lastTimestamp = timestamp;
+    t += dt * speedFactor;
+
+    // 描画
+    draw();
+  }
+  requestAnimationFrame(animate);
+}
+
+// アニメーション開始
+animate.lastTimestamp = 0;
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

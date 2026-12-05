@@ -1,0 +1,33 @@
+{
+  "model": "hf.co/bloomer010/Ling-3.0-tiny-GGUF:Q4_K_M",
+  "runAt": "2026-08-22T04:43:35.840Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 19,
+      "doneReason": "stop",
+      "tokPerSec": 308.5,
+      "evalCount": 4928,
+      "htmlExtracted": true,
+      "htmlLines": 546
+    },
+    {
+      "id": "T2",
+      "seconds": 56,
+      "doneReason": "length",
+      "tokPerSec": 294.5,
+      "evalCount": 16384,
+      "htmlExtracted": false,
+      "htmlLines": 0
+    },
+    {
+      "id": "T3",
+      "seconds": 57,
+      "doneReason": "length",
+      "tokPerSec": 290.4,
+      "evalCount": 16384,
+      "htmlExtracted": false,
+      "htmlLines": 0
+    }
+  ]
+}

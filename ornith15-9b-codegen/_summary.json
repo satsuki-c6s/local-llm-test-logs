@@ -1,0 +1,33 @@
+{
+  "model": "hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M",
+  "runAt": "2026-08-20T01:58:33.421Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 23,
+      "doneReason": "stop",
+      "tokPerSec": 190,
+      "evalCount": 3377,
+      "htmlExtracted": true,
+      "htmlLines": 422
+    },
+    {
+      "id": "T2",
+      "seconds": 21,
+      "doneReason": "stop",
+      "tokPerSec": 197.9,
+      "evalCount": 4057,
+      "htmlExtracted": true,
+      "htmlLines": 400
+    },
+    {
+      "id": "T3",
+      "seconds": 32,
+      "doneReason": "stop",
+      "tokPerSec": 195.1,
+      "evalCount": 6129,
+      "htmlExtracted": true,
+      "htmlLines": 216
+    }
+  ]
+}

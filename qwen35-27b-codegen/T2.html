@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>シンプルブロック崩し</title>
+    <style>
+        body {
+            background-color: #222;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        canvas {
+            background-color: #eee;
+            border: 4px solid #555;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+
+<script>
+// --- 設定と変数 ---
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+// ゲームの状態管理
+let isGameOver = false;
+let isGameCleared = false;
+let score = 0;
+
+// ボールの設定
+const ballRadius = 10;
+let x = canvas.width / 2;
+let y = canvas.height - 30;
+let dx = 4; // X 方向の速度
+let dy = -4; // Y 方向の速度 (最初は上向き)
+
+// パドルの設定
+const paddleHeight = 15;
+const paddleWidth = 80;
+let paddleX = (canvas.width - paddleWidth) / 2;
+let rightPressed = false;
+let leftPressed = false;
+
+// ブロックの設定
+const brickRowCount = 6; // 段数
+const brickColumnCount = 9; // 列数
+const brickPadding = 10;
+const brickOffsetTop = 50;
+const brickOffsetLeft = 35;
+const brickWidth = (canvas.width - (brickOffsetLeft * 2) - (brickPadding * (brickColumnCount - 1))) / brickColumnCount; // 自動計算
+
+// ブロックの配列（true:存在，false:消滅）
+let bricks = [];
+
+// --- イベントリスナー設定 ---
+document.addEventListener("keydown", keyDownHandler, false);
+document.addEventListener("keyup", keyUpHandler, false);
+canvas.addEventListener("click", restartGame, false); // クリックでリスタート可能にするため追加（オプション的なUX向上）
+
+function keyDownHandler(e) {
+    if (e.key === "Right" || e.key === "ArrowRight") {
+        rightPressed = true;
+    } else if (e.key === "Left" || e.key === "ArrowLeft") {
+        leftPressed = true;
+    }
+}
+
+function keyUpHandler(e) {
+    if (e.key === "Right" || e.key === "ArrowRight") {
+        rightPressed = false;
+    } else if (e.key === "Left" || e.key === "ArrowLeft") {
+        leftPressed = false;
+    }
+}
+
+// --- 初期化処理 ---
+function initBricks() {
+    bricks = [];
+    for(let c=0; c<brickColumnCount; c++) {
+        bricks[c] = [];
+        for(let r=0; r<brickRowCount; r++) {
+            // status: 1 は存在、0 は消滅
+            bricks[c][r] = { x: 0, y: 0, status: 1 }; 
+        }
+    }
+}
+
+function resetGame() {
+    isGameOver = false;
+    isGameCleared = false;
+    score = 0;
+    
+    // ボールとパドルのリセット
+    x = canvas.width / 2;
+    y = canvas.height - 30;
+    dx = 4 * (Math.random() > 0.5 ? 1 : -1); // X 方向はランダムに開始
+    dy = -4; 
+    paddleX = (canvas.width - paddleWidth) / 2;
+
+    initBricks();
+}
+
+// --- メインループ（描画と更新） ---
+function draw() {
+    if(isGameOver || isGameCleared) return; // ゲーム終了時は描画停止
+
+    requestAnimationFrame(draw);
+
+    // 背景クリア
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // ブロックの描画と当たり判定処理を統合して行う（効率化のため）
+    drawBricks();
+
+    // ボールの描画
+    drawBall();
+
+    // パドルの描画
+    drawPaddle();
+
+    // スコア表示
+    ctx.font = "16px Arial";
+    ctx.fillStyle = "#333";
+    ctx.fillText("Score: " + score, 8, 20);
+
+    // ゲームロジック（移動・衝突判定）の実行
+    moveBall();
+}
+
+
+// --- 描画関数群 ---
+function drawBricks() {
+    for(let c=0; c<brickColumnCount; c++) {
+        for(let r=0; r<brickRowCount; r++) {
+            if(bricks[c][r].status === 1) {
+                const brickX = (c * (brickWidth + brickPadding)) + brickOffsetLeft;
+                const brickY = (r * (25 + brickPadding)) + brickOffsetTop; // ブロックの高さは固定で 20 とするが、計算には padding を含む行高を使う
+                
+                bricks[c][r].x = brickX;
+                bricks[c][r].y = brickY;
+
+                ctx.beginPath();
+                ctx.rect(brickX, brickY, brickWidth, 20); // ブロックの高さは 20px
+                ctx.fillStyle = `hsl(${c * 40}, 70%, 50%)`; // 列ごとに色を変える
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+    }
+}
+
+function drawBall() {
+    ctx.beginPath();
+    ctx.arc(x, y, ballRadius, 0, Math.PI*2);
+    ctx.fillStyle = "#333"; // ボール色
+    ctx.fill();
+    ctx.closePath();
+}
+
+function drawPaddle() {
+    ctx.beginPath();
+    ctx.rect(paddleX, canvas.height - paddleHeight, paddleWidth, paddleHeight);
+    ctx.fillStyle = "#0095DD"; // パドル色
+    ctx.fill();
+    ctx.closePath();
+}
+
+
+// --- 更新ロジック群 ---
+function moveBall() {
+    // ボールの移動
+    x += dx;
+    y += dy;
+
+    // 左右の壁との衝突判定
+    if(x + dx > canvas.width - ballRadius || x + dx < ballRadius) {
+        dx = -dx;
+    }
+
+    // 天井との衝突判定
+    if(y + dy < ballRadius) {
+        dy = -dy;
+    } 
+    // パドルの位置付近（下側）への到達チェック
+    else if(y + dy > canvas.height - paddleHeight - ballRadius && y + dy <= canvas.height - ballRadius) {
+        
+        // 左右の壁との衝突判定を先にやっておくのが安全だが、ここでは簡易的にパドル当たり判定を行う
+        
+        // パドルとボールが重なっているか？
+        if(x > paddleX && x < paddleX + paddleWidth) {
+            dy = -dy; // Y 方向反転
+            
+            // ボールを少し上に戻して、パドルに埋もれないようにする（バグ防止）
+            y = canvas.height - paddleHeight - ballRadius - 1;
+
+            // パドルのどこで当たったかによって X の速度を変える（ゲーム性を向上させるため）
+            let hitPoint = x - (paddleX + paddleWidth / 2);
+            dx = hitPoint * 0.15; 
+        } else if(y + dy > canvas.height - ballRadius) {
+             // パドルに当たらず、画面下まで落ちた場合 -> ゲームオーバー
+             gameOver();
+        }
+    }
+
+    // ブロックとの衝突判定
+    for(let c=0; c<brickColumnCount; c++) {
+        for(let r=0; r<brickRowCount; r++) {
+            let b = bricks[c][r];
+            if(b.status === 1) {
+                // AABB (Axis-Aligned Bounding Box) な当たり判定
+                if(x > b.x && x < b.x + brickWidth && y > b.y && y < b.y + 20) {
+                    dy = -dy;
+                    b.status = 0; // ブロックを消す
+                    score++;
+
+                    // クリアチェック
+                    checkClear();
+                }
+            }
+        }
+    }
+}
+
+
+// --- ゲームフロー管理関数 ---
+function gameOver() {
+    isGameOver = true;
+    
+    ctx.font = "40px Arial";
+    ctx.fillStyle = "#FF5733"; // 赤系
+    ctx.textAlign = "center";
+    ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2);
+
+    ctx.font = "20px Arial";
+    ctx.fillStyle = "#666";
+    ctx.fillText("クリックしてリスタート", canvas.width / 2, canvas.height / 2 + 40);
+}
+
+function checkClear() {
+    // ブロックがまだ残っているか確認する関数（簡易版：スコアで判定）
+    const maxScore = brickRowCount * brickColumnCount;
+    
+    if(score === maxScore) {
+        isGameCleared = true;
+        
+        ctx.font = "40px Arial";
+        ctx.fillStyle = "#2ECC71"; // 緑系
+        ctx.textAlign = "center";
+        ctx.fillText("YOU WIN!", canvas.width / 2, canvas.height / 2);
+
+        ctx.font = "20px Arial";
+        ctx.fillStyle = "#666";
+        ctx.fillText(`Score: ${score} - クリックしてリスタート`, canvas.width / 2, canvas.height / 2 + 40);
+    }
+}
+
+function restartGame() {
+    if(isGameOver || isGameCleared) {
+        resetGame();
+        draw(); // ループ再開
+    }
+}
+
+
+// --- ゲーム開始 ---
+initBricks();
+draw();
+
+</script>
+</body>
+</html>

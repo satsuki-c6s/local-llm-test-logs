@@ -1,0 +1,33 @@
+{
+  "model": "hf.co/LiquidAI/LFM2.5-24B-A2B-GGUF:Q4_K_M",
+  "runAt": "2026-10-15T02:11:42.857Z",
+  "results": [
+    {
+      "id": "T1",
+      "seconds": 28,
+      "doneReason": "stop",
+      "tokPerSec": 332,
+      "evalCount": 7829,
+      "htmlExtracted": true,
+      "htmlLines": 237
+    },
+    {
+      "id": "T2",
+      "seconds": 25,
+      "doneReason": "stop",
+      "tokPerSec": 347.1,
+      "evalCount": 8793,
+      "htmlExtracted": true,
+      "htmlLines": 239
+    },
+    {
+      "id": "T3",
+      "seconds": 23,
+      "doneReason": "stop",
+      "tokPerSec": 344.6,
+      "evalCount": 8024,
+      "htmlExtracted": true,
+      "htmlLines": 146
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>太陽・地球・月の軌道シミュレーター</title>
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #222;
+    color: #eee;
+    font-family: sans-serif;
+  }
+  canvas {
+    border: 1px solid #555;
+    background: #000;
+  }
+  .controls {
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<h2>太陽・地球・月の軌道シミュレーター</h2>
+<canvas id="orbitCanvas" width="800" height="600"></canvas>
+<div class="controls">
+  <button id="pauseBtn">一時停止</button>
+  <label for="speedSelect">速度: </label>
+  <select id="speedSelect">
+    <option value="0.5">遅い</option>
+    <option value="1" selected>普通</option>
+    <option value="2">速い</option>
+  </select>
+</div>
+<script>
+// --- Canvas setup ---
+const canvas = document.getElementById('orbitCanvas');
+const ctx = canvas.getContext('2d');
+
+const cx = canvas.width / 2;
+const cy = canvas.height / 2;
+
+// --- Orbital parameters ---
+const R_EARTH = 150;   // Earth's orbit radius around the Sun
+const R_MOON = 40;     // Moon's orbit radius (relative to Earth) – used for drawing the inner track
+
+// Angular speeds (radians per frame at normal speed)
+let omegaE = 0;
+let omegaMoonRel = 0;
+
+// --- State ---
+let thetaE = 0;          // Earth's angle around Sun
+let thetaMoonRel = 0;    // Moon's angle relative to Earth
+let paused = false;
+let speedFactor = 1;     // 0.5 (slow), 1 (normal), 2 (fast)
+
+// --- Initialize angular speeds ---
+function initSpeeds() {
+  // Earth: one full revolution takes about 60 frames at normal speed
+  omegaE = (2 * Math.PI) / 60;
+  // Moon must complete ~12 revolutions while Earth completes 1
+  omegaMoonRel = omegaE * 12;
+}
+initSpeeds();
+
+// --- Event listeners ---
+const pauseBtn = document.getElementById('pauseBtn');
+pauseBtn.addEventListener('click', () => {
+  paused = !paused;
+  pauseBtn.textContent = paused ? '再開' : '一時停止';
+});
+
+const speedSelect = document.getElementById('speedSelect');
+speedSelect.addEventListener('change', (e) => {
+  speedFactor = parseFloat(e.target.value);
+});
+
+// --- Animation loop ---
+function animate() {
+  if (!paused) {
+    // Update angles according to current speed
+    thetaE += omegaE * speedFactor;
+    thetaMoonRel += omegaMoonRel * speedFactor;
+  }
+
+  // Clear canvas
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // ---- Sun (center) ----
+  ctx.fillStyle = '#FFD700';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#000';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Sun', cx - 10, cy - 20);
+
+  // ---- Orbit lines ----
+  // Outer orbit (Earth)
+  ctx.strokeStyle = 'rgba(0,0,255,0.5)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, R_EARTH, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Inner orbit (Moon's track around Earth – drawn as a small circle for visibility)
+  ctx.strokeStyle = 'rgba(255,165,0,0.5)';
+  ctx.beginPath();
+  ctx.arc(cx, cy, R_MOON, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // ---- Earth ----
+  const xE = cx + R_EARTH * Math.cos(thetaE);
+  const yE = cy + R_EARTH * Math.sin(thetaE);
+
+  ctx.fillStyle = '#00BFFF';
+  ctx.beginPath();
+  ctx.arc(xE, yE, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#000';
+  ctx.font = '10px sans-serif';
+  ctx.fillText('Earth', xE - 12, yE + 4);
+
+  // ---- Moon ----
+  // Position relative to Earth
+  const xM = xE + R_MOON * Math.cos(thetaMoonRel);
+  const yM = yE + R_MOON * Math.sin(thetaMoonRel);
+
+  ctx.fillStyle = '#AAAAAA';
+  ctx.beginPath();
+  ctx.arc(xM, yM, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#000';
+  ctx.font = '8px sans-serif';
+  ctx.fillText('Moon', xM - 10, yM + 4);
+
+  // Request next frame
+  requestAnimationFrame(animate);
+}
+
+// Start the animation
+animate();
+</script>
+</body>
+</html>

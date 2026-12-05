@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地球・太陽・月の軌道シミュレーター</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #05060f;
+    color: #cfd6e8;
+    font-family: "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  header {
+    text-align: center;
+    padding: 14px 16px 6px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+  h1 span { color: #ffd166; }
+  .sub { font-size: 12px; color: #8a93b0; margin-top: 4px; }
+  canvas {
+    display: block;
+    margin: 8px auto 0;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(255,180,60,.08);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px 18px;
+  }
+  .btn {
+    font: 600 13px/1 inherit;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.18);
+    background: #161b2e;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: transform .12s, background .12s, box-shadow .12s;
+  }
+  .btn:hover { background: #222a45; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn.primary {
+    background: linear-gradient(135deg,#ffb347,#ff7b3a);
+    border-color: transparent;
+    box-shadow: 0 0 14px rgba(255,140,60,.35);
+  }
+  .btn.primary.paused {
+    background: linear-gradient(135deg,#5b8cff,#3a6cf0);
+    box-shadow: 0 0 14px rgba(90,130,255,.35);
+  }
+  .group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0e1224;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    padding: 4px;
+  }
+  .group label { font-size: 12px; color: #8a93b0; padding: 0 6px; }
+  .info {
+    font-size: 12px;
+    color: #8a93b0;
+    margin-top: 6px;
+    text-align: center;
+  }
+  .info b { color: #ffd166; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>地球・太陽・月の<span>軌道シミュレーター</span></h1>
+    <div class="sub">地球公転1周 : 月公転 ≈ 1 : 12（見やすい配置・縮尺は非実値）</div>
+  </header>
+
+  <canvas id="c"></canvas>
+
+  <div class="controls">
+    <button id="toggle" class="btn primary">一時停止</button>
+    <div class="group">
+      <label>速度</label>
+      <button data-v="0.35" class="btn">遅い</button>
+      <button data-v="1" class="btn active">普通</button>
+      <button data-v="2.2" class="btn">速い</button>
+    </div>
+  </div>
+  <div class="info">
+    地球公転 <b id="earthDays">0</b> 日 / 365日 ・ 月公転 <b id="moonDays">0</b> 日 / 30日
+  </div>
+
+<script>
+(function(){
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const earthDaysEl = document.getElementById('earthDays');
+  const moonDaysEl = document.getElementById('moonDays');
+  const toggleBtn = document.getElementById('toggle');
+
+  // --- 配置（px） ---
+  const EARTH_ORBIT = 190;   // 地球の軌道半径
+  const MOON_ORBIT  = 42;    // 月の軌道半径
+  const SUN_R = 24, EARTH_R = 10, MOON_R = 4;
+
+  // --- 速度係数 ---
+  let speed = 1.0;
+  let running = true;
+  let t = 0; // 地球公転の角度（rad）
+
+  // 周期比：地球公転1周（2π）の間に月が約12周
+  const MOON_FREQ = 12;
+
+  // --- 背景の星 ---
+  let stars = [];
+  function makeStars(n){
+    stars = [];
+    for(let i=0;i<n;i++){
+      stars.push({
+        x: Math.random(), y: Math.random(),
+        r: Math.random()*1.4+0.4,
+        a: Math.random()*0.6+0.2,
+        tw: Math.random()*Math.PI*2,
+        tws: Math.random()*0.002+0.0005
+      });
+    }
+  }
+
+  // --- 描画 ---
+  function draw(){
+    const W = canvas.width, H = canvas.height;
+    const cx = W/2, cy = H/2;
+
+    // 背景
+    ctx.clearRect(0,0,W,H);
+    const bg = ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*0.75);
+    bg.addColorStop(0,'#10142b');
+    bg.addColorStop(1,'#05060f');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,W,H);
+
+    // 星
+    const now = performance.now();
+    ctx.fillStyle = '#fff';
+    for(const s of stars){
+      const a = s.a * (0.6 + 0.4*Math.sin(now*s.tws + s.tw));
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // 軌道線
+    // 地球の軌道
+    ctx.beginPath();
+    ctx.arc(cx,cy,EARTH_ORBIT,0,Math.PI*2);
+    ctx.strokeStyle = 'rgba(120,180,255,.35)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6,6]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 月の軌道（地球の位置を中心に、地球と一緒に回る）
+    const ex = cx + EARTH_ORBIT*Math.cos(t);
+    const ey = cy + EARTH_ORBIT*Math.sin(t);
+    ctx.beginPath();
+    ctx.arc(ex,ey,MOON_ORBIT,0,Math.PI*2);
+    ctx.strokeStyle = 'rgba(255,255,255,.30)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3,5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 太陽
+    const sunGlow = ctx.createRadialGradient(cx,cy,0,cx,cy,SUN_R*3.2);
+    sunGlow.addColorStop(0,'rgba(255,220,120,.9)');
+    sunGlow.addColorStop(0.35,'rgba(255,150,40,.35)');
+    sunGlow.addColorStop(1,'rgba(255,120,20,0)');
+    ctx.fillStyle = sunGlow;
+    ctx.beginPath(); ctx.arc(cx,cy,SUN_R*3.2,0,Math.PI*2); ctx.fill();
+    const sunBody = ctx.createRadialGradient(cx,cy,0,cx,cy,SUN_R);
+    sunBody.addColorStop(0,'#fff7d0');
+    sunBody.addColorStop(0.55,'#ffd166');
+    sunBody.addColorStop(1,'#ff7b3a');
+    ctx.fillStyle = sunBody;
+    ctx.beginPath(); ctx.arc(cx,cy,SUN_R,0,Math.PI*2); ctx.fill();
+
+    // 地球
+    const earthGlow = ctx.createRadialGradient(ex,ey,0,ex,ey,EARTH_R*3);
+    earthGlow.addColorStop(0,'rgba(90,160,255,.5)');
+    earthGlow.addColorStop(1,'rgba(90,160,255,0)');
+    ctx.fillStyle = earthGlow;
+    ctx.beginPath(); ctx.arc(ex,ey,EARTH_R*3,0,Math.PI*2); ctx.fill();
+    const earthBody = ctx.createRadialGradient(ex-EARTH_R*0.4,ey-EARTH_R*0.4,0,ex,ey,EARTH_R);
+    earthBody.addColorStop(0,'#a8d8ff');
+    earthBody.addColorStop(0.55,'#3f8fd0');
+    earthBody.addColorStop(1,'#154a7a');
+    ctx.fillStyle = earthBody;
+    ctx.beginPath(); ctx.arc(ex,ey,EARTH_R,0,Math.PI*2); ctx.fill();
+    // 地球の「夜側」の影（太陽から遠い側）
+    const sunDir = Math.atan2(cy-ey, cx-ex);
+    ctx.save();
+    ctx.translate(ex,ey);
+    ctx.rotate(sunDir + Math.PI);
+    const night = ctx.createLinearGradient(-EARTH_R,0,EARTH_R,0);
+    night.addColorStop(0,'rgba(0,0,0,0)');
+    night.addColorStop(1,'rgba(0,10,30,.75)');
+    ctx.fillStyle = night;
+    ctx.beginPath(); ctx.arc(0,0,EARTH_R,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    // 月
+    const mt = t + MOON_FREQ*t; // 月の角度
+    const mx = ex + MOON_ORBIT*Math.cos(mt);
+    const my = ey + MOON_ORBIT*Math.sin(mt);
+    const moonBody = ctx.createRadialGradient(mx-MOON_R*0.4,my-MOON_R*0.4,0,mx,my,MOON_R);
+    moonBody.addColorStop(0,'#f4f4f4');
+    moonBody.addColorStop(1,'#9aa0b0');
+    ctx.fillStyle = moonBody;
+    ctx.beginPath(); ctx.arc(mx,my,MOON_R,0,Math.PI*2); ctx.fill();
+
+    // 天体ラベル
+    ctx.font = '600 13px "Segoe UI", "Hiragino Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    function label(x,y,text,color){
+      ctx.shadowColor = 'rgba(0,0,0,.9)';
+      ctx.shadowBlur = 4;
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+      ctx.shadowBlur = 0;
+    }
+    label(cx, cy - SUN_R - 14, '太陽', '#ffd166');
+    label(ex, ey - EARTH_R - 14, '地球', '#7fc3ff');
+    label(mx, my - MOON_R - 12, '月', '#e8e8e8');
+
+    // 地球公転の進行角の表示（地球の軌道上の点）
+    ctx.fillStyle = 'rgba(120,180,255,.9)';
+    ctx.beginPath();
+    ctx.arc(cx + EARTH_ORBIT*Math.cos(t), cy + EARTH_ORBIT*Math.sin(t), 2.5, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  // --- 更新ループ ---
+  let last = 0;
+  function loop(now){
+    if(last===0) last = now;
+    const dt = Math.min((now-last)/1000, 0.05);
+    last = now;
+    if(running){
+      // 地球公転1周 = 365日。速度1で 1周 ≈ 15秒
+      const degPerSec = (360/365) * (15/15) * speed; // 360/365 * speed
+      t += (degPerSec * dt) * (Math.PI/180);
+      t %= (Math.PI*2);
+      earthDaysEl.textContent = Math.floor(t/(Math.PI*2)*365);
+      moonDaysEl.textContent = Math.floor((mt% (Math.PI*2))/(Math.PI*2)*30);
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  // --- 操作 ---
+  function setSpeed(v){
+    speed = v;
+    document.querySelectorAll('.group .btn').forEach(b=>b.classList.remove('active'));
+    document.querySelector(`.group .btn[data-v="${v}"]`).classList.add('active');
+  }
+  document.querySelectorAll('.group .btn').forEach(b=>{
+    b.addEventListener('click', ()=>setSpeed(parseFloat(b.dataset.v)));
+  });
+  toggleBtn.addEventListener('click', ()=>{
+    running = !running;
+    toggleBtn.textContent = running ? '一時停止' : '再開';
+    toggleBtn.classList.toggle('paused', !running);
+  });
+
+  // --- 初期化 ---
+  function resize(){
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  canvas.addEventListener('resize', resize);
+  window.addEventListener('resize', resize);
+
+  // canvas のサイズは画面幅に合わせ
+  function fitCanvas(){
+    const w = Math.min(window.innerWidth - 20, 900);
+    const h = Math.min(window.innerHeight - 210, 560);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    resize();
+  }
+  fitCanvas();
+  makeStars(140);
+  setSpeed(1);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

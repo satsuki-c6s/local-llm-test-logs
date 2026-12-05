@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple ToDo App</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f5f7fa;
+            --text-color: #333;
+            --border-color: #ddd;
+            --danger-color: #ff6b6b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        /* Input Area */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #todo-input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button#add-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button#add-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Todo List */
+        ul.todo-list {
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        li.todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+        }
+
+        .todo-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden; /* Text wrapping */
+        }
+
+        input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .todo-text {
+            flex-grow: 1;
+            word-break: break-all;
+            transition: color 0.2s, text-decoration 0.2s;
+        }
+
+        /* Completed State */
+        li.completed .todo-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        /* Edit Mode Input */
+        input.edit-input {
+            flex-grow: 1;
+            padding: 5px;
+            font-size: 16px;
+            border: 2px solid var(--primary-color);
+            margin-left: 0;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px 10px;
+            transition: color 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: var(--danger-color);
+        }
+
+        /* Footer / Filters */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            padding-bottom: 2px;
+        }
+
+        .filter-btn.active {
+            font-weight: bold;
+            text-decoration: underline;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>To Do List</h1>
+    
+    <!-- Input Section -->
+    <div class="input-group">
+        <input type="text" id="todo-input" placeholder="新しいタスクを入力..." autofocus>
+        <button id="add-btn">追加</button>
+    </div>
+
+    <!-- Todo List Display -->
+    <ul id="todo-list"></ul>
+
+    <!-- Footer Section -->
+    <div class="footer">
+        <span id="items-left">0 件の未完了タスクがあります</span>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">すべて</button>
+            <button class="filter-btn" data-filter="active">未完了</button>
+            <button class="filter-btn" data-filter="completed">完了</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- State Management (状態管理) ---
+    
+    let todos = [];
+    let currentFilter = 'all'; // all, active, completed
+    
+    const STORAGE_KEY = 'simple_todo_app_data';
+
+    // DOM Elements
+    const todoInput = document.getElementById('todo-input');
+    const addBtn = document.getElementById('add-btn');
+    const listElement = document.getElementById('todo-list');
+    const itemsLeftSpan = document.getElementById('items-left');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    // --- Initialization (初期化) ---
+
+    function init() {
+        loadTodos();
+        render();
+        
+        // Event Listeners setup
+        addBtn.addEventListener('click', addTodo);
+        todoInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active class visually
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Change state and render
+                currentFilter = btn.dataset.filter;
+                render();
+            });
+        });
+
+        // Event Delegation for List (Delete, Toggle, Edit)
+        listElement.addEventListener('click', handleListClick);
+    }
+
+    // --- Core Logic Functions (ロジック関数群) ---
+
+    function loadTodos() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            try {
+                todos = JSON.parse(stored);
+            } catch (e) {
+                console.error("Failed to parse local storage", e);
+                todos = [];
+            }
+        } else {
+            // デフォルトのサンプルデータ（初回のみ）
+            todos = [
+                { id: Date.now(), text: "タスクを追加するには入力欄に文字を入力してください", completed: false },
+                { id: Date.now() + 1, text: "ダブルクリックで編集できます", completed: true }
+            ];
+        }
+    }
+
+    function saveTodos() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    }
+
+    // タスク追加
+    function addTodo() {
+        const text = todoInput.value.trim();
+        if (text === '') return;
+
+        const newTodo = {
+            id: Date.now(),
+            text: text,
+            completed: false
+        };
+
+        todos.unshift(newTodo); // 配列の先頭に追加
+        saveTodos();
+        
+        todoInput.value = '';
+        render();
+    }
+
+    // タスク削除 (クリックイベント処理内)
+    function deleteTodo(id) {
+        if(confirm('このタスクを削除しますか？')){
+            todos = todos.filter(t => t.id !== id);
+            saveTodos();
+            render();
+        }
+    }
+
+    // 完了/未完了切り替え (クリックイベント処理内)
+    function toggleComplete(id) {
+        const todoIndex = todos.findIndex(t => t.id === id);
+        if (todoIndex > -1) {
+            todos[todoIndex].completed = !todos[todoIndex].completed;
+            saveTodos();
+            render();
+        }
+    }
+
+    // 編集開始 (ダブルクリック処理内)
+    function startEdit(id, currentText) {
+        const todoIndex = todos.findIndex(t => t.id === id);
+        if(todoIndex > -1){
+             // データに一時状態を持たせるのではなく、DOM のみで管理する方がシンプルだが、
+             // 再描画ロジックと整合させるため、今回は DOM を直接操作して編集モードにするアプローチをとる。
+             
+            const itemElement = document.getElementById(`todo-${id}`);
+            if(!itemElement) return;
+
+            const textSpan = itemElement.querySelector('.todo-text');
+            
+            // テキストを Input に置き換え
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentText;
+            input.className = 'edit-input';
+            
+            // 元のテキスト要素の位置に挿入（兄弟ノードとして扱い、スタイル崩れを防ぐ）
+            textSpan.style.display = 'none';
+            if(!itemElement.querySelector('.todo-left').contains(input)){
+                itemElement.querySelector('.todo-left').appendChild(input);
+            }
+
+            input.focus();
+            
+            // 確定処理 (Enter) または キャンセル (Esc/Blur) のイベントリスナーを付与
+            const finishEdit = () => {
+                const newText = input.value.trim();
+                
+                if(newText !== currentText && newText !== ''){
+                    todos[todoIndex].text = newText;
+                    saveTodos();
+                }
+
+                // 再描画して元に戻す（最も安全な方法）
+                render(); 
+            };
+
+            const cancelEdit = () => {
+                 textSpan.style.display = 'block';
+                 input.remove();
+            };
+
+            input.addEventListener('keydown', (e) => {
+                if(e.key === 'Enter') finishEdit();
+                else if(e.key === 'Escape') cancelEdit();
+            });
+            
+            // 入力欄から外れたら確定（またはキャンセル）させるか迷うが、ToDo アプリの慣習として Enter で確定が多い。
+            // ここではシンプルに Enter キーのみで確定し、Esc またはクリックアウトで元に戻すようにする。
+             input.addEventListener('blur', cancelEdit); 
+        }
+    }
+
+    // --- Rendering (描画) ---
+
+    function render() {
+        listElement.innerHTML = ''; // リセット
+        
+        let filteredTodos;
+        
+        if(currentFilter === 'active') {
+            filteredTodos = todos.filter(t => !t.completed);
+        } else if (currentFilter === 'completed') {
+            filteredTodos = todos.filter(t => t.completed);
+        } else {
+            filteredTodos = [...todos]; // すべて表示（コピー）
+        }
+
+        const activeCount = todos.filter(t => !t.completed).length;
+        
+        // カウント更新
+        itemsLeftSpan.textContent = `${activeCount} ${activeCount === 1 ? '件の' : ''}未完了タスクがあります`;
+
+        filteredTodos.forEach(todo => {
+            const li = document.createElement('li');
+            li.id = `todo-${todo.id}`;
+            if (todo.completed) li.classList.add('completed');
+
+            // HTML 構造を構築
+            li.innerHTML = `
+                <div class="todo-left">
+                    <input type="checkbox" ${todo.completed ? 'checked' : ''}>
+                    <span class="todo-text">${escapeHtml(todo.text)}</span>
+                </div>
+                <button class="delete-btn">×</button>
+            `;
+
+            listElement.appendChild(li);
+        });
+    }
+
+    // --- Event Delegation (イベントデリゲーション) ---
+    
+    function handleListClick(e) {
+        const target = e.target;
+        
+        // 削除ボタンクリック
+        if(target.classList.contains('delete-btn')){
+            const li = target.closest('.todo-item');
+            deleteTodo(parseInt(li.id.replace('todo-', '')));
+            return;
+        }
+
+        // チェックボックスクリック
+        if(target.type === 'checkbox'){
+             const li = target.closest('.todo-item');
+             toggleComplete(parseInt(li.id.replace('todo-', '')));
+             return;
+        }
+
+        // 編集開始 (ダブルクリックは dblclick イベントを使うが、ここでは単一ファイルの簡易実装のため)
+    }
+
+    listElement.addEventListener('dblclick', function(e){
+         const target = e.target;
+         if(target.classList.contains('todo-text')){
+             const li = target.closest('.todo-item');
+             startEdit(parseInt(li.id.replace('todo-', '')), target.innerText);
+         }
+    });
+
+
+    // HTML エスケープ（XSS 対策）
+    function escapeHtml(text) {
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // アプリ起動
+    init();
+
+</script>
+
+</body>
+</html>

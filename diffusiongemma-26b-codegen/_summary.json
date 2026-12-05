@@ -1,0 +1,30 @@
+{
+  "model": "diffusiongemma",
+  "api": "(公開用に伏せています)",
+  "runAt": "2026-08-11T06:28:47.055Z",
+  "maxTokens": 16384,
+  "note": "temperature/seed は vLLM が拡散モデルで未サポートのため未指定 (事前登録の逸脱として記録済み)",
+  "results": [
+    {
+      "id": "T1",
+      "elapsedSec": 9,
+      "doneReason": "stop",
+      "tokPerSec": 288.8,
+      "htmlLines": 286
+    },
+    {
+      "id": "T2",
+      "elapsedSec": 1,
+      "doneReason": "stop",
+      "tokPerSec": 1159.4,
+      "htmlLines": 190
+    },
+    {
+      "id": "T3",
+      "elapsedSec": 2,
+      "doneReason": "stop",
+      "tokPerSec": 979.9,
+      "htmlLines": 174
+    }
+  ]
+}

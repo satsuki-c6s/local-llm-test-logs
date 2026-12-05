@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ToDoアプリ</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
+  h1 { text-align: center; }
+  #input-area { display: flex; gap: 5px; margin-bottom: 10px; }
+  #task-input { flex: 1; padding: 5px; }
+  #add-btn { padding: 5px 10px; }
+  #stats { margin-bottom: 10px; font-weight: bold; }
+  #filter-area { margin-bottom: 10px; }
+  .filter { margin-right: 5px; }
+  #task-list { border-top: 1px solid #ccc; padding-top: 10px; }
+  .task { display: flex; align-items: center; padding: 5px; border-bottom: 1px solid #eee; }
+  .text { flex-grow: 1; cursor: pointer; }
+  .delete { background: #e74c3c; color: white; border: none; padding: 0 5px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>ToDoリスト</h1>
+<div id="input-area">
+  <input type="text" id="task-input" placeholder="新しいタスクを入力...">
+  <button id="add-btn">追加</button>
+</div>
+<div id="stats">
+  <span id="incomplete-count">未完了 0 件</span>
+</div>
+<div id="filter-area">
+  <button class="filter" data-filter="all">すべて</button>
+  <button class="filter" data-filter="incomplete">未完了</button>
+  <button class="filter" data-filter="completed">完了</button>
+</div>
+<div id="task-list"></div>
+
+<script>
+// データ保持用の配列と現在のフィルター
+let tasks = [];
+let currentFilter = 'all';
+
+// ローカルストレージからのロード
+function loadTasks() {
+    const saved = localStorage.getItem('todos');
+    if (saved) {
+        try {
+            tasks = JSON.parse(saved);
+        } catch (e) {
+            tasks = [];
+        }
+    }
+}
+
+// 保存
+function saveTasks() {
+    localStorage.setItem('todos', JSON.stringify(tasks));
+}
+
+// タスク追加
+function addTask() {
+    const input = document.getElementById('task-input');
+    const text = input.value.trim();
+    if (!text) return;
+    tasks.push({ id: Date.now().toString(), text, completed: false });
+    saveTasks();
+    render();
+    input.value = '';
+}
+
+// タスク削除
+function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks();
+    render();
+}
+
+// 完了/未完了トグル
+function toggleComplete(id) {
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+        task.completed = !task.completed;
+        saveTasks();
+        render();
+    }
+}
+
+// 編集（ダブルクリック）
+function startEdit(span, taskId) {
+    const text = span.textContent.trim();
+    const editableDiv = document.createElement('div');
+    editableDiv.contentEditable = true;
+    editableDiv.textContent = text;
+
+    function commit() {
+        const task = tasks.find(t => t.id === taskId);
+        if (task) {
+            task.text = editableDiv.textContent;
+        }
+        render(); // 変更を反映して再描画
+    }
+
+    editableDiv.addEventListener('blur', commit);
+    editableDiv.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            commit();
+        }
+    });
+
+    span.replaceWith(editableDiv);
+}
+
+// レンダリング
+function render() {
+    const list = document.getElementById('task-list');
+    list.innerHTML = '';
+
+    // フィルタ適用
+    let filteredTasks;
+    if (currentFilter === 'all') {
+        filteredTasks = tasks;
+    } else if (currentFilter === 'incomplete') {
+        filteredTasks = tasks.filter(t => !t.completed);
+    } else if (currentFilter === 'completed') {
+        filteredTasks = tasks.filter(t => t.completed);
+    }
+
+    // 未完了件数表示
+    const incompleteCount = tasks.filter(t => !t.completed).length;
+    document.getElementById('incomplete-count').textContent = `未完了 ${incompleteCount} 件`;
+
+    filteredTasks.forEach(task => {
+        const div = document.createElement('div');
+        div.className = 'task';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.completed;
+        checkbox.addEventListener('change', () => toggleComplete(task.id));
+
+        const span = document.createElement('span');
+        span.className = 'text';
+        span.textContent = task.text;
+
+        span.addEventListener('dblclick', () => {
+            startEdit(span, task.id);
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete';
+        deleteBtn.textContent = '×';
+        deleteBtn.addEventListener('click', () => deleteTask(task.id));
+
+        div.appendChild(checkbox);
+        div.appendChild(span);
+        div.appendChild(deleteBtn);
+        list.appendChild(div);
+    });
+}
+
+// フィルタボタンクリック
+document.querySelectorAll('.filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        render();
+    });
+});
+
+// 初期化
+loadTasks();
+render();
+</script>
+</body>
+</html>

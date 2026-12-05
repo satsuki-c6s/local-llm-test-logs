@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シンプル ToDo アプリ</title>
+    <style>
+        :root {
+            --primary-color: #4a90d9;
+            --bg-color: #f4f4f9;
+            --text-color: #333;
+            --completed-color: #888;
+            --danger-color: #e74c3c;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .counter {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-add {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #357abd;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filter-btn {
+            background-color: #eee;
+            color: #555;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background-color: #ddd;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        li:hover {
+            background-color: #fafafa;
+        }
+
+        li.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        li.completed .task-text {
+            color: var(--completed-color);
+        }
+
+        .task-text {
+            flex: 1;
+            margin-left: 10px;
+            font-size: 1rem;
+            word-break: break-all;
+        }
+
+        .task-text.editing {
+            flex: 1;
+            margin-left: 10px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            padding: 4px;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        li.completed .checkbox {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        li.completed .checkbox::after {
+            content: '✔';
+            color: white;
+            font-size: 12px;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+            margin-left: 10px;
+            transition: color 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: var(--danger-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #aaa;
+            padding: 2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ToDo List</h1>
+    <div class="counter" id="counter">未完了：0 件</div>
+
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="新しいタスクを入力..." maxlength="100">
+        <button class="btn-add" id="addBtn">追加</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="active">未完了</button>
+        <button class="filter-btn" data-filter="completed">完了</button>
+    </div>
+
+    <ul id="taskList">
+        <!-- タスクがここに生成されます -->
+    </ul>
+</div>
+
+<script>
+    (function() {
+        // DOM 要素の取得
+        const taskInput = document.getElementById('taskInput');
+        const addBtn = document.getElementById('addBtn');
+        const taskList = document.getElementById('taskList');
+        const counterEl = document.getElementById('counter');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // 状態管理
+        let tasks = [];
+        let currentFilter = 'all'; // 'all', 'active', 'completed'
+
+        // --- 初期化 ---
+        function init() {
+            // localStorage から読み込み
+            const savedTasks = localStorage.getItem('todo_tasks');
+            if (savedTasks) {
+                tasks = JSON.parse(savedTasks);
+            }
+
+            // フィルタボタンのイベントリスナー
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // アクティブクラス切り替え
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    render();
+                });
+            });
+
+            // 追加ボタンのイベント
+            addBtn.addEventListener('click', addTask);
+            
+            // Enter キーで追加
+            taskInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') addTask();
+            });
+
+            render();
+        }
+
+        // --- 描画処理 ---
+        function render() {
+            taskList.innerHTML = '';
+            let count = 0;
+
+            // フィルタリング
+            const filteredTasks = tasks.filter(task => {
+                if (currentFilter === 'all') return true;
+                if (currentFilter === 'active') return !task.completed;
+                if (currentFilter === 'completed') return task.completed;
+                return true;
+            });
+
+            // 未完了数カウント
+            const activeCount = tasks.filter(t => !t.completed).length;
+            counterEl.textContent = `未完了：${activeCount} 件`;
+
+            // 各タスクの HTML 生成
+            filteredTasks.forEach(task => {
+                const li = document.createElement('li');
+                if (task.completed) li.classList.add('completed');
+
+                // チェックボックス
+                const checkbox = document.createElement('div');
+                checkbox.className = 'checkbox';
+                checkbox.onclick = (e) => {
+                    e.stopPropagation(); // 編集トリガーを防止
+                    toggleComplete(task.id);
+                };
+
+                // テキスト（編集用 input と表示用 span の切り替え）
+                const textContainer = document.createElement('div');
+                textContainer.style.flex = '1';
+                textContainer.style.marginLeft = '10px';
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'task-text';
+                textSpan.textContent = task.text;
+                textSpan.dataset.id = task.id; // 編集時の参照用
+
+                const textInput = document.createElement('input');
+                textInput.type = 'text';
+                textInput.className = 'task-text editing';
+                textInput.value = task.text;
+                textInput.dataset.id = task.id;
+
+                // 編集モードの処理
+                textContainer.appendChild(textSpan);
+                textContainer.appendChild(textInput);
+
+                // ダブルクリックで編集
+                li.addEventListener('dblclick', (e) => {
+                    // 既に編集モードなら何もしない
+                    if (textInput.classList.contains('editing')) return;
+
+                    // 入力値が空なら何もしない
+                    if (taskInput.value.trim() === '') return;
+
+                    // 編集モードへ切り替え
+                    textSpan.style.display = 'none';
+                    textInput.style.display = 'block';
+                    textInput.focus();
+                    textInput.select();
+                });
+
+                // 編集確定 (Enter)
+                textInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        saveEdit(task.id, textInput.value);
+                    } else if (e.key === 'Escape') {
+                        cancelEdit(task.id);
+                    }
+                });
+
+                // 編集キャンセル (クリック外)
+                textInput.addEventListener('blur', () => {
+                    if (textInput.classList.contains('editing')) {
+                        cancelEdit(task.id);
+                    }
+                });
+
+                // 削除ボタン
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.innerHTML = '&times;';
+                deleteBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deleteTask(task.id);
+                };
+
+                li.appendChild(checkbox);
+                li.appendChild(textContainer);
+                li.appendChild(deleteBtn);
+                taskList.appendChild(li);
+            });
+
+            // 空の表示
+            if (filteredTasks.length === 0) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'empty-state';
+                emptyDiv.textContent = 'タスクがありません';
+                taskList.appendChild(emptyDiv);
+            }
+        }
+
+        // --- 操作関数 ---
+
+        function addTask() {
+            const text = taskInput.value.trim();
+            if (!text) return;
+
+            const newTask = {
+                id: Date.now(), // 簡易 ID
+                text: text,
+                completed: false
+            };
+
+            tasks.push(newTask);
+            saveToStorage();
+            taskInput.value = '';
+            render();
+        }
+
+        function toggleComplete(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                saveToStorage();
+                render();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            saveToStorage();
+            render();
+        }
+
+        function saveEdit(id, newText) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.text = newText.trim();
+                saveToStorage();
+                render();
+            }
+        }
+
+        function cancelEdit(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                render(); // 元に戻すために再描画
+            }
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('todo_tasks', JSON.stringify(tasks));
+        }
+
+        // 実行
+        init();
+    })();
+</script>
+
+</body>
+</html>
