@@ -1,0 +1,61 @@
+{
+  "model": "llm.asm",
+  "runtime": "llama.cpp (/models/qwen3-0.6b-q8_0-s40960.asmbin)",
+  "ftype": "Q8_0 (llm.asm .asmbin v2・FP16 scales)",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-11-27T00:22:53.215Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "34.4",
+      "chars": 1111,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "18.7",
+      "chars": 160,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "35.2",
+      "chars": 112,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "36.9",
+      "chars": 96,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "38.8",
+      "chars": 1153,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "0.0",
+      "chars": 44,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}

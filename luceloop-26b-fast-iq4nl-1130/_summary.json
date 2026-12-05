@@ -1,0 +1,61 @@
+{
+  "model": "luceloop-26b-fast-iq4nl",
+  "runtime": "llama.cpp (/w/LuceLoop-26B-Fast-IQ4_NL.gguf)",
+  "ftype": "IQ4_NL - 4.5 bpw",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "reasoning_effort": "none"
+  },
+  "ranAt": "2026-11-30T12:24:36.502Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "111.4",
+      "chars": 1099,
+      "reasoningChars": 396,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "106.3",
+      "chars": 153,
+      "reasoningChars": 389,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "109.8",
+      "chars": 90,
+      "reasoningChars": 552,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "114.8",
+      "chars": 149,
+      "reasoningChars": 517,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "117.3",
+      "chars": 1045,
+      "reasoningChars": 424,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "117.9",
+      "chars": 50,
+      "reasoningChars": 1789,
+      "finishReason": "stop"
+    }
+  ]
+}

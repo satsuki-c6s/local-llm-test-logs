@@ -1,0 +1,61 @@
+{
+  "model": "openset-llm",
+  "runtime": "llama.cpp (model.gguf)",
+  "ftype": "PTQ1_0 - 1.75 bpw ternary (group 128)",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-11-26T14:07:07.864Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "14.3",
+      "chars": 2015,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "11.2",
+      "chars": 160,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "12.2",
+      "chars": 1012,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "15.2",
+      "chars": 816,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "14.5",
+      "chars": 4215,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "8.2",
+      "chars": 43,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "model": "inkling-2-mini-iq4nl",
+  "runtime": "llama.cpp (/w/Inkling-2-Mini-IQ4_NL.gguf)",
+  "ftype": "IQ4_NL - 4.5 bpw",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "reasoning_effort": "none"
+  },
+  "ranAt": "2026-11-30T12:31:28.814Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "116.6",
+      "chars": 1725,
+      "reasoningChars": 2223,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "105.0",
+      "chars": 151,
+      "reasoningChars": 425,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "113.3",
+      "chars": 134,
+      "reasoningChars": 644,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "116.8",
+      "chars": 118,
+      "reasoningChars": 970,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "117.1",
+      "chars": 931,
+      "reasoningChars": 1173,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "116.6",
+      "chars": 0,
+      "reasoningChars": 7384,
+      "finishReason": "length"
+    }
+  ]
+}

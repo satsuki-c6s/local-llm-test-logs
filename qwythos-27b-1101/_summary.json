@@ -1,0 +1,61 @@
+{
+  "model": "qwythos-27b-1101:Q4_K_M",
+  "digest": "6dbcb76bb171",
+  "ranAt": "2026-11-01T05:13:13.719Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "72.7",
+      "chars": 3996,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1080,
+      "wallS": 22.1
+    },
+    {
+      "id": "A2",
+      "tokS": "73.4",
+      "chars": 167,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 90,
+      "wallS": 1.7
+    },
+    {
+      "id": "B1",
+      "tokS": "73.0",
+      "chars": 892,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 513,
+      "wallS": 7.5
+    },
+    {
+      "id": "B2",
+      "tokS": "73.1",
+      "chars": 208,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 171,
+      "wallS": 2.8
+    },
+    {
+      "id": "C1",
+      "tokS": "75.3",
+      "chars": 4646,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1645,
+      "wallS": 22.3
+    },
+    {
+      "id": "C2",
+      "tokS": "74.4",
+      "chars": 46,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 26,
+      "wallS": 0.8
+    }
+  ]
+}

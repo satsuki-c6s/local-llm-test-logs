@@ -1,0 +1,61 @@
+{
+  "model": "arete-27b-1119:Q4_K_M",
+  "digest": "572611acb178",
+  "ranAt": "2026-11-18T22:15:08.860Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "70.7",
+      "chars": 2377,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 807,
+      "wallS": 21.1
+    },
+    {
+      "id": "A2",
+      "tokS": "71.2",
+      "chars": 144,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 81,
+      "wallS": 1.4
+    },
+    {
+      "id": "B1",
+      "tokS": "72.2",
+      "chars": 502,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 272,
+      "wallS": 4
+    },
+    {
+      "id": "B2",
+      "tokS": "72.2",
+      "chars": 411,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 272,
+      "wallS": 4
+    },
+    {
+      "id": "C1",
+      "tokS": "71.9",
+      "chars": 3539,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1286,
+      "wallS": 18.2
+    },
+    {
+      "id": "C2",
+      "tokS": "72.6",
+      "chars": 31,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 21,
+      "wallS": 0.5
+    }
+  ]
+}

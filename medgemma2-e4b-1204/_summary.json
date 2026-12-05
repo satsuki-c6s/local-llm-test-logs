@@ -1,0 +1,61 @@
+{
+  "model": "medgemma2:e4b",
+  "digest": "a08adf230cf2",
+  "ranAt": "2026-12-04T05:24:10.597Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "181.9",
+      "chars": 3985,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1471,
+      "wallS": 12
+    },
+    {
+      "id": "A2",
+      "tokS": "222.0",
+      "chars": 199,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 104,
+      "wallS": 0.6
+    },
+    {
+      "id": "B1",
+      "tokS": "214.2",
+      "chars": 941,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 502,
+      "wallS": 2.5
+    },
+    {
+      "id": "B2",
+      "tokS": "217.2",
+      "chars": 320,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 240,
+      "wallS": 1.2
+    },
+    {
+      "id": "C1",
+      "tokS": "211.8",
+      "chars": 3924,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 1588,
+      "wallS": 7.6
+    },
+    {
+      "id": "C2",
+      "tokS": "213.5",
+      "chars": 63,
+      "thinkingChars": 0,
+      "doneReason": "stop",
+      "evalCount": 34,
+      "wallS": 0.3
+    }
+  ]
+}

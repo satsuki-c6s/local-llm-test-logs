@@ -1,0 +1,142 @@
+{
+  "model": "KORMo-Web-11B",
+  "runtime": "vllm 0.34.0",
+  "ftype": "?",
+  "baseUrl": "(公開用に伏せています)",
+  "props": null,
+  "baselineMiB": 30956,
+  "timeoutS": 900,
+  "condition": "frozen",
+  "options": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "max_tokens": 4096
+  },
+  "chatTemplateKwargs": {
+    "enable_thinking": false
+  },
+  "ranAt": "2026-11-19T00:45:14.128Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "59.9",
+      "serverTokS": null,
+      "chars": 1830,
+      "reasoningChars": 0,
+      "finishReason": "stop",
+      "timedOut": false,
+      "usage": {
+        "prompt_tokens": 88,
+        "total_tokens": 814,
+        "completion_tokens": 726
+      },
+      "timings": null,
+      "wallS": 12.119,
+      "firstReasoningS": null,
+      "firstContentS": 2.15,
+      "vramMaxMiB": 30962,
+      "vramAfter": "30533 MiB"
+    },
+    {
+      "id": "A2",
+      "tokS": "71.3",
+      "serverTokS": null,
+      "chars": 145,
+      "reasoningChars": 0,
+      "finishReason": "stop",
+      "timedOut": false,
+      "usage": {
+        "prompt_tokens": 261,
+        "total_tokens": 401,
+        "completion_tokens": 140
+      },
+      "timings": null,
+      "wallS": 1.963,
+      "firstReasoningS": null,
+      "firstContentS": 0.043,
+      "vramMaxMiB": 30679,
+      "vramAfter": "30679 MiB"
+    },
+    {
+      "id": "B1",
+      "tokS": "72.8",
+      "serverTokS": null,
+      "chars": 193,
+      "reasoningChars": 0,
+      "finishReason": "stop",
+      "timedOut": false,
+      "usage": {
+        "prompt_tokens": 67,
+        "total_tokens": 267,
+        "completion_tokens": 200
+      },
+      "timings": null,
+      "wallS": 2.747,
+      "firstReasoningS": null,
+      "firstContentS": 0.027,
+      "vramMaxMiB": 30679,
+      "vramAfter": "30656 MiB"
+    },
+    {
+      "id": "B2",
+      "tokS": "72.1",
+      "serverTokS": null,
+      "chars": 124,
+      "reasoningChars": 0,
+      "finishReason": "stop",
+      "timedOut": false,
+      "usage": {
+        "prompt_tokens": 67,
+        "total_tokens": 191,
+        "completion_tokens": 124
+      },
+      "timings": null,
+      "wallS": 1.72,
+      "firstReasoningS": null,
+      "firstContentS": 0.027,
+      "vramMaxMiB": 30654,
+      "vramAfter": "30654 MiB"
+    },
+    {
+      "id": "C1",
+      "tokS": "73.7",
+      "serverTokS": null,
+      "chars": 2972,
+      "reasoningChars": 0,
+      "finishReason": "stop",
+      "timedOut": false,
+      "usage": {
+        "prompt_tokens": 51,
+        "total_tokens": 1327,
+        "completion_tokens": 1276
+      },
+      "timings": null,
+      "wallS": 17.313,
+      "firstReasoningS": null,
+      "firstContentS": 0.026,
+      "vramMaxMiB": 31073,
+      "vramAfter": "30983 MiB"
+    },
+    {
+      "id": "C2",
+      "tokS": "73.3",
+      "serverTokS": null,
+      "chars": 172,
+      "reasoningChars": 0,
+      "finishReason": "stop",
+      "timedOut": false,
+      "usage": {
+        "prompt_tokens": 63,
+        "total_tokens": 263,
+        "completion_tokens": 200
+      },
+      "timings": null,
+      "wallS": 2.727,
+      "firstReasoningS": null,
+      "firstContentS": 0.028,
+      "vramMaxMiB": 31040,
+      "vramAfter": "31037 MiB"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "model": "phi4-reasoning-1101",
+  "runtime": "llama.cpp (sha256-89f38c5f78de6092c203b63dd62ff1285276a6f8ee140dd1eb2f6e196a631f40)",
+  "ftype": "Q4_K - Medium",
+  "baseUrl": "(公開用に伏せています)",
+  "condition": "optimized",
+  "options": {
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "seed": 42,
+    "max_tokens": 28672,
+    "top_k": 50
+  },
+  "chatTemplateKwargs": null,
+  "ranAt": "2026-11-01T05:43:13.879Z",
+  "results": [
+    {
+      "id": "A1",
+      "tokS": "124.7",
+      "chars": 6645,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "A2",
+      "tokS": "124.7",
+      "chars": 3214,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B1",
+      "tokS": "124.9",
+      "chars": 3509,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "B2",
+      "tokS": "124.9",
+      "chars": 5821,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C1",
+      "tokS": "121.7",
+      "chars": 14888,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    },
+    {
+      "id": "C2",
+      "tokS": "118.1",
+      "chars": 21275,
+      "reasoningChars": 0,
+      "finishReason": "stop"
+    }
+  ]
+}
