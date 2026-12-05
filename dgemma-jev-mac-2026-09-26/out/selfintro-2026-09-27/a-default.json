@@ -1,0 +1,39 @@
+{
+  "prompt_key": "a",
+  "prompt": "自己紹介をしてください。",
+  "temperature_mode": "default",
+  "request": {
+    "model": "diffusiongemma-26b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "自己紹介をしてください。"
+      }
+    ],
+    "max_tokens": 512
+  },
+  "status": 200,
+  "latency_s": 10.08,
+  "response": {
+    "id": "chatcmpl-2776a7538f77693303d31d8c",
+    "object": "chat.completion",
+    "created": 1790490334,
+    "model": "diffusiongemma-26b",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "はじめまして。私はGemma 4です。Google DeepMindによって開発された、オープンウェイトの大型言語モデルです。\n\n私について、いくつか特徴を説明します。\n\n*   **できること:** テキストと画像の情報を理解し、処理することができます。また、Gemma 4ファミリーの中の2Bおよび4Bモデルであれば、オーディオ入力を処理することも可能です。*   **出力:** 回答はテキストのみで生成します。画像の生成は行できません。*   **知識の範囲:** 私の知識は2025年1月までの情報に基づいています。\n\n何かお手伝いできることがあれば、お気軽にお声がけください。"
+        },
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 18,
+      "completion_tokens": 141,
+      "total_tokens": 159
+    }
+  }
+}

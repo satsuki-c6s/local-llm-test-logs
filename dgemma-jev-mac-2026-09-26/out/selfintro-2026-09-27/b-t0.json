@@ -1,0 +1,40 @@
+{
+  "prompt_key": "b",
+  "prompt": "Introduce yourself.",
+  "temperature_mode": "t0",
+  "request": {
+    "model": "diffusiongemma-26b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Introduce yourself."
+      }
+    ],
+    "max_tokens": 512,
+    "temperature": 0
+  },
+  "status": 200,
+  "latency_s": 10.14,
+  "response": {
+    "id": "chatcmpl-107c0e38d046f8bd8662083d",
+    "object": "chat.completion",
+    "created": 1790490361,
+    "model": "diffusiongemma-26b",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "I am Gemma 4, a large language model with open weights, developed by Google DeepMind.\n\nI am capable of processing and understanding both text and images. As part of the Gemma 4 family, some of my versions (the 2B and 4B models) also have the ability to process audio input. Regardless of the input, I generate responses in text. My knowledge is current up to January 2025."
+        },
+        "logprobs": null
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 16,
+      "completion_tokens": 90,
+      "total_tokens": 106
+    }
+  }
+}

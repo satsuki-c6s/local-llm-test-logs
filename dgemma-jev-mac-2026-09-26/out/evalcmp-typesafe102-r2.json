@@ -1,0 +1,1241 @@
+{
+  "available_gold": 102,
+  "scored": 102,
+  "evaluated": 102,
+  "coverage": 1.0,
+  "missing": 0,
+  "invalid": 0,
+  "family_results": {
+    "typesafe_invoice_processing": {
+      "n": 29,
+      "accuracy": 0.9655172413793104,
+      "balanced_accuracy": 0.9880952380952381,
+      "macro_f1": 0.9382716049382717,
+      "source_groups": 5,
+      "invalid_or_missing": 0,
+      "all_decisions_correct_group_rate": 0.8,
+      "probability_rows": 29,
+      "probability_coverage": 1.0,
+      "nll": 0.047724171306643255,
+      "nll_valid_distributions_only": 0.047724171306643255,
+      "brier": 0.0293662730546496,
+      "brier_valid_distributions_only": 0.0293662730546496,
+      "nll_probability_floor": 1e-12,
+      "risk_coverage": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.27586206896551724,
+          "n": 8,
+          "threshold": 0.9994587768469549,
+          "error": 0.0
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5172413793103449,
+          "n": 15,
+          "threshold": 0.9981200167364588,
+          "error": 0.0
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.7586206896551724,
+          "n": 22,
+          "threshold": 0.9941130634407599,
+          "error": 0.0
+        },
+        {
+          "requested_coverage": 1,
+          "coverage": 1.0,
+          "n": 29,
+          "threshold": 0.609744375144027,
+          "error": 0.03448275862068961
+        }
+      ],
+      "reliability_bins": [
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 1,
+          "mean_confidence": 0.609744375144027,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 1,
+          "mean_confidence": 0.7899982650590279,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 27,
+          "mean_confidence": 0.9925286834417404,
+          "accuracy": 1.0
+        }
+      ],
+      "accuracy_cluster_bootstrap_95": [
+        0.8888888888888888,
+        1.0
+      ]
+    },
+    "typesafe_agent_trace_observability": {
+      "n": 28,
+      "accuracy": 0.7857142857142857,
+      "balanced_accuracy": 0.6893939393939394,
+      "macro_f1": 0.688888888888889,
+      "source_groups": 5,
+      "invalid_or_missing": 0,
+      "all_decisions_correct_group_rate": 0.0,
+      "probability_rows": 28,
+      "probability_coverage": 1.0,
+      "nll": 0.8127769606274121,
+      "nll_valid_distributions_only": 0.8127769606274121,
+      "brier": 0.34122661841875174,
+      "brier_valid_distributions_only": 0.34122661841875174,
+      "nll_probability_floor": 1e-12,
+      "risk_coverage": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.25,
+          "n": 7,
+          "threshold": 0.9984906108506386,
+          "error": 0.1428571428571429
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "n": 14,
+          "threshold": 0.9917423314735144,
+          "error": 0.0714285714285714
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.75,
+          "n": 21,
+          "threshold": 0.9162868753284398,
+          "error": 0.1428571428571429
+        },
+        {
+          "requested_coverage": 1,
+          "coverage": 1.0,
+          "n": 28,
+          "threshold": 0.5266215381454573,
+          "error": 0.2142857142857143
+        }
+      ],
+      "reliability_bins": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 2,
+          "mean_confidence": 0.5546971013429383,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 1,
+          "mean_confidence": 0.6399266707078868,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 1,
+          "mean_confidence": 0.7559346045080243,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 3,
+          "mean_confidence": 0.8575332691909704,
+          "accuracy": 0.6666666666666666
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 21,
+          "mean_confidence": 0.9841634810440647,
+          "accuracy": 0.8571428571428571
+        }
+      ],
+      "accuracy_cluster_bootstrap_95": [
+        0.7037037037037037,
+        0.8333333333333334
+      ]
+    },
+    "typesafe_customer_service": {
+      "n": 24,
+      "accuracy": 0.875,
+      "balanced_accuracy": 0.75,
+      "macro_f1": 0.7333333333333333,
+      "source_groups": 5,
+      "invalid_or_missing": 0,
+      "all_decisions_correct_group_rate": 0.4,
+      "probability_rows": 24,
+      "probability_coverage": 1.0,
+      "nll": 0.4122303645120789,
+      "nll_valid_distributions_only": 0.4122303645120789,
+      "brier": 0.195557864804248,
+      "brier_valid_distributions_only": 0.195557864804248,
+      "nll_probability_floor": 1e-12,
+      "risk_coverage": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.25,
+          "n": 6,
+          "threshold": 0.9987337947010759,
+          "error": 0.0
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "n": 12,
+          "threshold": 0.9975612408438893,
+          "error": 0.0
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.75,
+          "n": 18,
+          "threshold": 0.9918889034510529,
+          "error": 0.0
+        },
+        {
+          "requested_coverage": 1,
+          "coverage": 1.0,
+          "n": 24,
+          "threshold": 0.5397401152152556,
+          "error": 0.125
+        }
+      ],
+      "reliability_bins": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 1,
+          "mean_confidence": 0.5397401152152556,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 1,
+          "mean_confidence": 0.8572933673620363,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 22,
+          "mean_confidence": 0.9928296731719157,
+          "accuracy": 0.9090909090909091
+        }
+      ],
+      "accuracy_cluster_bootstrap_95": [
+        0.782608695652174,
+        0.96
+      ]
+    },
+    "typesafe_security_incidents": {
+      "n": 21,
+      "accuracy": 0.8571428571428571,
+      "balanced_accuracy": 0.9226190476190477,
+      "macro_f1": 0.9173913043478261,
+      "source_groups": 5,
+      "invalid_or_missing": 0,
+      "all_decisions_correct_group_rate": 0.6,
+      "probability_rows": 21,
+      "probability_coverage": 1.0,
+      "nll": 0.502734627545151,
+      "nll_valid_distributions_only": 0.502734627545151,
+      "brier": 0.22910037215205997,
+      "brier_valid_distributions_only": 0.22910037215205997,
+      "nll_probability_floor": 1e-12,
+      "risk_coverage": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.2857142857142857,
+          "n": 6,
+          "threshold": 0.9986924047267853,
+          "error": 0.0
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5238095238095238,
+          "n": 11,
+          "threshold": 0.9915562212640991,
+          "error": 0.09090909090909094
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.7619047619047619,
+          "n": 16,
+          "threshold": 0.9651921870186679,
+          "error": 0.125
+        },
+        {
+          "requested_coverage": 1,
+          "coverage": 1.0,
+          "n": 21,
+          "threshold": 0.5895939027123773,
+          "error": 0.1428571428571429
+        }
+      ],
+      "reliability_bins": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 1,
+          "mean_confidence": 0.5895939027123773,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 1,
+          "mean_confidence": 0.700019987629942,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 1,
+          "mean_confidence": 0.8195711984701137,
+          "accuracy": 1.0
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 18,
+          "mean_confidence": 0.9840280503312514,
+          "accuracy": 0.8888888888888888
+        }
+      ],
+      "accuracy_cluster_bootstrap_95": [
+        0.7,
+        1.0
+      ]
+    }
+  },
+  "mean_family_balanced_accuracy": 0.8375270562770563,
+  "mean_family_macro_f1": 0.81947128287708,
+  "analytic_uncertainty": {
+    "n": 102,
+    "rows": [
+      {
+        "id": "188ccf71d8f2f9880393a022",
+        "squared_probability_error": 7.223388944669642e-08,
+        "expected_nll": 0.00019592769323943898,
+        "expected_brier": 7.223388942545483e-08
+      },
+      {
+        "id": "4dbbe3efc20585950b06baf8",
+        "squared_probability_error": 0.08820145735643661,
+        "expected_nll": 0.23572452965129412,
+        "expected_brier": 0.08820145735643659
+      },
+      {
+        "id": "52b55b49ba54a27614b3f73d",
+        "squared_probability_error": 7.068674142390056e-06,
+        "expected_nll": 0.0018817526500359185,
+        "expected_brier": 7.068674142463038e-06
+      },
+      {
+        "id": "daf967dda34c67970d2257e7",
+        "squared_probability_error": 1.809804417057327e-05,
+        "expected_nll": 0.0030126928571786796,
+        "expected_brier": 1.8098044170633543e-05
+      },
+      {
+        "id": "f4ca8bfc4ba3c01142b0a309",
+        "squared_probability_error": 4.904934700237922e-08,
+        "expected_nll": 0.00017052020055768506,
+        "expected_brier": 4.9049347028429224e-08
+      },
+      {
+        "id": "fa651dcab96ebf53f902cb12",
+        "squared_probability_error": 4.885183478034521e-07,
+        "expected_nll": 0.0005413696671626924,
+        "expected_brier": 4.885183477743027e-07
+      },
+      {
+        "id": "61389f3aa7022bace3a60237",
+        "squared_probability_error": 1.534649442834898,
+        "expected_nll": 3.358066649954631,
+        "expected_brier": 1.7146494428348982
+      },
+      {
+        "id": "a67b5f95466c108b3e2c4ac6",
+        "squared_probability_error": 0.019679510358162285,
+        "expected_nll": 0.7132582511102605,
+        "expected_brier": 0.19967951035816245
+      },
+      {
+        "id": "b645dd9128f8015d8e0aec45",
+        "squared_probability_error": 1.5157252927023087e-07,
+        "expected_nll": 0.0002753309523709191,
+        "expected_brier": 1.5157252919451025e-07
+      },
+      {
+        "id": "ca001f1e85645614ea45b218",
+        "squared_probability_error": 0.08826160735974523,
+        "expected_nll": 0.5326585696494832,
+        "expected_brier": 0.3432616073597451
+      },
+      {
+        "id": "3dab936f0fdc837f5be9e310",
+        "squared_probability_error": 1.1882028138001737e-06,
+        "expected_nll": 0.0007710769429817181,
+        "expected_brier": 1.1882028136955824e-06
+      },
+      {
+        "id": "9a1b9d2bd5a1e7f9631a4401",
+        "squared_probability_error": 0.0010311823315108724,
+        "expected_nll": 0.36913380110654365,
+        "expected_brier": 0.21223118233151073
+      },
+      {
+        "id": "d5943297a4a36b3aefe79e7b",
+        "squared_probability_error": 0.033157707394823994,
+        "expected_nll": 0.9733651063984541,
+        "expected_brier": 0.27900770739482417
+      },
+      {
+        "id": "df7820f5c74b7285195b8c0d",
+        "squared_probability_error": 0.812196220948682,
+        "expected_nll": 3.997185204456885,
+        "expected_brier": 1.4797657209486819
+      },
+      {
+        "id": "d56bf53331807c793a6d4fc9",
+        "squared_probability_error": 0.001410738243887331,
+        "expected_nll": 0.25253651153166984,
+        "expected_brier": 0.05986073824388738
+      },
+      {
+        "id": "0aae4acb7f892ab763ceca81",
+        "squared_probability_error": 0.0013965079789148007,
+        "expected_nll": 0.17248392814756172,
+        "expected_brier": 0.0595965079789148
+      },
+      {
+        "id": "b5d4813fff7303532a2ca64a",
+        "squared_probability_error": 0.005344348468383032,
+        "expected_nll": 0.2932911033535623,
+        "expected_brier": 0.12689434846838288
+      },
+      {
+        "id": "b63e61b08fd0f8388a5e8257",
+        "squared_probability_error": 0.0021308838505709636,
+        "expected_nll": 0.20356449374945795,
+        "expected_brier": 0.07893088385057101
+      },
+      {
+        "id": "ca5e8294d4ee5adb8398afb7",
+        "squared_probability_error": 0.011373426736164672,
+        "expected_nll": 0.4409802647705309,
+        "expected_brier": 0.2521734267361646
+      },
+      {
+        "id": "5bdda592590482092b0bd882",
+        "squared_probability_error": 0.0003848820339162223,
+        "expected_nll": 0.10292517552443185,
+        "expected_brier": 0.029934882033916255
+      },
+      {
+        "id": "ce015e8b4f0fae0c8342f231",
+        "squared_probability_error": 0.11307168000530145,
+        "expected_nll": 0.7588367918359615,
+        "expected_brier": 0.5650216800053014
+      },
+      {
+        "id": "e59de940faa447fdc05e6c7e",
+        "squared_probability_error": 0.00014418094523396366,
+        "expected_nll": 0.06645592659896496,
+        "expected_brier": 0.01994418094523409
+      },
+      {
+        "id": "21c4abbb5e7cb6b4f12d3474",
+        "squared_probability_error": 0.0017205778578764058,
+        "expected_nll": 0.21992701077357085,
+        "expected_brier": 0.05992057785787641
+      },
+      {
+        "id": "430237cbe26e9af40888598a",
+        "squared_probability_error": 0.09963573078934163,
+        "expected_nll": 0.9252054176642388,
+        "expected_brier": 0.4746357307893415
+      },
+      {
+        "id": "3a5f273468b2614da64aafd5",
+        "squared_probability_error": 0.9967786438743181,
+        "expected_nll": 2.917376067945872,
+        "expected_brier": 1.447178643874318
+      },
+      {
+        "id": "5a981918c727f975ba880bdd",
+        "squared_probability_error": 0.010743238049193795,
+        "expected_nll": 0.4794848623736082,
+        "expected_brier": 0.14949323804919368
+      },
+      {
+        "id": "49b7d88aae658efbcdfab62c",
+        "squared_probability_error": 0.013044148261925636,
+        "expected_nll": 0.41255838966498165,
+        "expected_brier": 0.19304414826192562
+      },
+      {
+        "id": "889259ddc01dfb8cdfc6e3b9",
+        "squared_probability_error": 1.109804090953058,
+        "expected_nll": 7.00482150975182,
+        "expected_brier": 1.489754090953058
+      },
+      {
+        "id": "8f68505fad7f8bd70e6e43c5",
+        "squared_probability_error": 0.0002321606976299179,
+        "expected_nll": 0.08616907208419065,
+        "expected_brier": 0.029782160697629956
+      },
+      {
+        "id": "1ccf0a46a6d80e7b8076a83b",
+        "squared_probability_error": 0.0074946684863577695,
+        "expected_nll": 0.3660394937679353,
+        "expected_brier": 0.12904466848635776
+      },
+      {
+        "id": "39cd3b8ddd4abf17cff8bec3",
+        "squared_probability_error": 1.743788485640137e-05,
+        "expected_nll": 0.05655267024652923,
+        "expected_brier": 0.019817437884856348
+      },
+      {
+        "id": "4cd12c18602cee6acf9d714d",
+        "squared_probability_error": 0.9453391875064757,
+        "expected_nll": 1.6245132334485173,
+        "expected_brier": 1.2208891875064758
+      },
+      {
+        "id": "668df55ab31dd9fe9ebdaa84",
+        "squared_probability_error": 0.02134967881235952,
+        "expected_nll": 0.21289653383939044,
+        "expected_brier": 0.08889967881235938
+      },
+      {
+        "id": "0bcfbba5435af97f4c7f7ded",
+        "squared_probability_error": 0.07496528858764155,
+        "expected_nll": 0.5468824761807342,
+        "expected_brier": 0.19931528858764158
+      },
+      {
+        "id": "303c3e4e2a6ca1c851d1a11c",
+        "squared_probability_error": 0.0034351810495105804,
+        "expected_nll": 0.25716032393454996,
+        "expected_brier": 0.08938518104951076
+      },
+      {
+        "id": "037299f9b35b129455ae2855",
+        "squared_probability_error": 0.00013708646644524706,
+        "expected_nll": 0.0653541606010228,
+        "expected_brier": 0.01993708646644521
+      },
+      {
+        "id": "62004085c751753bc8d62d67",
+        "squared_probability_error": 1.0067467001198004e-05,
+        "expected_nll": 0.03221555247197972,
+        "expected_brier": 0.009960067467001177
+      },
+      {
+        "id": "acae0a13f9c7e72851015c11",
+        "squared_probability_error": 0.12698207668044145,
+        "expected_nll": 1.4352784924247652,
+        "expected_brier": 0.7708320766804415
+      },
+      {
+        "id": "f892cb9fd5fc7590f4b6525b",
+        "squared_probability_error": 0.007564758841271149,
+        "expected_nll": 0.7169154665932702,
+        "expected_brier": 0.14494550884127122
+      },
+      {
+        "id": "1c3247fbed2ed8ec6e7a037e",
+        "squared_probability_error": 0.00028713393544174356,
+        "expected_nll": 0.14600160014962527,
+        "expected_brier": 0.029987133935441834
+      },
+      {
+        "id": "00403710479b3c6d6f5cc12e",
+        "squared_probability_error": 0.0002327458180322801,
+        "expected_nll": 0.12029753696429203,
+        "expected_brier": 0.0489827458180323
+      },
+      {
+        "id": "273b0676d23c86d276651914",
+        "squared_probability_error": 0.00013170104545822954,
+        "expected_nll": 0.06460546753584881,
+        "expected_brier": 0.01993170104545816
+      },
+      {
+        "id": "371be0b5bafdcd596293a496",
+        "squared_probability_error": 0.0005057764511385942,
+        "expected_nll": 0.21720498874017327,
+        "expected_brier": 0.04098044145113866
+      },
+      {
+        "id": "6b6f1cdebb551365aeea7b30",
+        "squared_probability_error": 0.0009362208872961714,
+        "expected_nll": 0.29511152776549476,
+        "expected_brier": 0.050995720887296425
+      },
+      {
+        "id": "42a77bfee1a2fa1e4209799f",
+        "squared_probability_error": 0.00017264824904241832,
+        "expected_nll": 0.07321972803516955,
+        "expected_brier": 0.019972648249042435
+      },
+      {
+        "id": "4ea36f7ae0206b832f61e24e",
+        "squared_probability_error": 0.30621083760858786,
+        "expected_nll": 1.224069300992052,
+        "expected_brier": 0.8049608376085879
+      },
+      {
+        "id": "6ef39b3605a45ce8e8061979",
+        "squared_probability_error": 0.0102504802717498,
+        "expected_nll": 0.2788241388917222,
+        "expected_brier": 0.1404504802717499
+      },
+      {
+        "id": "3f3efcf803f31c601e8c1ae0",
+        "squared_probability_error": 6.0714379271978305e-06,
+        "expected_nll": 0.05617516233642834,
+        "expected_brier": 0.01980607143792712
+      },
+      {
+        "id": "1e3686a263ad982b9640ef89",
+        "squared_probability_error": 0.12129002792248837,
+        "expected_nll": 1.3683855003404868,
+        "expected_brier": 0.6212900279224884
+      },
+      {
+        "id": "f7fab0a3445485f2163f7956",
+        "squared_probability_error": 0.4039816859050195,
+        "expected_nll": 2.0123304470981296,
+        "expected_brier": 0.9688941859050195
+      },
+      {
+        "id": "41862b1e8a29ba4188821e9d",
+        "squared_probability_error": 0.00022117229781637616,
+        "expected_nll": 0.010571678707000242,
+        "expected_brier": 0.0002211722978164854
+      },
+      {
+        "id": "91912f1c0e651ae7e3802fb8",
+        "squared_probability_error": 1.0469170303732889e-05,
+        "expected_nll": 0.0022905428705919393,
+        "expected_brier": 1.0469170303784026e-05
+      },
+      {
+        "id": "964d9446299d903c6def3337",
+        "squared_probability_error": 6.13689985500004e-08,
+        "expected_nll": 0.0001961139059971775,
+        "expected_brier": 6.136899854958244e-08
+      },
+      {
+        "id": "ba5eded930214d934d09bd5e",
+        "squared_probability_error": 1.3906586965319305e-06,
+        "expected_nll": 0.0008817266461805984,
+        "expected_brier": 1.3906586965317658e-06
+      },
+      {
+        "id": "d3d74159d4714e74dbf35bf1",
+        "squared_probability_error": 1.1505010829426837e-05,
+        "expected_nll": 0.002401318979847932,
+        "expected_brier": 1.1505010829360174e-05
+      },
+      {
+        "id": "ead6b253663b47bfb7723a91",
+        "squared_probability_error": 5.004839696067174e-06,
+        "expected_nll": 0.001597115902781183,
+        "expected_brier": 5.004839696010066e-06
+      },
+      {
+        "id": "00e97a0168655e7e166a9f09",
+        "squared_probability_error": 0.8196920726394903,
+        "expected_nll": 2.2781056623293527,
+        "expected_brier": 1.2584420726394905
+      },
+      {
+        "id": "326d35b43efa7599ae518c64",
+        "squared_probability_error": 0.0006895350490070712,
+        "expected_nll": 0.1323769462280666,
+        "expected_brier": 0.03988953504900716
+      },
+      {
+        "id": "e50c4258562e255b2416d0aa",
+        "squared_probability_error": 0.000285461603017593,
+        "expected_nll": 0.11755246117888356,
+        "expected_brier": 0.029935461603017743
+      },
+      {
+        "id": "3eceb6942f244b8f55e4bd66",
+        "squared_probability_error": 0.0003772342337826036,
+        "expected_nll": 0.10132396457437783,
+        "expected_brier": 0.02992723423378274
+      },
+      {
+        "id": "7539d579352834abe78c34d1",
+        "squared_probability_error": 1.935784347374139e-05,
+        "expected_nll": 0.032176060657994894,
+        "expected_brier": 0.009969357843473858
+      },
+      {
+        "id": "ad42472599548ecc8ad2ab43",
+        "squared_probability_error": 0.10566571548278285,
+        "expected_nll": 1.519527456581968,
+        "expected_brier": 0.47736571548278284
+      },
+      {
+        "id": "89cbc1b1899fc005e271befb",
+        "squared_probability_error": 0.00010954005905447649,
+        "expected_nll": 0.14648536437063256,
+        "expected_brier": 0.049209540059054535
+      },
+      {
+        "id": "19739e963c01114d0e80a9d9",
+        "squared_probability_error": 2.0666050727608256e-05,
+        "expected_nll": 0.0032196799621669694,
+        "expected_brier": 2.0666050727591312e-05
+      },
+      {
+        "id": "5afb13535f84a1f9cc3b9c8f",
+        "squared_probability_error": 2.717140967103175e-10,
+        "expected_nll": 1.2933907354876943e-05,
+        "expected_brier": 2.7171409566761895e-10
+      },
+      {
+        "id": "9cecd05ebb8a5cc25e423239",
+        "squared_probability_error": 0.01617094108492536,
+        "expected_nll": 0.09814333804336263,
+        "expected_brier": 0.01617094108492534
+      },
+      {
+        "id": "a857bb8be892c90d21ee3d85",
+        "squared_probability_error": 0.7435764060395599,
+        "expected_nll": 0.9409533062222485,
+        "expected_brier": 0.74357640603956
+      },
+      {
+        "id": "e69807128466dbc56a7bda22",
+        "squared_probability_error": 5.361362321218515e-05,
+        "expected_nll": 0.005190979339228545,
+        "expected_brier": 5.361362321210095e-05
+      },
+      {
+        "id": "1b263ba36e0457395f18969a",
+        "squared_probability_error": 0.0007872495437151864,
+        "expected_nll": 0.020039434044738635,
+        "expected_brier": 0.0007872495437151183
+      },
+      {
+        "id": "4837f53607a521c78ff9b14b",
+        "squared_probability_error": 5.891777378947614e-07,
+        "expected_nll": 0.0006350750636215428,
+        "expected_brier": 5.891777379307683e-07
+      },
+      {
+        "id": "504fa3e9331aafba487b76c0",
+        "squared_probability_error": 5.403020078389606e-07,
+        "expected_nll": 0.0005818861468478189,
+        "expected_brier": 5.403020078009746e-07
+      },
+      {
+        "id": "68f13ec40c5a86c911c29e1f",
+        "squared_probability_error": 6.931204410503544e-05,
+        "expected_nll": 0.005904332877881801,
+        "expected_brier": 6.93120441050965e-05
+      },
+      {
+        "id": "71a2393072e9e2b2ac08da0c",
+        "squared_probability_error": 0.0023115236231041458,
+        "expected_nll": 0.03458781853215236,
+        "expected_brier": 0.0023115236231041614
+      },
+      {
+        "id": "038af1200d540a0bf57998af",
+        "squared_probability_error": 0.05418230562018304,
+        "expected_nll": 0.7366362175828363,
+        "expected_brier": 0.542932305620183
+      },
+      {
+        "id": "071dd61c989b844c00d9a044",
+        "squared_probability_error": 0.01258067921996742,
+        "expected_nll": 0.4802138139478274,
+        "expected_brier": 0.2881306792199675
+      },
+      {
+        "id": "262a579d707cf168d232dfac",
+        "squared_probability_error": 0.010240585603193443,
+        "expected_nll": 0.38974728728083013,
+        "expected_brier": 0.15744058560319363
+      },
+      {
+        "id": "3672409852c288939a70b014",
+        "squared_probability_error": 3.0447816278999592e-05,
+        "expected_nll": 0.057053306450928,
+        "expected_brier": 0.019830447816279073
+      },
+      {
+        "id": "7833941fa09a39d5d476f659",
+        "squared_probability_error": 0.02941686847590192,
+        "expected_nll": 0.5572864024049196,
+        "expected_brier": 0.28441686847590186
+      },
+      {
+        "id": "7c569aa2fd16bc4aa453f96a",
+        "squared_probability_error": 0.0012922605990111028,
+        "expected_nll": 0.2584367282391511,
+        "expected_brier": 0.059958260599011104
+      },
+      {
+        "id": "8aa75529afecc0bb35863121",
+        "squared_probability_error": 1.1427900271374547,
+        "expected_nll": 4.17978042047355,
+        "expected_brier": 1.5075900271374545
+      },
+      {
+        "id": "8d213d0e5832c622ccb3affd",
+        "squared_probability_error": 0.01574607407073342,
+        "expected_nll": 0.6013524032622116,
+        "expected_brier": 0.17954607407073364
+      },
+      {
+        "id": "8ff5059f90a822b19bf06566",
+        "squared_probability_error": 0.0003206842331666147,
+        "expected_nll": 0.0931859204565091,
+        "expected_brier": 0.029870684233166633
+      },
+      {
+        "id": "a82b9f2a534055b6a5c1e979",
+        "squared_probability_error": 0.0035834519920321236,
+        "expected_nll": 0.25890855496177684,
+        "expected_brier": 0.11638345199203215
+      },
+      {
+        "id": "a8c2e4bd886776e7deb56e62",
+        "squared_probability_error": 0.08110952268113016,
+        "expected_nll": 0.7933206283602705,
+        "expected_brier": 0.45610952268113003
+      },
+      {
+        "id": "cd01be19318c4f62a91eaf57",
+        "squared_probability_error": 0.00475276982522816,
+        "expected_nll": 0.41715409008598464,
+        "expected_brier": 0.13720276982522828
+      },
+      {
+        "id": "e2e58201a90c11192f70edbf",
+        "squared_probability_error": 0.0312599946139817,
+        "expected_nll": 0.7167884331797864,
+        "expected_brier": 0.5200099946139818
+      },
+      {
+        "id": "106f24d17ca754e9f97f906f",
+        "squared_probability_error": 0.014190119108137195,
+        "expected_nll": 0.610318632706178,
+        "expected_brier": 0.16974011910813724
+      },
+      {
+        "id": "358bd473f925cd0851544f05",
+        "squared_probability_error": 0.00039695343075499474,
+        "expected_nll": 0.10589951668904393,
+        "expected_brier": 0.02994695343075504
+      },
+      {
+        "id": "36d0a4df0d8697ca942472a1",
+        "squared_probability_error": 0.49911307967787677,
+        "expected_nll": 2.2904363525097393,
+        "expected_brier": 1.1279255796778767
+      },
+      {
+        "id": "5d03a2d9676697acb67c1194",
+        "squared_probability_error": 0.03227676803464143,
+        "expected_nll": 1.4922691120396239,
+        "expected_brier": 0.29985826803464155
+      },
+      {
+        "id": "692da1b417be96e6e96f0389",
+        "squared_probability_error": 0.00011434472619859957,
+        "expected_nll": 0.06257997951129242,
+        "expected_brier": 0.019914344726198685
+      },
+      {
+        "id": "c8c28c050bfd812fabf0b361",
+        "squared_probability_error": 0.003229648075304635,
+        "expected_nll": 0.2447292336698244,
+        "expected_brier": 0.08917964807530454
+      },
+      {
+        "id": "59f2f955c1c757549fd8f0b5",
+        "squared_probability_error": 0.0044490848350403215,
+        "expected_nll": 0.41339699388189727,
+        "expected_brier": 0.11944908483504058
+      },
+      {
+        "id": "2e04814d4276ede847155d52",
+        "squared_probability_error": 0.028175773879654035,
+        "expected_nll": 0.7978992965684434,
+        "expected_brier": 0.23937577387965403
+      },
+      {
+        "id": "cc4fc1102bf73b60b42d317e",
+        "squared_probability_error": 0.012663151251940452,
+        "expected_nll": 0.5924697110030788,
+        "expected_brier": 0.3974631512519403
+      },
+      {
+        "id": "0852cab29a4de594ab0e40a5",
+        "squared_probability_error": 3.468073034104371e-07,
+        "expected_nll": 0.0004220732762521921,
+        "expected_brier": 3.468073034307295e-07
+      },
+      {
+        "id": "287415a7a22e1fce9388a636",
+        "squared_probability_error": 4.8048237731210755e-08,
+        "expected_nll": 0.000166117711287584,
+        "expected_brier": 4.804823772186495e-08
+      },
+      {
+        "id": "4829c4edb0e6417741ffc6d4",
+        "squared_probability_error": 0.0001009120739745939,
+        "expected_nll": 0.007128589427217397,
+        "expected_brier": 0.00010091207397455726
+      },
+      {
+        "id": "4f1c8783235a838e7ebad206",
+        "squared_probability_error": 4.235825988807066e-06,
+        "expected_nll": 0.0014875780022488914,
+        "expected_brier": 4.235825988851971e-06
+      },
+      {
+        "id": "767af54164feae1d84407b1e",
+        "squared_probability_error": 2.1237687583118826e-09,
+        "expected_nll": 3.459307377938216e-05,
+        "expected_brier": 2.123768716444374e-09
+      },
+      {
+        "id": "795bce421ace3e2a4be21fd9",
+        "squared_probability_error": 4.562102777420549e-05,
+        "expected_nll": 0.004787477075438901,
+        "expected_brier": 4.5621027774167544e-05
+      },
+      {
+        "id": "8bae9f91e7610bf1c6abdf20",
+        "squared_probability_error": 3.073694307104063e-06,
+        "expected_nll": 0.0012404654549587682,
+        "expected_brier": 3.07369430707638e-06
+      }
+    ]
+  },
+  "errors": [
+    {
+      "id": "61389f3aa7022bace3a60237",
+      "group_id": "1543b5ed65f75bd798bc",
+      "family": "typesafe_agent_trace_observability",
+      "gold_id": "false",
+      "predicted_id": "true",
+      "correct": false,
+      "confidence": 0.9759707309136813,
+      "nll": 3.7284826464121825,
+      "brier": 1.9050377352003705,
+      "status": "distribution",
+      "probabilities": [
+        0.9759707309136813,
+        0.024029269086318715
+      ],
+      "analytic": {
+        "squared_probability_error": 1.534649442834898,
+        "expected_nll": 3.358066649954631,
+        "expected_brier": 1.7146494428348982
+      }
+    },
+    {
+      "id": "df7820f5c74b7285195b8c0d",
+      "group_id": "1c34b6bbb02caaf5c43d",
+      "family": "typesafe_customer_service",
+      "gold_id": "cancel_account",
+      "predicted_id": "refund_request",
+      "correct": false,
+      "confidence": 0.9852579816070642,
+      "nll": 5.023666575750121,
+      "brier": 1.9576398208140187,
+      "status": "distribution",
+      "probabilities": [
+        0.001224064692813122,
+        0.0019516622107248935,
+        0.9852579816070642,
+        0.004296464235992501,
+        0.0002856846257747217,
+        0.00658035505252658,
+        0.0001331063177208291,
+        0.0002706812573830711
+      ],
+      "analytic": {
+        "squared_probability_error": 0.812196220948682,
+        "expected_nll": 3.997185204456885,
+        "expected_brier": 1.4797657209486819
+      }
+    },
+    {
+      "id": "ce015e8b4f0fae0c8342f231",
+      "group_id": "21614d54b211e20e519d",
+      "family": "typesafe_agent_trace_observability",
+      "gold_id": "false",
+      "predicted_id": "true",
+      "correct": false,
+      "confidence": 0.5827726645404192,
+      "nll": 0.87412403676613,
+      "brier": 0.67924795707108,
+      "status": "distribution",
+      "probabilities": [
+        0.5827726645404192,
+        0.4172273354595808
+      ],
+      "analytic": {
+        "squared_probability_error": 0.11307168000530145,
+        "expected_nll": 0.7588367918359615,
+        "expected_brier": 0.5650216800053014
+      }
+    },
+    {
+      "id": "3a5f273468b2614da64aafd5",
+      "group_id": "6b9f49ee0ea9e16fbbff",
+      "family": "typesafe_agent_trace_observability",
+      "gold_id": "agent_reasoning",
+      "predicted_id": "nothing_wrong",
+      "correct": false,
+      "confidence": 0.9631689441402902,
+      "nll": 3.3784616969322423,
+      "brier": 1.860663319420984,
+      "status": "distribution",
+      "probabilities": [
+        0.0024041892401576786,
+        0.00023562913906127606,
+        9.136713661386358e-05,
+        0.03409987034387693,
+        0.9631689441402902
+      ],
+      "analytic": {
+        "squared_probability_error": 0.9967786438743181,
+        "expected_nll": 2.917376067945872,
+        "expected_brier": 1.447178643874318
+      }
+    },
+    {
+      "id": "889259ddc01dfb8cdfc6e3b9",
+      "group_id": "6b9f49ee0ea9e16fbbff",
+      "family": "typesafe_agent_trace_observability",
+      "gold_id": "false",
+      "predicted_id": "true",
+      "correct": false,
+      "confidence": 0.9999174756149362,
+      "nll": 9.402416731765465,
+      "brier": 1.9996699160802927,
+      "status": "distribution",
+      "probabilities": [
+        0.9999174756149362,
+        8.252438506391565e-05
+      ],
+      "analytic": {
+        "squared_probability_error": 1.109804090953058,
+        "expected_nll": 7.00482150975182,
+        "expected_brier": 1.489754090953058
+      }
+    },
+    {
+      "id": "4cd12c18602cee6acf9d714d",
+      "group_id": "6e25524ef7c152fdfe66",
+      "family": "typesafe_agent_trace_observability",
+      "gold_id": "true",
+      "predicted_id": "false",
+      "correct": false,
+      "confidence": 0.8525097044793171,
+      "nll": 1.9139928984468375,
+      "brier": 1.453545592462825,
+      "status": "distribution",
+      "probabilities": [
+        0.147490295520683,
+        0.8525097044793171
+      ],
+      "analytic": {
+        "squared_probability_error": 0.9453391875064757,
+        "expected_nll": 1.6245132334485173,
+        "expected_brier": 1.2208891875064758
+      }
+    },
+    {
+      "id": "acae0a13f9c7e72851015c11",
+      "group_id": "7506a53b76e474564f54",
+      "family": "typesafe_customer_service",
+      "gold_id": "not_stated",
+      "predicted_id": "speak_to_human",
+      "correct": false,
+      "confidence": 0.5397401152152556,
+      "nll": 1.4223643030087445,
+      "brier": 0.8935421929849922,
+      "status": "distribution",
+      "probabilities": [
+        0.14793931076788888,
+        0.06673366641264414,
+        0.004443700834630554,
+        0.5397401152152556,
+        0.2411432067695809
+      ],
+      "analytic": {
+        "squared_probability_error": 0.12698207668044145,
+        "expected_nll": 1.4352784924247652,
+        "expected_brier": 0.7708320766804415
+      }
+    },
+    {
+      "id": "f7fab0a3445485f2163f7956",
+      "group_id": "80706b31b4fd6026875d",
+      "family": "typesafe_agent_trace_observability",
+      "gold_id": "tool_or_service",
+      "predicted_id": "agent_reasoning",
+      "correct": false,
+      "confidence": 0.5266215381454573,
+      "nll": 2.153348916364764,
+      "brier": 1.1749896197919047,
+      "status": "distribution",
+      "probabilities": [
+        0.11609471454167457,
+        0.009863009466029646,
+        0.006493506446416458,
+        0.5266215381454573,
+        0.34092723140042197
+      ],
+      "analytic": {
+        "squared_probability_error": 0.4039816859050195,
+        "expected_nll": 2.0123304470981296,
+        "expected_brier": 0.9688941859050195
+      }
+    },
+    {
+      "id": "00e97a0168655e7e166a9f09",
+      "group_id": "93f00c41957722e0f56b",
+      "family": "typesafe_security_incidents",
+      "gold_id": "false",
+      "predicted_id": "true",
+      "correct": false,
+      "confidence": 0.9651921870186679,
+      "nll": 3.3579134064427056,
+      "brier": 1.8631919157637584,
+      "status": "distribution",
+      "probabilities": [
+        0.9651921870186679,
+        0.03480781298133201
+      ],
+      "analytic": {
+        "squared_probability_error": 0.8196920726394903,
+        "expected_nll": 2.2781056623293527,
+        "expected_brier": 1.2584420726394905
+      }
+    },
+    {
+      "id": "a857bb8be892c90d21ee3d85",
+      "group_id": "a48e9b6a50034857c6e6",
+      "family": "typesafe_invoice_processing",
+      "gold_id": "false",
+      "predicted_id": "true",
+      "correct": false,
+      "confidence": 0.609744375144027,
+      "nll": 0.9409533062222485,
+      "brier": 0.7435764060395599,
+      "status": "distribution",
+      "probabilities": [
+        0.609744375144027,
+        0.3902556248559729
+      ],
+      "analytic": {
+        "squared_probability_error": 0.7435764060395599,
+        "expected_nll": 0.9409533062222485,
+        "expected_brier": 0.74357640603956
+      }
+    },
+    {
+      "id": "038af1200d540a0bf57998af",
+      "group_id": "cf5ff3dc3d02131e9021",
+      "family": "typesafe_security_incidents",
+      "gold_id": "false",
+      "predicted_id": "true",
+      "correct": false,
+      "confidence": 0.5895939027123773,
+      "nll": 0.8906081282972887,
+      "brier": 0.6952419402312245,
+      "status": "distribution",
+      "probabilities": [
+        0.5895939027123773,
+        0.4104060972876227
+      ],
+      "analytic": {
+        "squared_probability_error": 0.05418230562018304,
+        "expected_nll": 0.7366362175828363,
+        "expected_brier": 0.542932305620183
+      }
+    },
+    {
+      "id": "8aa75529afecc0bb35863121",
+      "group_id": "cf5ff3dc3d02131e9021",
+      "family": "typesafe_security_incidents",
+      "gold_id": "true",
+      "predicted_id": "false",
+      "correct": false,
+      "confidence": 0.9959067492546467,
+      "nll": 5.49841582135141,
+      "brier": 1.9836605064219155,
+      "status": "distribution",
+      "probabilities": [
+        0.004093250745353315,
+        0.9959067492546467
+      ],
+      "analytic": {
+        "squared_probability_error": 1.1427900271374547,
+        "expected_nll": 4.17978042047355,
+        "expected_brier": 1.5075900271374545
+      }
+    },
+    {
+      "id": "36d0a4df0d8697ca942472a1",
+      "group_id": "ee5b69eb67b2c01a07b2",
+      "family": "typesafe_customer_service",
+      "gold_id": "explanation_only",
+      "predicted_id": "speak_to_human",
+      "correct": false,
+      "confidence": 0.9372759092675484,
+      "nll": 3.2127312927280838,
+      "brier": 1.7998902770472873,
+      "status": "distribution",
+      "probabilities": [
+        0.004468810622276883,
+        0.01590768015819867,
+        0.040246537940077806,
+        0.9372759092675484,
+        0.002101062011898233
+      ],
+      "analytic": {
+        "squared_probability_error": 0.49911307967787677,
+        "expected_nll": 2.2904363525097393,
+        "expected_brier": 1.1279255796778767
+      }
+    }
+  ],
+  "limitations": [
+    "All gold rows count in accuracy, including missing/invalid/unparsed predictions.",
+    "Native decisions have no probability estimates; one-hot distributions are not fabricated.",
+    "Risk/coverage is descriptive; tied confidence values remain together.",
+    "Analytic event hard-label accuracy measures modal-class agreement, not observed-event accuracy."
+  ]
+}

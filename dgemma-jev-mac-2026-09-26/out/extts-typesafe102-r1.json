@@ -1,0 +1,20 @@
+{
+  "direct": {
+    "rows": 102,
+    "cases": 20,
+    "equal_case_modal_agreement": 0.8698076923076923,
+    "equal_case_total_variation": 0.12460197430361436
+  },
+  "reranker": {
+    "rows": 102,
+    "cases": 20,
+    "equal_case_modal_agreement": 0.8698076923076923,
+    "equal_case_total_variation": 0.12460197430361436
+  },
+  "published_jev": {
+    "rows": 102,
+    "cases": 20,
+    "equal_case_modal_agreement": 0.8831410256410257,
+    "equal_case_total_variation": 0.12682507173382174
+  }
+}

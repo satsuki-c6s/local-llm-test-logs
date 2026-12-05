@@ -1,0 +1,1983 @@
+{
+  "available_gold": 256,
+  "scored": 256,
+  "evaluated": 256,
+  "coverage": 1.0,
+  "missing": 0,
+  "invalid": 0,
+  "family_results": {
+    "evidence_interpretation": {
+      "n": 256,
+      "accuracy": 0.57421875,
+      "balanced_accuracy": 0.5745554035567716,
+      "macro_f1": 0.5779819309231075,
+      "source_groups": 256,
+      "invalid_or_missing": 0,
+      "all_decisions_correct_group_rate": 0.57421875,
+      "probability_rows": 256,
+      "probability_coverage": 1.0,
+      "nll": 1.862023613025211,
+      "nll_valid_distributions_only": 1.862023613025211,
+      "brier": 0.7274750997813072,
+      "brier_valid_distributions_only": 0.7274750997813072,
+      "nll_probability_floor": 1e-12,
+      "risk_coverage": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.25,
+          "n": 64,
+          "threshold": 0.9974686566066261,
+          "error": 0.34375
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "n": 128,
+          "threshold": 0.9777287304980309,
+          "error": 0.3359375
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.75,
+          "n": 192,
+          "threshold": 0.832853482556377,
+          "error": 0.39583333333333337
+        },
+        {
+          "requested_coverage": 1,
+          "coverage": 1.0,
+          "n": 256,
+          "threshold": 0.4173861506933203,
+          "error": 0.42578125
+        }
+      ],
+      "reliability_bins": [
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 3,
+          "mean_confidence": 0.46758335848255334,
+          "accuracy": 0.0
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 8,
+          "mean_confidence": 0.536089614842791,
+          "accuracy": 0.5
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 23,
+          "mean_confidence": 0.6473070363509946,
+          "accuracy": 0.6086956521739131
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 25,
+          "mean_confidence": 0.7476436043092062,
+          "accuracy": 0.48
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 25,
+          "mean_confidence": 0.8568664365135287,
+          "accuracy": 0.52
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 172,
+          "mean_confidence": 0.9821533835292442,
+          "accuracy": 0.6046511627906976
+        }
+      ],
+      "accuracy_cluster_bootstrap_95": [
+        0.515625,
+        0.6328125
+      ]
+    }
+  },
+  "mean_family_balanced_accuracy": 0.5745554035567716,
+  "mean_family_macro_f1": 0.5779819309231075,
+  "analytic_uncertainty": {
+    "n": 0,
+    "rows": []
+  },
+  "errors": [
+    {
+      "id": "7c8720b7d7c27ed4a4f3",
+      "group_id": "019de63bbc9563d5ea6a",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.7504562394769607,
+      "nll": 1.3903125723704781,
+      "brier": 1.1271896767828513,
+      "status": "distribution",
+      "probabilities": [
+        0.24899746273951806,
+        0.7504562394769607,
+        0.0005462977835212361
+      ]
+    },
+    {
+      "id": "0d0c621e392aa3fc9583",
+      "group_id": "d3ea7f94fd948b528048",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.8905551288920422,
+      "nll": 2.215581852879472,
+      "brier": 1.5868091534201463,
+      "status": "distribution",
+      "probabilities": [
+        0.10909002143542344,
+        0.8905551288920422,
+        0.0003548496725343561
+      ]
+    },
+    {
+      "id": "79284274a39e862aab1a",
+      "group_id": "d0ea33f0f4f2e5d37f47",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.990305973822589,
+      "nll": 5.423813144902846,
+      "brier": 1.971932695419971,
+      "status": "distribution",
+      "probabilities": [
+        0.004410297440806844,
+        0.990305973822589,
+        0.005283728736604152
+      ]
+    },
+    {
+      "id": "77a124d7c611c2d91d73",
+      "group_id": "1fbf1ce9749cd2c94bb1",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9913957127931449,
+      "nll": 6.827588059411249,
+      "brier": 1.9807562595068806,
+      "status": "distribution",
+      "probabilities": [
+        0.9913957127931449,
+        0.007520818977235129,
+        0.0010834682296200532
+      ]
+    },
+    {
+      "id": "c92bec3f2dd9e49063c6",
+      "group_id": "d635ae6a45892d1265ea",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.999548899039159,
+      "nll": 7.789765559983162,
+      "brier": 1.9982702744670704,
+      "status": "distribution",
+      "probabilities": [
+        0.0004139499190298552,
+        0.999548899039159,
+        3.7151041811092285e-05
+      ]
+    },
+    {
+      "id": "953bac9a1b3adac6686b",
+      "group_id": "10d96ff7588b65843ef8",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9983417679662018,
+      "nll": 10.332533680838003,
+      "brier": 1.9966238165574681,
+      "status": "distribution",
+      "probabilities": [
+        0.9983417679662018,
+        0.0016256755391496577,
+        3.255649464860077e-05
+      ]
+    },
+    {
+      "id": "889b489e5e812336c1d1",
+      "group_id": "b99c35b38dd7dcb121af",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9256496007327668,
+      "nll": 2.7641282391770656,
+      "brier": 1.7348661747535654,
+      "status": "distribution",
+      "probabilities": [
+        0.0113193758861936,
+        0.9256496007327668,
+        0.06303102338103964
+      ]
+    },
+    {
+      "id": "16da617bf703aac93591",
+      "group_id": "a404980a4e9493fa4a5a",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.6830713062874324,
+      "nll": 1.1999615846706349,
+      "brier": 0.9551469776654611,
+      "status": "distribution",
+      "probabilities": [
+        0.3012057826093002,
+        0.015722911103267404,
+        0.6830713062874324
+      ]
+    },
+    {
+      "id": "f742acf26f377c368a3d",
+      "group_id": "eaa0302df474bab30c24",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.6333525922003524,
+      "nll": 1.2801193755911666,
+      "brier": 0.9302712029278946,
+      "status": "distribution",
+      "probabilities": [
+        0.08864329623255053,
+        0.6333525922003524,
+        0.27800411156709703
+      ]
+    },
+    {
+      "id": "ebe50f76bd880e741564",
+      "group_id": "29c82e092a9e18194945",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9992918955301517,
+      "nll": 8.597296149951033,
+      "brier": 1.9982153920800159,
+      "status": "distribution",
+      "probabilities": [
+        0.00018460426171454549,
+        0.9992918955301517,
+        0.0005235002081337842
+      ]
+    },
+    {
+      "id": "cd853e0198cbb5567fa9",
+      "group_id": "49b987c21984337f89d2",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9314435819305016,
+      "nll": 2.6976954404841993,
+      "brier": 1.737404881931969,
+      "status": "distribution",
+      "probabilities": [
+        0.0011958476246209835,
+        0.9314435819305016,
+        0.06736057044487748
+      ]
+    },
+    {
+      "id": "6907d91b05e3b9aaf5d6",
+      "group_id": "1a0e69a7b89aaa630663",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9979053856323483,
+      "nll": 6.804939876129697,
+      "brier": 1.99360078620853,
+      "status": "distribution",
+      "probabilities": [
+        0.9979053856323483,
+        0.0009863275640425346,
+        0.0011082868036091714
+      ]
+    },
+    {
+      "id": "9cc6c04708f56b260577",
+      "group_id": "2ccd0f9b24a4ac4ebc4d",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9982315088381312,
+      "nll": 6.367912083886519,
+      "brier": 1.9930376161664076,
+      "status": "distribution",
+      "probabilities": [
+        0.9982315088381312,
+        0.001715737804988211,
+        5.275335688067584e-05
+      ]
+    },
+    {
+      "id": "6a6ff1c4bb7c4bfa824b",
+      "group_id": "a4f69ca2df7e18a6bbf7",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.967426010706295,
+      "nll": 3.4295396708798047,
+      "brier": 1.8721592901769473,
+      "status": "distribution",
+      "probabilities": [
+        0.00017213643687622298,
+        0.03240185285682876,
+        0.967426010706295
+      ]
+    },
+    {
+      "id": "0881d67b18ce1de10f59",
+      "group_id": "06cee9574d2a64608dde",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.7161771904353202,
+      "nll": 1.2793914664175248,
+      "brier": 1.033927099329857,
+      "status": "distribution",
+      "probabilities": [
+        0.00561626258610477,
+        0.7161771904353202,
+        0.278206546978575
+      ]
+    },
+    {
+      "id": "9587d119674b451ac897",
+      "group_id": "510bc62dace6ad4e1773",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.6380469689214224,
+      "nll": 1.1525024034455573,
+      "brier": 0.8772973546661655,
+      "status": "distribution",
+      "probabilities": [
+        0.6380469689214224,
+        0.31584540700329755,
+        0.046107624075280025
+      ]
+    },
+    {
+      "id": "b756cc8abd921df0fe8a",
+      "group_id": "b95fe2aea52e1145c3ef",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9779372777654494,
+      "nll": 4.599617444708697,
+      "brier": 1.9364952412730816,
+      "status": "distribution",
+      "probabilities": [
+        0.010055681863214599,
+        0.012007040371336014,
+        0.9779372777654494
+      ]
+    },
+    {
+      "id": "938f232ef40fdfb1ee39",
+      "group_id": "b2c1ecd49c3cb1689ccb",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9997023691228245,
+      "nll": 8.212232593159081,
+      "brier": 1.9988622725135368,
+      "status": "distribution",
+      "probabilities": [
+        0.9997023691228245,
+        0.00027131431013395697,
+        2.6316567041624156e-05
+      ]
+    },
+    {
+      "id": "31ca1690920ad7356046",
+      "group_id": "ea88e7de1aa5e71cefa1",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9903697604393688,
+      "nll": 5.356603234130818,
+      "brier": 1.9714448501729214,
+      "status": "distribution",
+      "probabilities": [
+        0.9903697604393688,
+        0.0049133384253245765,
+        0.004716901135306631
+      ]
+    },
+    {
+      "id": "791222052f0d2eb3f311",
+      "group_id": "14711601304fdcbd0d9f",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9994813156496914,
+      "nll": 7.574985390447647,
+      "brier": 1.9979369078273541,
+      "status": "distribution",
+      "probabilities": [
+        0.9994813156496914,
+        0.0005131279183092088,
+        5.55643199941004e-06
+      ]
+    },
+    {
+      "id": "50beaae42079cdff15b7",
+      "group_id": "baf828525a1d4833d096",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9694321567459293,
+      "nll": 3.5416145969385364,
+      "brier": 1.88270728995185,
+      "status": "distribution",
+      "probabilities": [
+        0.0016013232035438033,
+        0.9694321567459293,
+        0.028966520050526925
+      ]
+    },
+    {
+      "id": "5ccae091e9240ce45a23",
+      "group_id": "b527aa7f1154151e03f1",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.8789974631404865,
+      "nll": 2.1259558272534163,
+      "brier": 1.5482386355844442,
+      "status": "distribution",
+      "probabilities": [
+        0.001683671338875338,
+        0.8789974631404865,
+        0.11931886552063818
+      ]
+    },
+    {
+      "id": "e5a5c05278a07d72cf7d",
+      "group_id": "e3367b9c13effce9eff6",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.9791805580435908,
+      "nll": 5.413299346026509,
+      "brier": 1.9501683396553504,
+      "status": "distribution",
+      "probabilities": [
+        0.016362530921737378,
+        0.9791805580435908,
+        0.004456911034671742
+      ]
+    },
+    {
+      "id": "4059bdaf193a5cfb9640",
+      "group_id": "c36a01c4ec26a34df30e",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9778559480419476,
+      "nll": 4.044341339814665,
+      "brier": 1.921488136598495,
+      "status": "distribution",
+      "probabilities": [
+        0.0046228105579643195,
+        0.9778559480419476,
+        0.017521241400088015
+      ]
+    },
+    {
+      "id": "97dfb2a7e183ab0331ab",
+      "group_id": "62f8955f9bf96e73c05a",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9981271149638117,
+      "nll": 8.341045710445064,
+      "brier": 1.9957834200856475,
+      "status": "distribution",
+      "probabilities": [
+        0.0002385227867084811,
+        0.0016343622494798507,
+        0.9981271149638117
+      ]
+    },
+    {
+      "id": "46ff4629085749e514d9",
+      "group_id": "321c2bc3833a99eec5ae",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9975595812867692,
+      "nll": 7.4518548393124835,
+      "brier": 1.9939681865805683,
+      "status": "distribution",
+      "probabilities": [
+        0.0018600545822110195,
+        0.9975595812867692,
+        0.0005803641310196813
+      ]
+    },
+    {
+      "id": "f617ad96184927a38238",
+      "group_id": "95844d672ff4ebdd0f2a",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.924413528841502,
+      "nll": 3.5486073179951902,
+      "brier": 1.8000307159185878,
+      "status": "distribution",
+      "probabilities": [
+        0.924413528841502,
+        0.04682179934595472,
+        0.02876467181254337
+      ]
+    },
+    {
+      "id": "a93a479a49cf340dc43d",
+      "group_id": "ccf4b847401b9a4fbbcb",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.6269573775878641,
+      "nll": 4.240179028213737,
+      "brier": 1.49309396737977,
+      "status": "distribution",
+      "probabilities": [
+        0.01440501270855625,
+        0.6269573775878641,
+        0.35863760970357966
+      ]
+    },
+    {
+      "id": "d948ed89d4bb8559c00a",
+      "group_id": "8b1063077c991ba80d18",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9809579316527094,
+      "nll": 4.29355227249124,
+      "brier": 1.93518130909707,
+      "status": "distribution",
+      "probabilities": [
+        0.013656328034698876,
+        0.9809579316527094,
+        0.005385740312591704
+      ]
+    },
+    {
+      "id": "50e12e4c2c0fffab09e9",
+      "group_id": "2b595477e5a44bea8940",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9363103428928623,
+      "nll": 3.012906881552207,
+      "brier": 1.7810068820655476,
+      "status": "distribution",
+      "probabilities": [
+        0.9363103428928623,
+        0.014541055363621509,
+        0.0491486017435162
+      ]
+    },
+    {
+      "id": "726c2a7e1e9a14dc0c59",
+      "group_id": "95e78753be8f83d04ae5",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9602723284108723,
+      "nll": 3.2348236964494292,
+      "brier": 1.8449385569968977,
+      "status": "distribution",
+      "probabilities": [
+        0.00036052669338803206,
+        0.03936714489573971,
+        0.9602723284108723
+      ]
+    },
+    {
+      "id": "b00c9bee87fb42079e46",
+      "group_id": "879d4828a21a7675bdc4",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9885355053832192,
+      "nll": 4.758400299938252,
+      "brier": 1.9601257288608307,
+      "status": "distribution",
+      "probabilities": [
+        0.0028851718476844185,
+        0.9885355053832192,
+        0.00857932276909642
+      ]
+    },
+    {
+      "id": "863262b68fda6384da94",
+      "group_id": "07af6742b4b4e15c7320",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.48541311209967414,
+      "nll": 2.8110199190834946,
+      "brier": 1.3254745896296733,
+      "status": "distribution",
+      "probabilities": [
+        0.06014361947473605,
+        0.48541311209967414,
+        0.4544432684255898
+      ]
+    },
+    {
+      "id": "9d34ea3cb3b3b880fb40",
+      "group_id": "d90bee20671c3d35f3be",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9139429841354315,
+      "nll": 2.456058112939362,
+      "brier": 1.6711039811747046,
+      "status": "distribution",
+      "probabilities": [
+        0.00028462533211637893,
+        0.08577239053245211,
+        0.9139429841354315
+      ]
+    },
+    {
+      "id": "cdc340a3c38715f932ee",
+      "group_id": "5001741a32128b8ba9b7",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9967418183538477,
+      "nll": 5.969334360374296,
+      "brier": 1.9883893940574997,
+      "status": "distribution",
+      "probabilities": [
+        0.00070223945686994,
+        0.9967418183538477,
+        0.0025559421892823466
+      ]
+    },
+    {
+      "id": "cfce17d48aa9c609641b",
+      "group_id": "5d34131fd6d444fdb9c9",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.6056984254169591,
+      "nll": 0.9448376755715335,
+      "brier": 0.7405370096572907,
+      "status": "distribution",
+      "probabilities": [
+        0.3887426682119351,
+        0.005558906371105822,
+        0.6056984254169591
+      ]
+    },
+    {
+      "id": "cddab650e0151f90ebf4",
+      "group_id": "7b6d020f2db4487e0168",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.8027273205710835,
+      "nll": 1.861095528108397,
+      "brier": 1.3592924937819546,
+      "status": "distribution",
+      "probabilities": [
+        0.041770499419568244,
+        0.1555021800093482,
+        0.8027273205710835
+      ]
+    },
+    {
+      "id": "6a7b0ec78ceee5a62cfa",
+      "group_id": "c1947ea7dbaafad55d10",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.732665418353652,
+      "nll": 2.3735424325820196,
+      "brier": 1.389515453920491,
+      "status": "distribution",
+      "probabilities": [
+        0.17418441869401832,
+        0.09315016295232978,
+        0.732665418353652
+      ]
+    },
+    {
+      "id": "5ff1e19c7a4102dc0df5",
+      "group_id": "29f28e301547e742001f",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.7906473586868679,
+      "nll": 2.046558280900647,
+      "brier": 1.3898807741558665,
+      "status": "distribution",
+      "probabilities": [
+        0.7906473586868679,
+        0.08017390501325111,
+        0.12917873629988108
+      ]
+    },
+    {
+      "id": "bf81c3d3ac539844e3c5",
+      "group_id": "94e10229d1e3cb756117",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9954974720093234,
+      "nll": 5.71430479159558,
+      "brier": 1.9844306606632842,
+      "status": "distribution",
+      "probabilities": [
+        0.0012040851607537076,
+        0.9954974720093234,
+        0.0032984428299229233
+      ]
+    },
+    {
+      "id": "8b176e9a70357b889fe8",
+      "group_id": "e93ee9dde24e1f59d472",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9734560186582359,
+      "nll": 3.6525346203980202,
+      "brier": 1.8964384568563415,
+      "status": "distribution",
+      "probabilities": [
+        0.025925334550505125,
+        0.9734560186582359,
+        0.0006186467912589889
+      ]
+    },
+    {
+      "id": "cf4813da0d219e3a3f7c",
+      "group_id": "62133783805a84ec464d",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.5027602573414375,
+      "nll": 0.8866754739571077,
+      "brier": 0.6057463715280763,
+      "status": "distribution",
+      "probabilities": [
+        0.41202326039489173,
+        0.5027602573414375,
+        0.08521648226367089
+      ]
+    },
+    {
+      "id": "82eff4f71260376192d5",
+      "group_id": "c53b8c7b0c86b3ca1e2d",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9988106309460635,
+      "nll": 8.643904458854925,
+      "brier": 1.9972713388505403,
+      "status": "distribution",
+      "probabilities": [
+        0.0010131714527761777,
+        0.9988106309460635,
+        0.0001761976011603304
+      ]
+    },
+    {
+      "id": "a89b5445f0191539ebc8",
+      "group_id": "24c0652b59a0b5c03d5b",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.7037138269610129,
+      "nll": 1.4179091601346234,
+      "brier": 1.0723669419075663,
+      "status": "distribution",
+      "probabilities": [
+        0.7037138269610129,
+        0.05406624213111577,
+        0.2422199309078713
+      ]
+    },
+    {
+      "id": "1316a514e9235e6dfa91",
+      "group_id": "9d4871023e7a91004020",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9974104416935845,
+      "nll": 6.878744878532365,
+      "brier": 1.992772212318203,
+      "status": "distribution",
+      "probabilities": [
+        0.0015601230054059292,
+        0.9974104416935845,
+        0.0010294353010095961
+      ]
+    },
+    {
+      "id": "53ceba29ec330f00c092",
+      "group_id": "e44453a915a504a3c51b",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.8923386998712183,
+      "nll": 4.616189793492865,
+      "brier": 1.7861445049356068,
+      "status": "distribution",
+      "probabilities": [
+        0.009890408859613547,
+        0.09777089126916819,
+        0.8923386998712183
+      ]
+    },
+    {
+      "id": "80df8964baac1cd27f23",
+      "group_id": "cbc754e0415de07a8b8e",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.803578200608118,
+      "nll": 1.6737364641995687,
+      "brier": 1.3058998496495702,
+      "status": "distribution",
+      "probabilities": [
+        0.008876799735558964,
+        0.803578200608118,
+        0.18754499965632299
+      ]
+    },
+    {
+      "id": "5c2fefa90a9c0b4e3a22",
+      "group_id": "d0841298ce645a903e5e",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.9659414937281307,
+      "nll": 3.5253878970915005,
+      "brier": 1.8750502620061096,
+      "status": "distribution",
+      "probabilities": [
+        0.9659414937281307,
+        0.029440385314123556,
+        0.0046181209577458165
+      ]
+    },
+    {
+      "id": "969915de75effb940340",
+      "group_id": "b0b4612a74644f4d4d50",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9980935313628418,
+      "nll": 6.286869837540838,
+      "brier": 1.992473011707587,
+      "status": "distribution",
+      "probabilities": [
+        0.9980935313628418,
+        0.0018605747426919856,
+        4.5893894466193085e-05
+      ]
+    },
+    {
+      "id": "38da9e61a80990f336f5",
+      "group_id": "ec239c42489955839bbd",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.999681333208944,
+      "nll": 10.458819480576581,
+      "brier": 1.9993054646997177,
+      "status": "distribution",
+      "probabilities": [
+        2.8694087106837836e-05,
+        0.00028997270394912186,
+        0.999681333208944
+      ]
+    },
+    {
+      "id": "db3b355375321a06942d",
+      "group_id": "7dee7315d9108a0e2377",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9177705054759164,
+      "nll": 2.518254435663518,
+      "brier": 1.6876013902593459,
+      "status": "distribution",
+      "probabilities": [
+        0.0016293177031231033,
+        0.08060017682096049,
+        0.9177705054759164
+      ]
+    },
+    {
+      "id": "41b11c0929c9fd5f1616",
+      "group_id": "e592653ddd05f5dd1dde",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9826213026616792,
+      "nll": 6.051249837211655,
+      "brier": 1.9610660502494128,
+      "status": "distribution",
+      "probabilities": [
+        0.015023780434673244,
+        0.9826213026616792,
+        0.0023549169036475135
+      ]
+    },
+    {
+      "id": "71b599d0917ae5ef343b",
+      "group_id": "65e809f5f307d7a10c6d",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.7328059320662774,
+      "nll": 1.326715371479588,
+      "brier": 1.0767223882477086,
+      "status": "distribution",
+      "probabilities": [
+        0.7328059320662774,
+        0.26534739911271765,
+        0.001846668821004908
+      ]
+    },
+    {
+      "id": "58487cf9618d345e9205",
+      "group_id": "b35f0b63c9cd10225f98",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.8114547707188644,
+      "nll": 1.681059185210718,
+      "brier": 1.320772857673994,
+      "status": "distribution",
+      "probabilities": [
+        0.0023685532937152524,
+        0.18617667598742038,
+        0.8114547707188644
+      ]
+    },
+    {
+      "id": "807b22a5b14726912a4b",
+      "group_id": "a8f720925e903659318c",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.7573312706769526,
+      "nll": 1.4275799976369417,
+      "brier": 1.151327491593939,
+      "status": "distribution",
+      "probabilities": [
+        0.002779977610596507,
+        0.7573312706769526,
+        0.23988875171245094
+      ]
+    },
+    {
+      "id": "776cb7d4920d89efd811",
+      "group_id": "dd3814d9b1dd256a174b",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.5882948791418542,
+      "nll": 0.8887894124803756,
+      "brier": 0.692831736849299,
+      "status": "distribution",
+      "probabilities": [
+        0.0005519323426433361,
+        0.5882948791418542,
+        0.41115318851550253
+      ]
+    },
+    {
+      "id": "8ba6eeb0d74f48318430",
+      "group_id": "aeeec59da9429e754eff",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9996011151835648,
+      "nll": 7.963787047307901,
+      "brier": 1.998506846353207,
+      "status": "distribution",
+      "probabilities": [
+        5.1051457777088205e-05,
+        0.0003478333586581149,
+        0.9996011151835648
+      ]
+    },
+    {
+      "id": "60e5fe51c3b64292187a",
+      "group_id": "c81d89219a94b6584c46",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9076327958855341,
+      "nll": 2.6944551749829477,
+      "brier": 1.6938203036218173,
+      "status": "distribution",
+      "probabilities": [
+        0.06757919057979495,
+        0.02478801353467089,
+        0.9076327958855341
+      ]
+    },
+    {
+      "id": "5eb471b8d596072acead",
+      "group_id": "ead468ac644b722ba6cb",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.9622116130850152,
+      "nll": 4.6511439450944705,
+      "brier": 1.9076384318273576,
+      "status": "distribution",
+      "probabilities": [
+        0.009550670236740642,
+        0.028237716678244165,
+        0.9622116130850152
+      ]
+    },
+    {
+      "id": "e6afadcada03bc5747a2",
+      "group_id": "65da6bf3067671205edf",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9951263873431717,
+      "nll": 8.831728888971638,
+      "brier": 1.9900068470716215,
+      "status": "distribution",
+      "probabilities": [
+        0.0001460255591404717,
+        0.004727587097687869,
+        0.9951263873431717
+      ]
+    },
+    {
+      "id": "c10cf7f1bfa48404b229",
+      "group_id": "5008172ed97001026250",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.9078552176106749,
+      "nll": 2.626138295615122,
+      "brier": 1.6851135321326154,
+      "status": "distribution",
+      "probabilities": [
+        0.019787436299959212,
+        0.9078552176106749,
+        0.07235734608936592
+      ]
+    },
+    {
+      "id": "29097a21530373dfbfdc",
+      "group_id": "685322b07a69be0b0246",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.8585925419850231,
+      "nll": 1.989204994678749,
+      "brier": 1.48230943251267,
+      "status": "distribution",
+      "probabilities": [
+        0.004603315769341973,
+        0.8585925419850231,
+        0.13680414224563497
+      ]
+    },
+    {
+      "id": "7bbcc34f78d6fb337e16",
+      "group_id": "e8ee86565ecd6c98411c",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9906030461239914,
+      "nll": 4.99532620020071,
+      "brier": 1.9678080996931384,
+      "status": "distribution",
+      "probabilities": [
+        0.002627441353583724,
+        0.9906030461239914,
+        0.006769512522424929
+      ]
+    },
+    {
+      "id": "d46285051d1bd655caab",
+      "group_id": "ec15b8b0e9ce558db9a6",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.8579851140450724,
+      "nll": 1.994156176074722,
+      "brier": 1.4824471188899238,
+      "status": "distribution",
+      "probabilities": [
+        0.005886411775404183,
+        0.8579851140450724,
+        0.1361284741795235
+      ]
+    },
+    {
+      "id": "68f2c4befeeff13417f9",
+      "group_id": "32d5106059131c730856",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9050208027434863,
+      "nll": 4.19510415656586,
+      "brier": 1.7955369997183634,
+      "status": "distribution",
+      "probabilities": [
+        0.9050208027434863,
+        0.0150691728270546,
+        0.07991002442945908
+      ]
+    },
+    {
+      "id": "a44900e7152920c94a63",
+      "group_id": "253eb102e443535de63a",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9986178881993236,
+      "nll": 9.250127778256124,
+      "brier": 1.9970471509509997,
+      "status": "distribution",
+      "probabilities": [
+        0.9986178881993236,
+        0.0012860124288096532,
+        9.609937186668874e-05
+      ]
+    },
+    {
+      "id": "e94a0c066b55f1f5afe7",
+      "group_id": "4602220cc4204f7bf6a5",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.7984985671127397,
+      "nll": 1.6500580031312482,
+      "brier": 1.290490853755966,
+      "status": "distribution",
+      "probabilities": [
+        0.00946266343950551,
+        0.19203876944775475,
+        0.7984985671127397
+      ]
+    },
+    {
+      "id": "88151c4e6354df70dc43",
+      "group_id": "1cb67d5b82901f6ced60",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9990335250689928,
+      "nll": 7.860317421049114,
+      "brier": 1.9972969674430965,
+      "status": "distribution",
+      "probabilities": [
+        0.0005807235246867177,
+        0.9990335250689928,
+        0.0003857514063204951
+      ]
+    },
+    {
+      "id": "ff21f4e93e3e1c58ad2e",
+      "group_id": "7a2c414f0adfb7cba4c3",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9926499150806849,
+      "nll": 5.2224825788212135,
+      "brier": 1.9745989315650077,
+      "status": "distribution",
+      "probabilities": [
+        0.9926499150806849,
+        0.005393921655110585,
+        0.001956163264204496
+      ]
+    },
+    {
+      "id": "aa935dd0ec5cb3240d6d",
+      "group_id": "5b5b811cd7873cd82ae0",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.508594157427423,
+      "nll": 1.4850628536244752,
+      "brier": 0.9271700771231435,
+      "status": "distribution",
+      "probabilities": [
+        0.508594157427423,
+        0.26491773794177365,
+        0.22648810463080335
+      ]
+    },
+    {
+      "id": "57a2b9ceaf7608ab4ca3",
+      "group_id": "6d941b5d330b26984854",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.8330571263856407,
+      "nll": 1.8532749615209425,
+      "brier": 1.4052046129325393,
+      "status": "distribution",
+      "probabilities": [
+        0.8330571263856407,
+        0.15672306293817045,
+        0.010219810676188856
+      ]
+    },
+    {
+      "id": "8cbd400f2b0b6ad42ece",
+      "group_id": "7c9e5e8b88b2dd59fa7e",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9735641138489767,
+      "nll": 3.6523785454769215,
+      "brier": 1.8966409108075748,
+      "status": "distribution",
+      "probabilities": [
+        0.9735641138489767,
+        0.025929381160828536,
+        0.0005065049901948243
+      ]
+    },
+    {
+      "id": "1f75bd84810b8c456675",
+      "group_id": "fdfe0a6791e2741f0398",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.4999508126546656,
+      "nll": 1.0043695515651263,
+      "brier": 0.6694529873589782,
+      "status": "distribution",
+      "probabilities": [
+        0.4999508126546656,
+        0.13377370751391596,
+        0.3662754798314185
+      ]
+    },
+    {
+      "id": "8965e3c31760993bbde6",
+      "group_id": "0573a05d32fc67160925",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9439400043036467,
+      "nll": 3.020883313741196,
+      "brier": 1.7959371430428264,
+      "status": "distribution",
+      "probabilities": [
+        0.048758130608050836,
+        0.007301865088302469,
+        0.9439400043036467
+      ]
+    },
+    {
+      "id": "f964b783a4ee383e1120",
+      "group_id": "d3a3ed82bde69c37bd72",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.9061866242391545,
+      "nll": 5.037506447682708,
+      "brier": 1.8158618821950143,
+      "status": "distribution",
+      "probabilities": [
+        0.9061866242391545,
+        0.08732346466944998,
+        0.0064899110913954625
+      ]
+    },
+    {
+      "id": "29bc4275352d33d64ba5",
+      "group_id": "10024a18faa57e5dd083",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9995998410296278,
+      "nll": 10.03230858799984,
+      "brier": 1.9991120578703119,
+      "status": "distribution",
+      "probabilities": [
+        0.0003562024061326551,
+        0.9995998410296278,
+        4.395656423952999e-05
+      ]
+    },
+    {
+      "id": "41990324ff5c0be43ccd",
+      "group_id": "5674178c8cd4d70bc922",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9357374931647618,
+      "nll": 2.861699768220199,
+      "brier": 1.7645805201760258,
+      "status": "distribution",
+      "probabilities": [
+        0.9357374931647618,
+        0.05717149933069821,
+        0.007091007504539924
+      ]
+    },
+    {
+      "id": "f7e1eceb2cdef9b61f42",
+      "group_id": "3a0a5069350000dc7b86",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9668639160012439,
+      "nll": 6.2493073174666325,
+      "brier": 1.9319396881543105,
+      "status": "distribution",
+      "probabilities": [
+        0.0019317917913210165,
+        0.031204292207435057,
+        0.9668639160012439
+      ]
+    },
+    {
+      "id": "c89c589b82f67f1efed9",
+      "group_id": "7b288a6840c14cd0b50b",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9931809818490279,
+      "nll": 7.2581835543911275,
+      "brier": 1.9850375748812368,
+      "status": "distribution",
+      "probabilities": [
+        0.0061146317972155355,
+        0.9931809818490279,
+        0.0007043863537565371
+      ]
+    },
+    {
+      "id": "826eb331ffd3ba54531c",
+      "group_id": "f51ced7f62c63da120b7",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9977886874672245,
+      "nll": 6.909001929729504,
+      "brier": 1.993587224393263,
+      "status": "distribution",
+      "probabilities": [
+        0.0012125584067766337,
+        0.9977886874672245,
+        0.0009987541259988653
+      ]
+    },
+    {
+      "id": "d0959fe5c45eaebf57fc",
+      "group_id": "56473f4b2e0c9e002e4b",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9814190609012177,
+      "nll": 4.020243801655592,
+      "brier": 1.9276087477761321,
+      "status": "distribution",
+      "probabilities": [
+        0.0006323505883424876,
+        0.9814190609012177,
+        0.017948588510439824
+      ]
+    },
+    {
+      "id": "9e7fd437abeb0826894d",
+      "group_id": "51ea0d80d4ea792305a4",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.6015199497915729,
+      "nll": 3.1396270566343865,
+      "brier": 1.4032567815250856,
+      "status": "distribution",
+      "probabilities": [
+        0.043298942944694795,
+        0.3551811072637323,
+        0.6015199497915729
+      ]
+    },
+    {
+      "id": "1296906ee1271385670a",
+      "group_id": "c566533d2f2cd0badc27",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.4173861506933203,
+      "nll": 1.1664682561429245,
+      "brier": 0.7218133133211238,
+      "status": "distribution",
+      "probabilities": [
+        0.27114883358546055,
+        0.3114650157212192,
+        0.4173861506933203
+      ]
+    },
+    {
+      "id": "82c7d17023b56f46b92d",
+      "group_id": "6d8caa144d56c79da2e0",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.7496692223186545,
+      "nll": 1.7658031935636909,
+      "brier": 1.2554486758619992,
+      "status": "distribution",
+      "probabilities": [
+        0.07928143211827757,
+        0.7496692223186545,
+        0.17104934556306803
+      ]
+    },
+    {
+      "id": "f1a4fbc0bdc842e5c24c",
+      "group_id": "d26ad3ab5f3516ba7853",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9424739716575838,
+      "nll": 6.303393224158092,
+      "brier": 1.8877024059528564,
+      "status": "distribution",
+      "probabilities": [
+        0.05569594399948623,
+        0.9424739716575838,
+        0.001830084342929991
+      ]
+    },
+    {
+      "id": "5f421d6f528d97b82a96",
+      "group_id": "4373c49152086c608406",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.8267298390747673,
+      "nll": 1.8068040641918917,
+      "brier": 1.3821633072008774,
+      "status": "distribution",
+      "probabilities": [
+        0.8267298390747673,
+        0.009092159333353075,
+        0.16417800159187962
+      ]
+    },
+    {
+      "id": "234b1833c251c148eca6",
+      "group_id": "ac79e4aeb08ad5a3db3a",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9907205334061433,
+      "nll": 5.379490721248199,
+      "brier": 1.9723498929238612,
+      "status": "distribution",
+      "probabilities": [
+        0.004669297400407938,
+        0.004610169193448749,
+        0.9907205334061433
+      ]
+    },
+    {
+      "id": "167e42ab2a86c086659e",
+      "group_id": "90a8571a5f4d63ba874d",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.7450913777582485,
+      "nll": 1.6836348343818988,
+      "brier": 1.2230394300057377,
+      "status": "distribution",
+      "probabilities": [
+        0.18569776720148443,
+        0.7450913777582485,
+        0.06921085504026706
+      ]
+    },
+    {
+      "id": "f46e5cea5cc773cc1e55",
+      "group_id": "b9b4b0675c17fc891205",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9979368222488724,
+      "nll": 6.497858622793617,
+      "brier": 1.9928671567947478,
+      "status": "distribution",
+      "probabilities": [
+        0.0015066620728658219,
+        0.9979368222488724,
+        0.0005565156782618559
+      ]
+    },
+    {
+      "id": "9bb754031065f0a18971",
+      "group_id": "5eaf7d7337704f2e006c",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.5148825777475514,
+      "nll": 0.8010533787509111,
+      "brier": 0.5701787861390141,
+      "status": "distribution",
+      "probabilities": [
+        0.5148825777475514,
+        0.036261522516470544,
+        0.44885589973597806
+      ]
+    },
+    {
+      "id": "39de71d85f1364d76f24",
+      "group_id": "66b35f6a02249384e7f9",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9625333881536942,
+      "nll": 3.348308392515267,
+      "brier": 1.8574234958118836,
+      "status": "distribution",
+      "probabilities": [
+        0.0023228585635809485,
+        0.9625333881536942,
+        0.03514375328272497
+      ]
+    },
+    {
+      "id": "27e827eb91336aed8856",
+      "group_id": "1da9bc5b9275e2d977aa",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9766057778311901,
+      "nll": 5.348559286148588,
+      "brier": 1.9446188827012525,
+      "status": "distribution",
+      "probabilities": [
+        0.9766057778311901,
+        0.0186392255123526,
+        0.004754996656457283
+      ]
+    },
+    {
+      "id": "c7b512c62849ac360698",
+      "group_id": "44c3f410c9efbc1ac41c",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.690853187063659,
+      "nll": 1.2001796634941566,
+      "brier": 0.965747388876658,
+      "status": "distribution",
+      "probabilities": [
+        0.008006709767842301,
+        0.690853187063659,
+        0.3011401031684987
+      ]
+    },
+    {
+      "id": "deb602ea441444e63376",
+      "group_id": "347a71c1d48136f366c4",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9994118686976264,
+      "nll": 7.775265190073078,
+      "brier": 1.9979842958082474,
+      "status": "distribution",
+      "probabilities": [
+        0.00016813522657747315,
+        0.00041999607579612096,
+        0.9994118686976264
+      ]
+    },
+    {
+      "id": "339be17478fd505de052",
+      "group_id": "49fc31e988abeb4d1af4",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.7586015042152658,
+      "nll": 4.724527067393081,
+      "brier": 1.6118724037994359,
+      "status": "distribution",
+      "probabilities": [
+        0.008874910151974546,
+        0.23252358563275968,
+        0.7586015042152658
+      ]
+    },
+    {
+      "id": "ccad37627cd9fb80e8c3",
+      "group_id": "e3c4b7bb6abd4b0f9ed7",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9744686198907218,
+      "nll": 3.7114714763245864,
+      "brier": 1.9013046040662402,
+      "status": "distribution",
+      "probabilities": [
+        0.9744686198907218,
+        0.024441531662568454,
+        0.0010898484467098033
+      ]
+    },
+    {
+      "id": "fd6c6d02be1d2b5e9b3c",
+      "group_id": "01ce440dc8aa3a56d53b",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9972181942205213,
+      "nll": 8.065724474944986,
+      "brier": 1.9938220681005163,
+      "status": "distribution",
+      "probabilities": [
+        0.9972181942205213,
+        0.0024676823227221673,
+        0.0003141234567565221
+      ]
+    },
+    {
+      "id": "849595efd94be98c7da2",
+      "group_id": "d22edccd7cc883520720",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.8562543437906386,
+      "nll": 2.740708902219845,
+      "brier": 1.6145617232307177,
+      "status": "distribution",
+      "probabilities": [
+        0.06452458905175369,
+        0.07922106715760778,
+        0.8562543437906386
+      ]
+    },
+    {
+      "id": "2cac6e16a18cad2a735e",
+      "group_id": "687503511de2a014dc51",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.7592198228191044,
+      "nll": 1.4822327043107832,
+      "brier": 1.1739290914908693,
+      "status": "distribution",
+      "probabilities": [
+        0.7592198228191044,
+        0.013650169483907524,
+        0.2271300076969881
+      ]
+    },
+    {
+      "id": "44e3cc8a823c330237ac",
+      "group_id": "f3c4d05d33cd68629275",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.678520024056562,
+      "nll": 1.268836749305786,
+      "brier": 0.9787483626312983,
+      "status": "distribution",
+      "probabilities": [
+        0.2811584894350265,
+        0.678520024056562,
+        0.040321486508411476
+      ]
+    },
+    {
+      "id": "329ea452c7b54c0b93c6",
+      "group_id": "ac50dd963bb03ae162e9",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9461002625263975,
+      "nll": 3.9220738881501975,
+      "brier": 1.8570605608139508,
+      "status": "distribution",
+      "probabilities": [
+        0.019799989172005674,
+        0.034099748301596955,
+        0.9461002625263975
+      ]
+    },
+    {
+      "id": "bce88982f2617ff2961f",
+      "group_id": "417b3e8705b13b922503",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.9968346935995279,
+      "nll": 5.869537666667068,
+      "brier": 1.988039141228929,
+      "status": "distribution",
+      "probabilities": [
+        0.0003411276562758132,
+        0.9968346935995279,
+        0.0028241787441963613
+      ]
+    },
+    {
+      "id": "aad50ccc8e3b74364471",
+      "group_id": "c628ccd80d46eb264efd",
+      "family": "evidence_interpretation",
+      "gold_id": "contradicted",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.651780221202492,
+      "nll": 1.0555413030604324,
+      "brier": 0.8499162864373391,
+      "status": "distribution",
+      "probabilities": [
+        0.0002157781152756697,
+        0.3480040006822323,
+        0.651780221202492
+      ]
+    },
+    {
+      "id": "a434e5cb0941a1930cb2",
+      "group_id": "c9247d8f9539ed5bd395",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9980976314913783,
+      "nll": 6.281310817346937,
+      "brier": 1.992460490382909,
+      "status": "distribution",
+      "probabilities": [
+        3.142199162105394e-05,
+        0.0018709465170006427,
+        0.9980976314913783
+      ]
+    },
+    {
+      "id": "710a83c7f9cced481026",
+      "group_id": "f05034cd120a032118d6",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9978775433385693,
+      "nll": 6.672376885742806,
+      "brier": 1.9932311522880315,
+      "status": "distribution",
+      "probabilities": [
+        0.0008570691692041815,
+        0.9978775433385693,
+        0.0012653874922265052
+      ]
+    },
+    {
+      "id": "4cc85ec06c504320b866",
+      "group_id": "131f44ccd62208ad4be1",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9926312306013093,
+      "nll": 4.94172034199522,
+      "brier": 1.9710832225160166,
+      "status": "distribution",
+      "probabilities": [
+        0.00022646880119272248,
+        0.0071423005974980075,
+        0.9926312306013093
+      ]
+    },
+    {
+      "id": "56f0645542b8dcf54589",
+      "group_id": "21b792a5ea1030440d36",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "contradicted",
+      "correct": false,
+      "confidence": 0.7177687733534724,
+      "nll": 1.4551363470411764,
+      "brier": 1.1053033653336928,
+      "status": "distribution",
+      "probabilities": [
+        0.04886268402498576,
+        0.23336854262154186,
+        0.7177687733534724
+      ]
+    },
+    {
+      "id": "24f0edd72963238b29e5",
+      "group_id": "7e1eded68e74e9192d5d",
+      "family": "evidence_interpretation",
+      "gold_id": "supported",
+      "predicted_id": "insufficient",
+      "correct": false,
+      "confidence": 0.9974686566066261,
+      "nll": 7.7054892634679,
+      "brier": 1.994047557656769,
+      "status": "distribution",
+      "probabilities": [
+        0.9974686566066261,
+        0.002080995088368029,
+        0.0004503483050058633
+      ]
+    },
+    {
+      "id": "2ea043db8426be5a9d09",
+      "group_id": "c52eb6faac361c6941fc",
+      "family": "evidence_interpretation",
+      "gold_id": "insufficient",
+      "predicted_id": "supported",
+      "correct": false,
+      "confidence": 0.8956664900493205,
+      "nll": 2.4597680025871536,
+      "brier": 1.6389678385531379,
+      "status": "distribution",
+      "probabilities": [
+        0.8956664900493205,
+        0.018878735996415257,
+        0.08545477395426423
+      ]
+    }
+  ],
+  "limitations": [
+    "All gold rows count in accuracy, including missing/invalid/unparsed predictions.",
+    "Native decisions have no probability estimates; one-hot distributions are not fabricated.",
+    "Risk/coverage is descriptive; tied confidence values remain together.",
+    "Analytic event hard-label accuracy measures modal-class agreement, not observed-event accuracy."
+  ],
+  "paired_comparison": {
+    "metric": "mean_family_balanced_accuracy",
+    "difference": -0.054035567715458255,
+    "paired_source_group_bootstrap_95": [
+      -0.1286490683229814,
+      0.014427565898154082
+    ],
+    "source_groups": 256,
+    "samples": 1000,
+    "seed": 217,
+    "method": "Paired source-group bootstrap stratified by family; represented gold classes per draw"
+  }
+}
