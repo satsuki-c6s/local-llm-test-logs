@@ -8,7 +8,8 @@ OpenClaw 2026.7.1-2 (Linux・非 root・内部網と許可リストの中継・n
 
 - `s2-*` / `q9*` / `rec-*` — 推論は Ollama native `/api/chat`
 - `s2oai-*` — Ollama が読めないモデル用の読み替え。容器・課題・判定器・900 秒はそのままで、推論の口だけ
-  llama-server などの OpenAI 互換 `/v1/chat/completions` に替えた回です (経路が違うので `s2-*` とは並べません)
+  llama-server などの OpenAI 互換 `/v1/chat/completions` に替えた回です (経路が違うので `s2-*` とは並べません)。
+  サンプリング値は起動の値に合わせ、llm.asm の回には top_k がありません (各回の `result.json` を見てください)
 
 各フォルダの中身はシーズン1 と同じです。
 
