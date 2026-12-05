@@ -1,0 +1,12 @@
+{
+  "stage": 1,
+  "emulatedBudget": "24GB x 0.72 = 17.28GB -> MEM=0.53 on 32,607 MiB RTX 5090",
+  "serverEnv": { "MEM": 0.53, "CTXLEN": 65536, "TRUNCATE": 0, "ATTN_BACKEND": "triton" },
+  "startupLine": "max_total_num_tokens=51680, chunked_prefill_size=2048, max_prefill_tokens=16384, max_running_requests=6, context_len=65536, available_gpu_mem=13.82 GB",
+  "poolTokens": 51680,
+  "poolGe65536": false,
+  "vramMiBAfterStart": 19471,
+  "needle60kAttempt": { "targetTokens": 60000, "depthPct": 10, "promptTokens": 59969, "httpStatus": 400, "message": "Input length (59969 tokens) exceeds the maximum allowed length (51674 tokens). Use a shorter input or enable --allow-auto-truncate." },
+  "calibration": "2000文 = 42,879 tok (21.44 tok/文)",
+  "ranAt": "2026-08-25T01:52:00Z"
+}

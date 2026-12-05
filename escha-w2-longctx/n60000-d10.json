@@ -1,0 +1,16 @@
+{
+  "targetTokens": 60000,
+  "depthPct": 10,
+  "needle": "62407",
+  "sentences": 2799,
+  "promptTokens": 59969,
+  "withinTolerance": true,
+  "wallSec": 28.3,
+  "completionTokens": 6,
+  "tokPerSec": 0.2,
+  "answer": "62407",
+  "correct": true,
+  "vramMiBBefore": 21113,
+  "vramMiBAfter": 21115,
+  "ranAt": "2026-08-25T01:52:22.663Z"
+}

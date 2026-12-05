@@ -1,0 +1,1 @@
+{ "stage": "1-ext", "serverEnv": { "MEM": 0.55, "CTXLEN": 65536, "TRUNCATE": 0 }, "poolTokens": 59191, "maxRunningRequests": 7, "poolGe65536": false, "vramMiBAfterStart": 20061, "equivalent24GBCard": "0.55 x 32.6 = 17.9GB -> 24GB card MEM 0.75", "ranAt": "2026-08-25T01:58:00Z" }

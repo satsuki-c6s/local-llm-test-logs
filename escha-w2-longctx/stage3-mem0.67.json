@@ -1,0 +1,1 @@
+{ "stage": "3-ext", "serverEnv": { "MEM": 0.67, "CTXLEN": 131072, "MAXREQ": 1, "MAXMAMBA": 2, "CHUNK": 2048, "TRUNCATE": 0 }, "poolTokens": 130097, "poolGe131072": false, "availableGpuMemGB": 9.65, "ranAt": "2026-08-25T02:20:00Z" }

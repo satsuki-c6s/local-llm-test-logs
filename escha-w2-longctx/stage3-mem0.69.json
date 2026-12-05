@@ -1,0 +1,1 @@
+{ "stage": "3-ext", "serverEnv": { "MEM": 0.69, "CTXLEN": 131072, "MAXREQ": 1, "MAXMAMBA": 2, "CHUNK": 2048, "TRUNCATE": 0 }, "poolTokens": 139957, "poolGe131072": true, "availableGpuMemGB": 9.05, "equivalent24GBCard": "0.69 x 32.6 = 22.5GB -> 24GB card MEM 0.94 (author: 0.88 gave 141,431 on 4090)", "ranAt": "2026-08-25T02:25:00Z" }
