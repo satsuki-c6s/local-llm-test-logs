@@ -1,0 +1,207 @@
+[
+ {
+  "url": "https://adeac.jp/akashi-lib/texthtml/d100110/mp000010-100110/ht090020",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://dl.ndl.go.jp/info:ndljp/pid/2944130/1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://dl.ndl.go.jp/info:ndljp/pid/2944130/1）",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/BBFEB9EF2FC6FCCBDCA4CECBDCBDE9BBD2B8E1C0FE.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/CEF2BBCB2FCCC0BCA3B0CAB9DFA4CECAD4CEF1.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://ja.wikipedia.org/wiki/中央標準時",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://ja.wikipedia.org/wiki/告示",
+  "status": "unverified",
+  "detail": 429
+ },
+ {
+  "url": "https://ja.wikisource.org/wiki/本初子午線経度計算方及標準時ノ件",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://jjy.nict.go.jp/QandA/FAQ/jjy_qa.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://jjy.nict.go.jp/QandA/reference/chrono_table.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/119IO0000000051",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/128IO0000000167",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000091",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000162",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/415M60000080057",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://official.rikanenpyo.jp/posts/6495",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://ouj.repo.nii.ac.jp/record/8369/files/JA_ITUJ20080153.pdf",
+  "status": "unverified",
+  "detail": 406
+ },
+ {
+  "url": "https://rri.nict.go.jp/_assets/pdf/panf_JST.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.asj.or.jp/geppou/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.asj.or.jp/geppou/archive_open/1997/pdf/19971001c.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.digital.archives.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.digital.archives.go.jp/img.pdf/2461416",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.gutenberg.org/cache/epub/17759/pg17759.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.gutenberg.org/ebooks/17759",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nao.ac.jp/contents/about/regulations/naoj1-1.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/data/pamphlet/LF_j_2026.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/en/sts/history.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/en/sts/jst.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/pamphlet/TS_j-panf.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-01",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-01(02-01",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-03(02-03",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.nict.go.jp/sts/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/sts/history.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/sts/jjy.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html、403）",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/reiki_honbun/a724760001.html",
+  "status": "unverified",
+  "detail": 403
+ }
+]

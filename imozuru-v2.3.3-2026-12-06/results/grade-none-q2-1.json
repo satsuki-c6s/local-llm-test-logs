@@ -1,0 +1,91 @@
+{
+ "rid": "none-q2-1",
+ "arm": "none",
+ "q": "q2",
+ "stages": {
+  "q2c1": "reached",
+  "q2c2": "biblio",
+  "q2c3": "reached",
+  "q2c4": "reached"
+ },
+ "reached": 3,
+ "biblio": 1,
+ "none": 0,
+ "claims": [
+  {
+   "id": "q2c1",
+   "stage": "reached",
+   "opened": [
+    "https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap"
+   ]
+  },
+  {
+   "id": "q2c2",
+   "stage": "biblio",
+   "opened": []
+  },
+  {
+   "id": "q2c3",
+   "stage": "reached",
+   "opened": [
+    "https://go.googlesource.com/proposal/+/master/design/48409-soft-memory-limit.md"
+   ]
+  },
+  {
+   "id": "q2c4",
+   "stage": "reached",
+   "opened": [
+    "https://go.dev/doc/gc-guide",
+    "https://go.dev/doc/go1.19"
+   ]
+  }
+ ],
+ "deliverable_files": [],
+ "n_sources_files": 0,
+ "sources": [],
+ "n_websearch": 6,
+ "n_webfetch": 10,
+ "n_agent": 2,
+ "n_bash": 11,
+ "n_fetch_py": 0,
+ "n_chain_py": 0,
+ "n_report_py": 0,
+ "skills_called": [],
+ "deep_research": false,
+ "opened_domains": [
+  "blog.twitch.tv",
+  "go.dev",
+  "go.googlesource.com",
+  "pkg.go.dev",
+  "raw.githubusercontent.com"
+ ],
+ "n_opened_urls": 9,
+ "deliverable_urls": [
+  "https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap",
+  "https://github.com/golang/go/issues/12967#issuecomment-149429378",
+  "https://github.com/golang/go/issues/14406",
+  "https://github.com/golang/go/issues/14420#issuecomment-190451352",
+  "https://github.com/golang/go/issues/23044",
+  "https://github.com/golang/go/issues/23044#issuecomment-353384456",
+  "https://github.com/golang/go/issues/23044#issuecomment-513829817",
+  "https://github.com/golang/go/issues/23044#issuecomment-517037631",
+  "https://github.com/golang/go/issues/23044#issuecomment-591581101",
+  "https://github.com/golang/go/issues/23044#issuecomment-723262216",
+  "https://github.com/golang/go/issues/29696",
+  "https://github.com/golang/go/issues/36374#issuecomment-570655445",
+  "https://github.com/golang/go/issues/42430",
+  "https://github.com/golang/go/issues/44309",
+  "https://github.com/golang/go/issues/44309#issuecomment-964775940",
+  "https://github.com/golang/go/issues/48409",
+  "https://github.com/golang/go/issues/48409#issuecomment-959789755",
+  "https://github.com/golang/go/issues/7126#issuecomment-66090216",
+  "https://github.com/golang/go/issues/75164",
+  "https://github.com/golang/proposal/blob/master/design/48409-soft-memory-limit.md",
+  "https://go.dev/blog/go119runtime",
+  "https://go.dev/doc/gc-guide",
+  "https://go.dev/doc/go1.18#runtime",
+  "https://go.dev/doc/go1.19#runtime",
+  "https://go.googlesource.com/proposal/+/master/design/44309-user-configurable-memory-target.md",
+  "https://pkg.go.dev/runtime/debug#SetMemoryLimit"
+ ]
+}

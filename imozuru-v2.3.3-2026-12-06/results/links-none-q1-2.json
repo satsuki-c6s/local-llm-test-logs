@@ -1,0 +1,432 @@
+[
+ {
+  "url": "http://commoncrawl.org",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://data.statmt.org/rsennrich/wmt16_",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "http://gluebenchmark.com",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://jalammar.github.io/illustrated-transformer/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://jmlr.org/papers/v21/20-074.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://nlp.seas.harvard.edu/2018/04/03/attention.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://nlp.stanford.edu/projects/nmt",
+  "status": "unverified",
+  "detail": "timed out"
+ },
+ {
+  "url": "http://proceedings.mlr.press/v119/liu20n.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://super.gluebenchmark.com",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://torch.ch",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://www.incompleteideas.net/IncIdeas/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://www.mattmahoney.net/dc/text.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://aclanthology.org/2021.naacl-main.112",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://aclanthology.org/2022",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://aclanthology.org/D18-2012",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://aclanthology.org/W04-1013",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1705.03122",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1706.03762",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1803.02155",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1810.04805",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1901.02860",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1910.10683",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1912.12333",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2104.09864",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2104.09864v1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2104.09864v5",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2108.12409",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2212.10554",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2306.15595",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2309.00071",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://blog",
+  "status": "dead",
+  "detail": "[Errno 11001] getaddrinfo failed"
+ },
+ {
+  "url": "https://blog.eleuther.ai/rotary-embeddings/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://cloud.google.com/tpu/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://cloudplatform.googleblog.com/2018/06/Cloud-",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://data.quora.com/First-Quora-Dataset-Release-Question-Pairs",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://dumps.wikimedia.org",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github",
+  "status": "dead",
+  "detail": "[Errno 11001] getaddrinfo failed"
+ },
+ {
+  "url": "https://github.com/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/QwenLM/Qwen-7B/blob/main/tech_memo.md",
+  "status": "unverified",
+  "detail": 429
+ },
+ {
+  "url": "https://github.com/ZhuiyiTechnology/roformer",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/bojone/rerope",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/ggerganov/llama.cpp/discussions/1965",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/google-research/bert/blob/master/multilingual.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/google-research/text-to-text-transfer-transformer",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/jcpeterson/openwebtext",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/jquesnelle/yarn",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/lucidrains/performer-pytorch",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/moses-smt/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/tensorflow/tensor2tensor",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/togethercomputer/RedPajama-Data",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://gluebenchmark.com/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://gluebenchmark.com/faq",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://gluebenchmark.com/leaderboard",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://huggingface.co/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://huggingface.co/conceptofmind/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://huggingface.co/docs/transformers/model_doc/roformer",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://huggingface.co/spaces/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kaiokendev",
+  "status": "dead",
+  "detail": "[Errno 11001] getaddrinfo failed"
+ },
+ {
+  "url": "https://kaiokendev.github",
+  "status": "dead",
+  "detail": "[Errno 11001] getaddrinfo failed"
+ },
+ {
+  "url": "https://kaiokendev.github.io/til",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kaiokendev.github.io/til#extending-context-to-8k",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kexue.fm/archives/8265",
+  "status": "unverified",
+  "detail": "timed out"
+ },
+ {
+  "url": "https://kipp.ly/blog/",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://openreview.net/forum?id=",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://openreview.net/forum?id=ByxRM0Ntvr",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://openreview.net/forum?id=H1eA7AEtvS",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://openreview.net/forum?id=Hke-WTVtwr",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://openreview.net/forum?id=R8sQPpGCv0",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://openreview.net/pdf?id=r1xMH1BtvB",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://proceedings.neurips.cc/paper/2017/file/",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2017/",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://pypi.org/project/langdetect/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.aclweb.org/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.aclweb.org/anthology/2020.emnlp-demos.6",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.aclweb.org/anthology/2020.findings-emnlp.298",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.kaggle.com/c/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.pydoc.io/pypi/tensor2tensor-1.5.7/autoapi/data_generators/generator_utils/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/14fgjqj/a_simple_way_to_",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/14lz7j5/ntkaware_",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/14lz7j5/ntkaware_scaled_rope_allows_llama_models_to_have/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tensorflow.org/datasets",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tensorflow.org/datasets/catalog/c4",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tensorflow.org/datasets/catalog/wikipedia",
+  "status": "ok",
+  "detail": 200
+ }
+]

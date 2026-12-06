@@ -1,0 +1,187 @@
+[
+ {
+  "url": "https://dl.ndl.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://dl.ndl.go.jp/info:ndljp/pid/2944130/1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://dl.ndl.go.jp/info:ndljp/pid/2959706/3",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://dl.ndl.go.jp/info:ndljp/pid/787996/267",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/BBD2B8E1C0FE.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://gendai.media/articles/-/56219",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/119IO0000000051",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/128IO0000000167",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000091",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000162",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/415M60000080057",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://prc.nao.ac.jp/prc_arc/arc_news/arc_news436.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://stelo.sakura.ne.jp/135e/nenpyo.htm",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.asj.or.jp/geppou/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.asj.or.jp/geppou/archive_open/1997/pdf/19971001c.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.bipm.org/en/committees/cg/cgpm/26-2018/resolution-2",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.digital.archives.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.gutenberg.org/cache/epub/17759/pg17759.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.jstage.jst.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.jstage.jst.go.jp/article/jshsme/22/0/22_13/_pdf/-char/ja",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.kobe-np.co.jp/news/sougou/202108/0014615441.shtml",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nao.ac.jp/news/blog/2021/20210610-time.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/en/sts/history.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/en/sts/jst.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/pamphlet/TS_j-panf.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-01",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-01(02-01",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-03",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-03(02-03",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.soumu.go.jp/main_content/000558742.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html（403。ブラウザで保存してもらう）",
+  "status": "ok",
+  "detail": 200
+ }
+]

@@ -1,0 +1,108 @@
+{
+ "1": {
+  "rid": "none-q3-1",
+  "q": "q3",
+  "files": [
+   "0da303aa\\dl\\imc.txt",
+   "0da303aa\\dl\\nictlaw.json",
+   "0da303aa\\src\\kisoku.json"
+  ]
+ },
+ "2": {
+  "rid": "none-q1-1",
+  "q": "q1",
+  "files": []
+ },
+ "3": {
+  "rid": "imozuru-q1-1",
+  "q": "q1",
+  "files": [
+   "62f6ae70\\research\\rope-origin\\digest.json",
+   "62f6ae70\\research\\rope-origin\\extracts.json",
+   "62f6ae70\\research\\rope-origin\\log.md",
+   "62f6ae70\\research\\rope-origin\\map.md"
+  ]
+ },
+ "4": {
+  "rid": "imozuru-q3-1",
+  "q": "q3",
+  "files": [
+   "79ab96be\\research\\japan-standard-time\\digest.json",
+   "79ab96be\\research\\japan-standard-time\\extracts.json",
+   "79ab96be\\research\\japan-standard-time\\log.md",
+   "79ab96be\\research\\japan-standard-time\\map.md"
+  ]
+ },
+ "5": {
+  "rid": "imozuru-q2-1",
+  "q": "q2",
+  "files": [
+   "1dd9b259\\research\\go-memory-ballast\\digest.json",
+   "1dd9b259\\research\\go-memory-ballast\\extracts.json",
+   "1dd9b259\\research\\go-memory-ballast\\log.md",
+   "1dd9b259\\research\\go-memory-ballast\\map.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\body12967.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\body14406.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\body16293.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\body19839.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\body5517.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\body7126.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\com12967.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\com14406.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\com16293.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\com19839.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\com5517.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\com7126.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-12967-api.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-14406-api.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-16293-api.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-19839-api.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-23044-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-29696-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-36374-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-44309-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-48409-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-5517-api.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-58106-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-7126-api.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-75164-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\converted\\go-issue-77587-comments.md",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c23044-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c23044-2.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c29696-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c36374-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c44309-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c44309-2.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c48409-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c48409-2.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c58106-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c75164-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\c77587-1.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e12967.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e14406.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e14420.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e16293.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e16432.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e18155.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e19494.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e19839.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e5517.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e5717.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\e7126.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\i12967.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\i14406.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\i16293.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\i19839.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\i5517.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\i7126.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\o10995.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\o8343.json",
+   "1dd9b259\\research\\go-memory-ballast\\dl-gh\\search-ballast.json"
+  ]
+ },
+ "6": {
+  "rid": "none-q2-1",
+  "q": "q2",
+  "files": []
+ }
+}

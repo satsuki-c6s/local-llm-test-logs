@@ -1,0 +1,222 @@
+[
+ {
+  "url": "https://arxiv.org/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1705.03122",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1706.03762",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1803.02155",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1901.02860",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1902.10197",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1910.10683",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/1912.12333",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2104.09864",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2104.09864v1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2108.12409",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2108.12409v1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2212.10554",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2306.15595v1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/abs/2309.00071",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://arxiv.org/pdf/2104.09864v1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://blog.eleuther.ai/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://blog.eleuther.ai/rotary-embeddings/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://doi.org/10.1016/j.neucom.2023.127063",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/huggingface/transformers/pull/24653",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/jquesnelle/scaled-rope/pull/1",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/jquesnelle/yarn",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/lucidrains/x-transformers/issues/171",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://hn.algolia.com/api/v1/search?query=NTK-aware%20scaled%20RoPE&tags=story",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://huggingface.co/kaiokendev/superhot-13b-8k-no-rlhf-test/commits/main",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kaiokendev.github.io/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kaiokendev.github.io/context",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kaiokendev.github.io/til",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kaiokendev.github.io/til#extending-context-to-8k",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://kexue.fm/",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/8130",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/8231",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/8265",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/9431",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/9603",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/9675",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/9706",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://kexue.fm/archives/9708",
+  "status": "unverified",
+  "detail": "RemoteDisconnected('Remote end closed connection without response')"
+ },
+ {
+  "url": "https://kexue.fm/archives/9948",
+  "status": "unverified",
+  "detail": "timed out"
+ },
+ {
+  "url": "https://news.ycombinator.com/item?id=36529202",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://news.ycombinator.com/item?id=36634455",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.reddit.com/r/LocalLLaMA/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/14lz7j5/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.reddit.com/r/LocalLLaMA/comments/14mrgpr/",
+  "status": "ok",
+  "detail": 200
+ }
+]

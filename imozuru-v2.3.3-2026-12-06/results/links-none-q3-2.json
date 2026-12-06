@@ -1,0 +1,137 @@
+[
+ {
+  "url": "http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=7,0,0,0",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://jjy.nict.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://www.macromedia.com/go/getflashplayer",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "http://www.pgdp.net",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://hourei.ndl.go.jp/simple/detail?lawId=0000000457",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://ja.wikipedia.org/wiki/日本標準時",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://ja.wikisource.org/wiki/明治二十八年勅令第百六十七號標準時ニ關スル件中改正ノ件",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://ja.wikisource.org/wiki/本初子午線經度計算方及標準時ノ件",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/119IO0000000051",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/128IO0000000167",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000091",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000162",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/api/1/lawdata/415M60000080057",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://rri.nict.go.jp/_assets/pdf/panf_JST.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.bipm.org/en/committees/cc/wg/wgpsfs.html",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://www.googletagmanager.com/gtm.js?id=",
+  "status": "unverified",
+  "detail": 400
+ },
+ {
+  "url": "https://www.googletagmanager.com/ns.html?id=GTM-KV8TSHDH",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.gutenberg.org/cache/epub/17759/pg17759.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.microsemi.com/product-directory/cesium-frequency-",
+  "status": "unverified",
+  "detail": "TimeoutError('The read operation timed out')"
+ },
+ {
+  "url": "https://www.nict.go.jp/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/JST/JST5.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-01%2802-01%29.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www2.nict.go.jp/common/image/logo-org-0200x0040-ja-alpha.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www2.nict.go.jp/common/image/logo-org-0200x0040-ja.png",
+  "status": "ok",
+  "detail": 200
+ }
+]

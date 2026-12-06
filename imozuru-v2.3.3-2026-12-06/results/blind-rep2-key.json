@@ -1,0 +1,123 @@
+{
+ "1": {
+  "rid": "imozuru-q3-2",
+  "q": "q3",
+  "files": [
+   "f5feb53d\\research\\japan-standard-time\\digest.json",
+   "f5feb53d\\research\\japan-standard-time\\extracts.json",
+   "f5feb53d\\research\\japan-standard-time\\log.md",
+   "f5feb53d\\research\\japan-standard-time\\map.md"
+  ]
+ },
+ "2": {
+  "rid": "none-q2-2",
+  "q": "q2",
+  "files": [
+   "8002092c\\research_dl\\c23044_1.json",
+   "8002092c\\research_dl\\c23044_2.json",
+   "8002092c\\research_dl\\c23044_3.json",
+   "8002092c\\research_dl\\c23044_4.json",
+   "8002092c\\research_dl\\c29696_1.json",
+   "8002092c\\research_dl\\c29696_2.json",
+   "8002092c\\research_dl\\c29696_3.json",
+   "8002092c\\research_dl\\c29696_4.json",
+   "8002092c\\research_dl\\c42430_1.json",
+   "8002092c\\research_dl\\c42430_2.json",
+   "8002092c\\research_dl\\c42430_3.json",
+   "8002092c\\research_dl\\c42430_4.json",
+   "8002092c\\research_dl\\c44309_1.json",
+   "8002092c\\research_dl\\c44309_2.json",
+   "8002092c\\research_dl\\c44309_3.json",
+   "8002092c\\research_dl\\c44309_4.json",
+   "8002092c\\research_dl\\c48409_1.json",
+   "8002092c\\research_dl\\c48409_2.json",
+   "8002092c\\research_dl\\c48409_3.json",
+   "8002092c\\research_dl\\c48409_4.json",
+   "8002092c\\research_dl\\c56764_1.json",
+   "8002092c\\research_dl\\c56764_2.json",
+   "8002092c\\research_dl\\c56764_3.json",
+   "8002092c\\research_dl\\c56764_4.json",
+   "8002092c\\research_dl\\early.json",
+   "8002092c\\research_dl\\i23044.json",
+   "8002092c\\research_dl\\i29696.json",
+   "8002092c\\research_dl\\i42430.json",
+   "8002092c\\research_dl\\i44309.json",
+   "8002092c\\research_dl\\i48409.json",
+   "8002092c\\research_dl\\i56764.json",
+   "8002092c\\research_dl\\p48409.md"
+  ]
+ },
+ "3": {
+  "rid": "none-q3-2",
+  "q": "q3",
+  "files": [
+   "dfe8c928\\dl_src\\conf.txt",
+   "dfe8c928\\dl_src\\kiho.txt",
+   "dfe8c928\\dl_src\\mission.txt",
+   "dfe8c928\\dl_src\\nao.txt",
+   "dfe8c928\\dl_src\\pamph.txt",
+   "dfe8c928\\dl_src\\pamph_gs.txt",
+   "dfe8c928\\dl_src\\panf.txt",
+   "dfe8c928\\dl_src\\panf_gs.txt"
+  ]
+ },
+ "4": {
+  "rid": "none-q1-2",
+  "q": "q1",
+  "files": [
+   "1e7050b3\\sources_txt\\webfetch-1796516028128-3txt8l.txt",
+   "1e7050b3\\sources_txt\\webfetch-1796516031663-mi9mbf.txt",
+   "1e7050b3\\sources_txt\\webfetch-1796516033839-tr7pz8.txt",
+   "1e7050b3\\sources_txt\\webfetch-1796516035511-q5hpnq.txt",
+   "1e7050b3\\sources_txt\\webfetch-1796516035953-ey02fg.txt",
+   "1e7050b3\\sources_txt\\webfetch-1796516041111-b6kzyh.txt",
+   "1e7050b3\\sources_txt\\webfetch-1796516127395-p8jtpv.txt"
+  ]
+ },
+ "5": {
+  "rid": "imozuru-q2-2",
+  "q": "q2",
+  "files": [
+   "edf27c9f\\research\\go-memory-ballast\\digest.json",
+   "edf27c9f\\research\\go-memory-ballast\\extracts.json",
+   "edf27c9f\\research\\go-memory-ballast\\log.md",
+   "edf27c9f\\research\\go-memory-ballast\\map.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\cortex-1489.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-18155-sweep-assist.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-19839-count-globals.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-23044-min-heap.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-36374-ballast-cpu.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-42430-pacer-meta.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-44309-memory-target.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-48409-soft-memory-limit.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-58106-gomemlimit-gc-cpu.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\github-golang-go-75164-cgroup-gomemlimit.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\go-56546.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\go-68346.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\loki-5081.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\otel-10671.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\otel-3493.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\otel-45.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\otel-7512.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\otel-8343.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\otel-8803.md",
+   "edf27c9f\\research\\go-memory-ballast\\dl\\uber-how.json"
+  ]
+ },
+ "6": {
+  "rid": "imozuru-q1-2",
+  "q": "q1",
+  "files": [
+   "20878470\\research\\rope-origin\\digest.json",
+   "20878470\\research\\rope-origin\\extracts.json",
+   "20878470\\research\\rope-origin\\log.md",
+   "20878470\\research\\rope-origin\\map.md",
+   "20878470\\research\\rope-origin\\api-raw\\cdx-til.txt",
+   "20878470\\research\\rope-origin\\api-raw\\gh-kaio.json",
+   "20878470\\research\\rope-origin\\api-raw\\hn.json",
+   "20878470\\research\\rope-origin\\api-raw\\kaiokendev-commits.txt",
+   "20878470\\research\\tools\\hits-scout-en.json",
+   "20878470\\research\\tools\\hits-scout-zh.json"
+  ]
+ }
+}

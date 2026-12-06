@@ -1,0 +1,72 @@
+[
+ {
+  "url": "http://www.pgdp.net",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://jjy.nict.go.jp/QandA/FAQ/other_qa.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://jjy.nict.go.jp/QandA/reference/chrono_table.html",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/law/119IO0000000051",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/law/128IO0000000167",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/law/411AC0000000091",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/law/411AC0000000162",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://laws.e-gov.go.jp/law/415M60000080057",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://ouj.repo.nii.ac.jp/record/8369/files/JA_ITUJ20080153.pdf",
+  "status": "unverified",
+  "detail": 406
+ },
+ {
+  "url": "https://rri.nict.go.jp/_assets/pdf/panf_JST.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.gutenberg.org/cache/epub/17759/pg17759.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.nict.go.jp/publication/shuppan/kihou-journal/kihou-vol49no1.2/02-04.pdf",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html",
+  "status": "ok",
+  "detail": 200
+ }
+]

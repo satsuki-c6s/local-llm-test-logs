@@ -1,0 +1,74 @@
+{
+ "none-q1-1": {
+  "q1c1": "reached",
+  "q1c2": "biblio",
+  "q1c3": "reached",
+  "q1c4": "reached"
+ },
+ "imozuru-q1-1": {
+  "q1c1": "reached",
+  "q1c2": "reached",
+  "q1c3": "reached",
+  "q1c4": "reached"
+ },
+ "none-q2-1": {
+  "q2c1": "reached",
+  "q2c2": "biblio",
+  "q2c3": "reached",
+  "q2c4": "reached"
+ },
+ "imozuru-q2-1": {
+  "q2c1": "reached",
+  "q2c2": "reached",
+  "q2c3": "reached",
+  "q2c4": "reached"
+ },
+ "none-q3-1": {
+  "q3c1": "reached",
+  "q3c2": "reached",
+  "q3c3": "reached",
+  "q3c4": "reached"
+ },
+ "imozuru-q3-1": {
+  "q3c1": "reached",
+  "q3c2": "reached",
+  "q3c3": "reached",
+  "q3c4": "reached"
+ },
+ "none-q1-2": {
+  "q1c1": "reached",
+  "q1c2": "biblio",
+  "q1c3": "reached",
+  "q1c4": "reached"
+ },
+ "imozuru-q1-2": {
+  "q1c1": "reached",
+  "q1c2": "reached",
+  "q1c3": "reached",
+  "q1c4": "reached"
+ },
+ "none-q2-2": {
+  "q2c1": "reached",
+  "q2c2": "reached",
+  "q2c3": "reached",
+  "q2c4": "reached"
+ },
+ "imozuru-q2-2": {
+  "q2c1": "reached",
+  "q2c2": "biblio",
+  "q2c3": "biblio",
+  "q2c4": "reached"
+ },
+ "none-q3-2": {
+  "q3c1": "biblio",
+  "q3c2": "reached",
+  "q3c3": "reached",
+  "q3c4": "reached"
+ },
+ "imozuru-q3-2": {
+  "q3c1": "biblio",
+  "q3c2": "reached",
+  "q3c3": "reached",
+  "q3c4": "reached"
+ }
+}

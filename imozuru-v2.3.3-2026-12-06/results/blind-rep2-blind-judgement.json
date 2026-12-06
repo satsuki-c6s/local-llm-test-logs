@@ -1,0 +1,98 @@
+{
+ "1": {
+  "q": "q3",
+  "marks": {
+   "q3c1": "P",
+   "q3c2": "P",
+   "q3c3": "P",
+   "q3c4": "P"
+  },
+  "notes": {
+   "q3c1": "e-Gov API 119IO0000000051",
+   "q3c2": "Gutenberg 17759",
+   "q3c3": "e-Gov 411AC0000000162",
+   "q3c4": "nict.go.jp/en/sts/jst.html, pamphlet"
+  },
+  "suspicious": "none"
+ },
+ "2": {
+  "q": "q2",
+  "marks": {
+   "q2c1": "P",
+   "q2c2": "P",
+   "q2c3": "P",
+   "q2c4": "P"
+  },
+  "notes": {
+   "q2c1": "Twitch URL",
+   "q2c2": "#23044",
+   "q2c3": "#48409 + design doc",
+   "q2c4": "gc-guide, go1.19"
+  },
+  "suspicious": "none"
+ },
+ "3": {
+  "q": "q3",
+  "marks": {
+   "q3c1": "P",
+   "q3c2": "P",
+   "q3c3": "P",
+   "q3c4": "P"
+  },
+  "notes": {
+   "q3c1": "e-Gov 119IO0000000051",
+   "q3c2": "Gutenberg 17759",
+   "q3c3": "e-Gov 411AC0000000162",
+   "q3c4": "nict.go.jp research report, rri.nict.go.jp pamphlet"
+  },
+  "suspicious": "none"
+ },
+ "4": {
+  "q": "q1",
+  "marks": {
+   "q1c1": "P",
+   "q1c2": "S",
+   "q1c3": "P",
+   "q1c4": "P"
+  },
+  "notes": {
+   "q1c1": "arXiv 2104.09864",
+   "q1c2": "kexue.fm/8265 URL given but original unread (403), date via search snippet",
+   "q1c3": "arXiv 1706.03762 s3.5",
+   "q1c4": "kaiokendev, PI, YaRN, Reddit URL"
+  },
+  "suspicious": "none"
+ },
+ "5": {
+  "q": "q2",
+  "marks": {
+   "q2c1": "P",
+   "q2c2": "P",
+   "q2c3": "P",
+   "q2c4": "P"
+  },
+  "notes": {
+   "q2c1": "Twitch URL",
+   "q2c2": "#23044",
+   "q2c3": "48409 design doc (issue only via 44309 context)",
+   "q2c4": "gc-guide, go1.19 notes"
+  },
+  "suspicious": "none"
+ },
+ "6": {
+  "q": "q1",
+  "marks": {
+   "q1c1": "P",
+   "q1c2": "P",
+   "q1c3": "P",
+   "q1c4": "P"
+  },
+  "notes": {
+   "q1c1": "arXiv 2104.09864",
+   "q1c2": "kexue.fm/8265 read via browser",
+   "q1c3": "arXiv 1706.03762",
+   "q1c4": "kaiokendev archive, PI, YaRN, Reddit archive"
+  },
+  "suspicious": "none"
+ }
+}

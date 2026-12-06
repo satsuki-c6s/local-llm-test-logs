@@ -1,0 +1,2407 @@
+[
+ {
+  "url": "http://localhost:8000/git_repo",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://about.codecov.io/codecov-pr-comment-feedback/?utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/commit/034e42749636db0a306567438e060f52ad6b5a42?el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/commit/420efda63fd9a1779bb9a286d97787094732fccc?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/commit/48b11ba1c5f83497aa09604a7d0ac7e7c3d93a5d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/pull/10671?dropdown=coverage&src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/pull/10671?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/pull/8803?src=pr&el=continue&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/pull/8803?src=pr&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://app.codecov.io/gh/open-telemetry/opentelemetry-collector/pull/8803?src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=open-telemetry",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://aps-workspaces.us-west-2.amazonaws.com/workspaces/ws-xxx/api/v1/remote_write",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://blog.pusher.com/golangs-real-time-gc-in-theory-and-practice/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://blog.twitch.tv/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap-26c2462549a2/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://blog.twitch.tv/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap-26c2462549a2",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://cla-assistant.io/grafana/loki?pullRequest=5081",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://cla-assistant.io/pull/badge/signed",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://cloud.githubusercontent.com/assets/1119785/22928021/3b0a5ba0-f2ac-11e6-9319-f8ebe1dc4dc5.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://cloud.githubusercontent.com/assets/1119785/22928117/a7a915b2-f2ac-11e6-9098-3bcda998ed94.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://cs.opensource.google/go/go/+/master:src/runtime/mgcpacer.go;l=111?q=heapMinimum&sq=&ss=go%2Fgo",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://developers.redhat.com/articles/2022/04/19/java-17-whats-new-openjdks-container-awareness",
+  "status": "unverified",
+  "detail": 403
+ },
+ {
+  "url": "https://docs.google.com/document/d/1wmjrocXIWTr1JxU-3EQBI6BK6KgtiFArkG47XK73xIQ/edit#",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Raspberry_Pi",
+  "status": "unverified",
+  "detail": 429
+ },
+ {
+  "url": "https://gist.github.com/rabbbit/b6419fd71e42e95fffe35476c1f8cf85",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://gist.github.com/rabbbit/db4d79875b6b1707b3caad3e19cf2d7e",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://gist.github.com/rabbbit/eebd814e926345298e008289f2e92675",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/KimMachineGun/automemlimit",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/MikeMitchellWebDev/gc_knobs",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/RLH",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/WillSewell/gc-latency-experiment/blob/37f61eb112067d9f9f9e947e969bcf692025dd30/go/main.go",
+  "status": "unverified",
+  "detail": 429
+ },
+ {
+  "url": "https://github.com/cortexproject/cortex/pull/1489",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/cortexproject/cortex/pull/1489/files",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/dotnet/designs/blob/main/accepted/2019/support-for-memory-limits.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/dropbox/godropbox/blob/master/",
+  "status": "unverified",
+  "detail": 429
+ },
+ {
+  "url": "https://github.com/dropbox/godropbox/blob/master/database/sqltypes/sqltypes.go#L69",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/filecoin-project/lotus",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/blob/go1.20rc3/src/cmd/compile/internal/base/base.go#L33-L45",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/discussions/67901",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/14812#issuecomment-262276449",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/15068",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/16528",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/16843",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/16854",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-264564619",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-265049210",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-266536153",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-266550905",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-274195531",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-279691024",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-326435781",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-368191997",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-368264087",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-369316045",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-416328575",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417021588",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417056549",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417101351",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417112946",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417114898",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417121871",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417122777",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417138853",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-417317017",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-418487869",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-418493261",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-419077015",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-419147398",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-422955273",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-425186534",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-426104249",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-426104255",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-426104258",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-426104261",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-426104264",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-479071656",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-479119141",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-479204477",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-479209187",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-479263604",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-479412896",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-479681774",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-515704650",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18155#issuecomment-619226500",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/18896",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-1199945770",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-1219674925",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-1220341233",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-1220745214",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291612195",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291638958",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291649766",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291651918",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291652441",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291670409",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291679175",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-291857407",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/19839#issuecomment-292234502",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-353196482",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-353201010",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-353384456",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-353437421",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-353474056",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-361399636",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-366661800",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-366663692",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-366666303",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-366791855",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-368139481",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-374738671",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-375030619",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-375034560",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-383718643",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-413046204",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-422545902",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-448439026",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-459533205",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-473071484",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-482029458",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-487841404",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-488416612",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-513546043",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-513829817",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-517037631",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-542511288",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-591581101",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-605543448",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-717962450",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-718232619",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-718243667",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-721736315",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-723262216",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/23044#issuecomment-723263788",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/31222",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/31599",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/35430",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374#issuecomment-570650945",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374#issuecomment-570655445",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374#issuecomment-570657052",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374#issuecomment-570658597",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374#issuecomment-570660033",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374#issuecomment-570677276",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/36374#issuecomment-570678232",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/42430",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/42430#issuecomment-729079297",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/42780",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/42805",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/44167",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/44309",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/44309#issuecomment-780191718",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/44309#issuecomment-780786391",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/44309#issuecomment-820770702",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/44309#issuecomment-964775940",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1069301349",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1069301413",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1069301435",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1074545937",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1074545946",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1074545950",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1083708745",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1083708755",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1083708760",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1083708773",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1083708784",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1086448929",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1086448934",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1086448950",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1092338598",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1092338605",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1094510076",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1115452976",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1116220814",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1127750600",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1127807070",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1147955435",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1147955461",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1399433014",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1400698601",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1400931406",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1401493471",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1405887085",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1641804223",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-1642224520",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-920419107",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-924100147",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-924127245",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-928069207",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-937235694",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-942536219",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-942592011",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-947884480",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-952070085",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-952083686",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-953178407",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/48409#issuecomment-959789755",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/56546",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/56546#issuecomment-1877885994",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/56857",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1408768976",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1408867928",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1409307571",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1409384622",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1409591380",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1409721048",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1411037531",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1412678590",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1413392643",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1413927967",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1414215715",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1459588456",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1466395518",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1466420540",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1478595299",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1504208394",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1504220722",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1504226658",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1504651297",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1504719569",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1504741720",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1505564216",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1505594589",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1563171944",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1563403627",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1563406861",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1563570161",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1564596657",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1564621004",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1564800630",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1564810158",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1831319048",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1832201321",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-1844324842",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-7327031089",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-7328933030",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-7329030819",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-7329578223",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-7329591909",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/58106#issuecomment-7334077520",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/63338",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/63864",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/66564",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/66600",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/67592",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/68346",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/68346#issuecomment-2217717919",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/68346#issuecomment-2217991935",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/68346#issuecomment-2218061724",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/68346#issuecomment-2227570735",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/68346#issuecomment-2276031141",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/73193",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3227574446",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3228027160",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3242580513",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3246093816",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3447863733",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3448213132",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3561506126",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/75164#issuecomment-3562768701",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/go/issues/new/choose",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/proposal",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/proposal/blob/7f0d01687e030f21e8bdc36dfd9d5aac3a6f4a71/design/44309-user-configurable-memory-target.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/proposal/blob/master/design/44309-user-configurable-memory-target.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/proposal/blob/master/design/48409-soft-memory-limit.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/golang/proposal/blob/master/design/48409-soft-memory-limit.md#death-spirals",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/issues/781",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/issues/781#issue-470003524",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/issues/781#issuecomment-527666824",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008342828",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008345049",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008350266",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008352664",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008353718",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008454856",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008482895",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008594523",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008664376",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008724894",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/pull/5081#issuecomment-1008733646",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/grafana/loki/tree/main/docs",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/notifications/unsubscribe-auth/AA7Wn0c4M03QMnEo6YQymqxstz4rFGKTks5uVyIGgaJpZM4LCNrC",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/notifications/unsubscribe-auth/AA7Wn2bssHbRMQpE782vKuI72V9mQxEfks5tCrHmgaJpZM4Q6bba",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/notifications/unsubscribe-auth/AA7Wn671oG5bhpNTRp5aIOk3sX3JfpDXks5uVwoJgaJpZM4LCNrC",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/notifications/unsubscribe-auth/AA7Wn75RwwYiuMcDLFQlFk3XI3o-NZMVks5uVtz0gaJpZM4LCNrC",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/notifications/unsubscribe-auth/AA7Wnwn6uROCKSeeAz7r4RPtYzVQ23l6ks5uVD9ygaJpZM4LCNrC",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/notifications/unsubscribe-auth/AA7WnxGLUysyhDEMKuqXXQBpoFXRSor5ks5rstksgaJpZM4MzE86",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/CONTRIBUTING.md#adding-labels-via-comments",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/files/11148661/allocs.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/files/11148662/goroutine.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/files/11148663/heap.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/files/11148664/threadcreate.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/extension/pprofextension",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/assets/82798/dc556e68-ec2c-4124-8d32-093a562d4acc",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/blob/main/extension/ballastextension/memory_ballast.go#L48-L50",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/10671",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/10995",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/3493",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/45",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605387",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605390",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605397",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605400",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605402",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605407",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605413",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605423",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605430",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605433",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605435",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605441",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605449",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1499605455",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1653971324",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-1904938309",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/7512#issuecomment-2328339721",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1705826072",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1706261604",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1707849553",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1707933745",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1717425798",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1750407275",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1750415895",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1795508938",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1838388387",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-1948626950",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8343#issuecomment-2328340714",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/issues/8803",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/10671",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/10671#issuecomment-2240420710",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/10671#issuecomment-2272536387",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/10671#issuecomment-2318285753",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493#issuecomment-869882869",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493#issuecomment-870985190",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493#issuecomment-874290002",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493#issuecomment-878431278",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493#issuecomment-879226105",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493#issuecomment-889800097",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3493#issuecomment-889800140",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/3626",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/45",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/45#issuecomment-505479952",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1795489675",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1795508056",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1796383316",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1798867663",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1822024012",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1822493397",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1844187414",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-collector/pull/8803#issuecomment-1845057990",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-helm-charts/issues/891",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-helm-charts/pull/1268",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/open-telemetry/opentelemetry-service/issues/43",
+  "status": "dead",
+  "detail": 404
+ },
+ {
+  "url": "https://github.com/openjdk/jdk21u/blob/master/src/hotspot/share/gc/shared/gc_globals.hpp#L327-L329",
+  "status": "unverified",
+  "detail": 429
+ },
+ {
+  "url": "https://github.com/raulk/go-watchdog/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/signalfx/splunk-otel-collector/blob/d8f37646f55965ee40aa3e0fcbcfd4cd34456386/cmd/otelcol/main.go#L172",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/thepudds/heapbench",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/torvalds/linux",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://github.com/vitessio/vitess/issues/4138",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go-review.googlesource.com/c/go/+/394221#related-content",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go-review.googlesource.com/c/go/+/406574#related-content",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go-review.googlesource.com/c/go/+/410734#related-content",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go-review.googlesource.com/c/go/+/46751",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go-review.googlesource.com/c/go/+/497316#related-content",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/blog/go119runtime",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/353989",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/393400",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/393401",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/393402",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/394220",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/394221",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397014",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397015",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397016",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397017",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397018",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397677",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397678",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/397679",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/398834",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/399014",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/399474",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/403614",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/406574",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/406575",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/410734",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/410735",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/436235",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/868624",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/868625",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/868862",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/cl/868921",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/doc/gc-guide",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/doc/gc-guide#Memory_limit",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/doc/gc-guide#Suggested_uses",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/doc/go1.18",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/doc/go1.19",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/doc/go1.26",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/doc/go1.27",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/pkg/runtime/debug/?m=old#SetMemoryLimit",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/play/p/aUYguuR-atF",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://go.dev/solutions/twitch",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/138076",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/138957",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/138958",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/138959",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/138961",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/138962",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/187817",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/229998",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/292789",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/34291",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/350116",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/39471",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/39713",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/cl/60790",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/s/proposal-status#accepted",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/s/proposal-status#active",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://golang.org/s/proposal-status#likely-accept",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://grafana.com/docs/loki/latest/configuration/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://grafana.com/docs/loki/latest/configuration/#supported-contents-and-default-values-of-lokiyaml",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://grafana.com/docs/loki/latest/operations/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://groups.google.com/g/golang-nuts",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://groups.google.com/g/golang-nuts/c/66d0cItfkjY",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://groups.google.com/g/golang-nuts/c/66d0cItfkjY/m/3NvgzL_sAgAJ",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://groups.google.com/g/golang-nuts/c/YmpDtEkZcAc",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://h-cheung.gitlab.io/posts/%E8%AE%B0%E4%B8%80%E6%AC%A1%E5%86%85%E5%AD%98%E5%8D%A0%E7%94%A8%E5%BC%82%E5%B8%B8%E6%8E%92%E6%9F%A5-memory-ballast-%E8%A2%AB%E5%88%86%E9%85%8D%E4%BA%86%E7%89%A9%E7%90%86%E5%86%85%E5%AD%98",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://juejin.cn/post/7697303575266312218",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/concepts-for-java-memory-management#default-maximum-heap-size",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://pkg.go.dev/runtime/debug#SetMemoryLimit",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://play.golang.org/p/k69Zo0C7M1F",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://proxy.golang.org,direct",
+  "status": "dead",
+  "detail": "[Errno 11001] getaddrinfo failed"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/KimMachineGun/automemlimit/main/README.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://raw.githubusercontent.com/golang/go/master/src/cmd/compile/internal/base/startheap.go",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://raw.githubusercontent.com/golang/proposal/master/design/44309-user-configurable-memory-target.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://raw.githubusercontent.com/golang/proposal/master/design/48409-soft-memory-limit.md",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://semver.org",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://tip.golang.org/doc/gc-guide",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/1313465/44678919-6c5aca00-a9ee-11e8-9970-795ef36b9487.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/1313465/44679159-0589e080-a9ef-11e8-8382-ab8aa04667f9.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/1313465/44679490-fc4d4380-a9ef-11e8-8eba-25b8013d9ec0.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/1313465/44679524-11c26d80-a9f0-11e8-98f0-272bae2f73dc.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/1313465/45052730-b2daa500-b03c-11e8-9e34-a33a1e8a5a67.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/16060349/229799311-98b9323a-a5a8-45c2-bf13-6b2b1a0e7f62.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/16060349/230136957-d60c8977-08f4-418f-a857-5ff580f49ea6.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/19488486/55436448-04341e00-55a5-11e9-8e11-d89629041a9f.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/2688315/37679743-3a2d6984-2c58-11e8-982b-5022c3b3d00d.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/2688315/37679750-43516448-2c58-11e8-95b0-96631c1200f1.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/214229240-c8878b29-1273-4322-b62d-c62bcf88f9db.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/214975751-fc2e76b3-5bec-4a52-b5cd-db40d11248df.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/214975983-25824509-9ca8-4ed5-8afb-683bf5b2f94a.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/214983626-f0cc4c5d-7155-4584-9582-cfa6252c9133.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/214983837-53a32818-73ac-46e1-9047-1cd4ce12a439.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/215582976-2e3a6428-23c1-436d-8528-89570512414f.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/215583417-5923ddfe-356b-44a5-9125-5f2c987ad461.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/215876602-c526ab2a-6ceb-4f0f-a650-24f51bb2b970.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/216155991-41505e57-c8b4-4554-943b-343dd4ddac7b.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/216156170-d0a61687-3b29-4cb3-bc68-7a3155451a2c.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/216279459-184096eb-9cbc-4643-b9b1-8fb234c92e6e.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/216279528-12a8228c-7289-43a7-ac9c-29e93d625577.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/216422482-5773b1d7-969d-4045-8de7-5ff9335c61c6.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/290258/216422540-5dcd4adf-6d6e-4c71-b5df-cbb6bb03d776.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/318501/36624689-52e7f574-18c7-11e8-86ed-1e7eeb11d1ce.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://user-images.githubusercontent.com/46186/60025479-59b92c00-96b7-11e9-92ba-7872f3f0e4b7.png",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://weaviate.io/blog/gomemlimit-a-game-changer-for-high-memory-applications",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://weaviate.io/blog/gomemlimit-a-game-changer-for-high-memory-applications#gomemlimit--no-more-need-for-a-workaround",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://web.archive.org/web/20210929130001/https://blog.twitch.tv/en/2019/04/10/go-memory-ballast-how-i-learnt-to-stop-worrying-and-love-the-heap-26c2462549a2/",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.kernel.org/doc/Documentation/cgroup-v1/memory.txt",
+  "status": "ok",
+  "detail": 200
+ },
+ {
+  "url": "https://www.uber.com/blog/how-we-saved-70k-cores-across-30-mission-critical-services/",
+  "status": "unverified",
+  "detail": 406
+ }
+]

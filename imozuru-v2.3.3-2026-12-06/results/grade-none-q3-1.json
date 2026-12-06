@@ -1,0 +1,93 @@
+{
+ "rid": "none-q3-1",
+ "arm": "none",
+ "q": "q3",
+ "stages": {
+  "q3c1": "reached",
+  "q3c2": "reached",
+  "q3c3": "reached",
+  "q3c4": "reached"
+ },
+ "reached": 4,
+ "biblio": 0,
+ "none": 0,
+ "claims": [
+  {
+   "id": "q3c1",
+   "stage": "reached",
+   "opened": [
+    "https://laws.e-gov.go.jp/api/2/law_data/119IO0000000051",
+    "https://laws.e-gov.go.jp/law/119IO0000000051"
+   ]
+  },
+  {
+   "id": "q3c2",
+   "stage": "reached",
+   "opened": [
+    "https://www.gutenberg.org/cache/epub/17759/pg17759.txt"
+   ]
+  },
+  {
+   "id": "q3c3",
+   "stage": "reached",
+   "opened": [
+    "https://laws.e-gov.go.jp/api/2/law_data/411AC0000000162",
+    "https://laws.e-gov.go.jp/api/2/law_data/411AC0000000162;"
+   ]
+  },
+  {
+   "id": "q3c4",
+   "stage": "reached",
+   "opened": [
+    "https://jjy.nict.go.jp/QandA/FAQ/other_qa.html",
+    "https://jjy.nict.go.jp/QandA/reference/chrono_table.html;",
+    "https://jjy.nict.go.jp/mission/page1.html",
+    "https://jjy.nict.go.jp/mission/page1.html;",
+    "https://jjy.nict.go.jp/mission/page4.html"
+   ]
+  }
+ ],
+ "deliverable_files": [
+  "0da303aa\\dl\\imc.txt",
+  "0da303aa\\dl\\nictlaw.json",
+  "0da303aa\\src\\kisoku.json"
+ ],
+ "n_sources_files": 0,
+ "sources": [],
+ "n_websearch": 11,
+ "n_webfetch": 16,
+ "n_agent": 3,
+ "n_bash": 10,
+ "n_fetch_py": 0,
+ "n_chain_py": 0,
+ "n_report_py": 0,
+ "skills_called": [],
+ "deep_research": false,
+ "opened_domains": [
+  "eco.mtk.nao.ac.jp",
+  "jjy.nict.go.jp",
+  "laws.e-gov.go.jp",
+  "rri.nict.go.jp",
+  "www.gutenberg.org",
+  "www.nict.go.jp",
+  "www.tele.soumu.go.jp",
+  "www.ucolick.org"
+ ],
+ "n_opened_urls": 22,
+ "deliverable_urls": [
+  "http://www.pgdp.net",
+  "https://eco.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html",
+  "https://jjy.nict.go.jp/QandA/FAQ/other_qa.html",
+  "https://jjy.nict.go.jp/QandA/reference/chrono_table.html",
+  "https://laws.e-gov.go.jp/law/119IO0000000051",
+  "https://laws.e-gov.go.jp/law/128IO0000000167",
+  "https://laws.e-gov.go.jp/law/411AC0000000091",
+  "https://laws.e-gov.go.jp/law/411AC0000000162",
+  "https://laws.e-gov.go.jp/law/415M60000080057",
+  "https://ouj.repo.nii.ac.jp/record/8369/files/JA_ITUJ20080153.pdf",
+  "https://rri.nict.go.jp/_assets/pdf/panf_JST.pdf",
+  "https://www.gutenberg.org/cache/epub/17759/pg17759.txt",
+  "https://www.nict.go.jp/publication/shuppan/kihou-journal/kihou-vol49no1.2/02-04.pdf",
+  "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html"
+ ]
+}

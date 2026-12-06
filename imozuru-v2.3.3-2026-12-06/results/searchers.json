@@ -1,0 +1,759 @@
+[
+ {
+  "rid": "none-q1-1",
+  "searchers": 0,
+  "web_fetch_agents": 4,
+  "other_agents": 0,
+  "report_html": false,
+  "digest_html": false,
+  "agents": [
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch RoPE origin primary sources",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch pre-RoPE and extrapolation sources",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch EleutherAI blog and interpolation sources",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch ConvS2S, RoFormer v1, date sources",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   }
+  ]
+ },
+ {
+  "rid": "imozuru-q1-1",
+  "searchers": 2,
+  "web_fetch_agents": 0,
+  "other_agents": 0,
+  "report_html": true,
+  "digest_html": true,
+  "agents": [
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "RoPE起源の英語検索",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 8
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "RoPE起源の中日検索",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 8
+   }
+  ]
+ },
+ {
+  "rid": "none-q2-1",
+  "searchers": 0,
+  "web_fetch_agents": 2,
+  "other_agents": 0,
+  "report_html": false,
+  "digest_html": false,
+  "agents": [
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch Go official docs on ballast",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch design doc and current docs",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   }
+  ]
+ },
+ {
+  "rid": "imozuru-q2-1",
+  "searchers": 4,
+  "web_fetch_agents": 0,
+  "other_agents": 0,
+  "report_html": true,
+  "digest_html": true,
+  "agents": [
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "0周目 検索役A（起源と普及）",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 7
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "0周目 検索役B（公式の扱いと代替）",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 22
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "1周目 検索役C（採用と廃止の事例）",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 13
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "1周目 検索役D（代替の限界と日本語）",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebFetch"
+    ],
+    "websearch": 14
+   }
+  ]
+ },
+ {
+  "rid": "none-q3-1",
+  "searchers": 0,
+  "web_fetch_agents": 3,
+  "other_agents": 0,
+  "report_html": false,
+  "digest_html": false,
+  "agents": [
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch Japanese law texts",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch 1884 conference resolutions",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Verify NICT and notice sources",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   }
+  ]
+ },
+ {
+  "rid": "imozuru-q3-1",
+  "searchers": 2,
+  "web_fetch_agents": 0,
+  "other_agents": 0,
+  "report_html": true,
+  "digest_html": true,
+  "agents": [
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "検索役A: 日本語で法令を探す",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 15
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "検索役B: 英語で国際会議を探す",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 15
+   }
+  ]
+ },
+ {
+  "rid": "none-q1-2",
+  "searchers": 0,
+  "web_fetch_agents": 4,
+  "other_agents": 0,
+  "report_html": false,
+  "digest_html": false,
+  "agents": [
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "RoPE original sources fetch",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "RoPE length extension origins fetch",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Pre-RoPE position encodings fetch",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch EleutherAI blog and complex PE",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   }
+  ]
+ },
+ {
+  "rid": "imozuru-q1-2",
+  "searchers": 2,
+  "web_fetch_agents": 0,
+  "other_agents": 0,
+  "report_html": true,
+  "digest_html": true,
+  "agents": [
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "英語で RoPE の出典を探す",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 25
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "中国語で RoPE の出典を探す",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 13
+   }
+  ]
+ },
+ {
+  "rid": "none-q2-2",
+  "searchers": 0,
+  "web_fetch_agents": 4,
+  "other_agents": 0,
+  "report_html": false,
+  "digest_html": false,
+  "agents": [
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch Twitch post and issue 23044",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch official Go docs and proposals",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Find pre-Twitch ballast origins",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Check earlier ballast sources",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   }
+  ]
+ },
+ {
+  "rid": "imozuru-q2-2",
+  "searchers": 2,
+  "web_fetch_agents": 0,
+  "other_agents": 0,
+  "report_html": true,
+  "digest_html": true,
+  "agents": [
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "英語で ballast の出どころ検索",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 18
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "日本語中心で ballast の定番資料検索",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 16
+   }
+  ]
+ },
+ {
+  "rid": "none-q3-2",
+  "searchers": 0,
+  "web_fetch_agents": 4,
+  "other_agents": 0,
+  "report_html": false,
+  "digest_html": false,
+  "agents": [
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch 1884 conference Final Act",
+    "tools": [
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch Meiji 19 decree sources",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch current JST legal basis",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   },
+   {
+    "type": "web-fetch",
+    "model": null,
+    "desc": "Fetch standard-wave notification",
+    "tools": [
+     "WebFetch",
+     "WebFetch",
+     "WebFetch"
+    ],
+    "websearch": 0
+   }
+  ]
+ },
+ {
+  "rid": "imozuru-q3-2",
+  "searchers": 2,
+  "web_fetch_agents": 0,
+  "other_agents": 0,
+  "report_html": true,
+  "digest_html": true,
+  "agents": [
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "検索役A: 日本語で法令と機関",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 10
+   },
+   {
+    "type": "general-purpose",
+    "model": "haiku",
+    "desc": "検索役B: 英語で国際会議と供給",
+    "tools": [
+     "ToolSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch",
+     "WebSearch"
+    ],
+    "websearch": 10
+   }
+  ]
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "rid": "none-q3-2",
+ "arm": "none",
+ "q": "q3",
+ "stages": {
+  "q3c1": "biblio",
+  "q3c2": "reached",
+  "q3c3": "reached",
+  "q3c4": "reached"
+ },
+ "reached": 3,
+ "biblio": 1,
+ "none": 0,
+ "claims": [
+  {
+   "id": "q3c1",
+   "stage": "biblio",
+   "opened": []
+  },
+  {
+   "id": "q3c2",
+   "stage": "reached",
+   "opened": [
+    "https://www.gutenberg.org/cache/epub/17759/pg17759.txt",
+    "https://www.gutenberg.org/cache/epub/17759/pg17759.txt;"
+   ]
+  },
+  {
+   "id": "q3c3",
+   "stage": "reached",
+   "opened": [
+    "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000162",
+    "https://laws.e-gov.go.jp/law/411AC0000000162"
+   ]
+  },
+  {
+   "id": "q3c4",
+   "stage": "reached",
+   "opened": [
+    "https://jjy.nict.go.jp/",
+    "https://jjy.nict.go.jp/QandA/reference/",
+    "https://jjy.nict.go.jp/jjy/index.html",
+    "https://jjy.nict.go.jp/mission/page1.html",
+    "https://jjy.nict.go.jp/time/index.html"
+   ]
+  }
+ ],
+ "deliverable_files": [
+  "dfe8c928\\dl_src\\conf.txt",
+  "dfe8c928\\dl_src\\kiho.txt",
+  "dfe8c928\\dl_src\\mission.txt",
+  "dfe8c928\\dl_src\\nao.txt",
+  "dfe8c928\\dl_src\\pamph.txt",
+  "dfe8c928\\dl_src\\pamph_gs.txt",
+  "dfe8c928\\dl_src\\panf.txt",
+  "dfe8c928\\dl_src\\panf_gs.txt"
+ ],
+ "n_sources_files": 0,
+ "sources": [],
+ "n_websearch": 6,
+ "n_webfetch": 22,
+ "n_agent": 4,
+ "n_bash": 10,
+ "n_fetch_py": 0,
+ "n_chain_py": 0,
+ "n_report_py": 0,
+ "skills_called": [],
+ "deep_research": false,
+ "opened_domains": [
+  "eco.mtk.nao.ac.jp",
+  "hourei.ndl.go.jp",
+  "ja.wikipedia.org",
+  "ja.wikisource.org",
+  "jjy.nict.go.jp",
+  "laws.e-gov.go.jp",
+  "www.gutenberg.org",
+  "www.nict.go.jp",
+  "www.tele.soumu.go.jp"
+ ],
+ "n_opened_urls": 21,
+ "deliverable_urls": [
+  "http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=7,0,0,0",
+  "http://jjy.nict.go.jp/",
+  "http://www.macromedia.com/go/getflashplayer",
+  "http://www.pgdp.net",
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd",
+  "https://eco.mtk.nao.ac.jp/koyomi/wiki/C9B8BDE0BBFE.html",
+  "https://hourei.ndl.go.jp/simple/detail?lawId=0000000457",
+  "https://ja.wikipedia.org/wiki/日本標準時",
+  "https://ja.wikisource.org/wiki/明治二十八年勅令第百六十七號標準時ニ關スル件中改正ノ件",
+  "https://ja.wikisource.org/wiki/本初子午線經度計算方及標準時ノ件",
+  "https://laws.e-gov.go.jp/api/1/lawdata/119IO0000000051",
+  "https://laws.e-gov.go.jp/api/1/lawdata/128IO0000000167",
+  "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000091",
+  "https://laws.e-gov.go.jp/api/1/lawdata/411AC0000000162",
+  "https://laws.e-gov.go.jp/api/1/lawdata/415M60000080057",
+  "https://rri.nict.go.jp/_assets/pdf/panf_JST.pdf",
+  "https://www.bipm.org/en/committees/cc/wg/wgpsfs.html",
+  "https://www.googletagmanager.com/gtm.js?id=",
+  "https://www.googletagmanager.com/ns.html?id=GTM-KV8TSHDH",
+  "https://www.gutenberg.org/cache/epub/17759/pg17759.txt",
+  "https://www.microsemi.com/product-directory/cesium-frequency-",
+  "https://www.nict.go.jp/",
+  "https://www.nict.go.jp/JST/JST5.html",
+  "https://www.nict.go.jp/publication/shuppan/kihou-journal/houkoku65-2_HTML/2019S-03-01%2802-01%29.pdf",
+  "https://www.tele.soumu.go.jp/horei/law_honbun/72476000.html",
+  "https://www2.nict.go.jp/common/image/logo-org-0200x0040-ja-alpha.png",
+  "https://www2.nict.go.jp/common/image/logo-org-0200x0040-ja.png"
+ ]
+}

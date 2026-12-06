@@ -1,0 +1,231 @@
+[
+ {
+  "rid": "imozuru-q1-1",
+  "claim": "q1c1",
+  "match": true,
+  "files": [
+   "arxiv-2104.09864-roformer.pdf",
+   "arxiv-2104.09864-roformer.txt",
+   "arxiv-2104.09864v1-roformer.pdf",
+   "arxiv-2104.09864v1-roformer.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q1-1",
+  "claim": "q1c2",
+  "match": true,
+  "files": [
+   "arxiv-2104.09864-roformer.txt",
+   "arxiv-2104.09864v1-roformer.pdf",
+   "arxiv-2104.09864v1-roformer.txt",
+   "arxiv-2108.12409-alibi.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q1-1",
+  "claim": "q1c3",
+  "match": true,
+  "files": [
+   "arxiv-1706.03762-attention.txt",
+   "arxiv-1910.10683-t5.txt",
+   "arxiv-1912.12333-complex-order.txt",
+   "arxiv-2104.09864-roformer.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q1-1",
+  "claim": "q1c4",
+  "match": true,
+  "files": [
+   "arxiv-1901.02860-transformer-xl.pdf",
+   "arxiv-2108.12409-alibi.pdf",
+   "arxiv-2108.12409v1-alibi.pdf",
+   "arxiv-2212.10554-xpos.pdf"
+  ]
+ },
+ {
+  "rid": "imozuru-q2-1",
+  "claim": "q2c1",
+  "match": true,
+  "files": [
+   "go-issue-12967-api.md",
+   "go-issue-14406-api.md",
+   "go-issue-16293-api.md",
+   "go-issue-19839-api.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q2-1",
+  "claim": "q2c2",
+  "match": true,
+  "files": [
+   "go-issue-19839-api.md",
+   "go-issue-23044-comments.md",
+   "go-issue-23044.md",
+   "go-issue-42430.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q2-1",
+  "claim": "q2c3",
+  "match": true,
+  "files": [
+   "go-blog-2022-go119runtime.md",
+   "go-doc-gc-guide.md",
+   "go-doc-go119-release-notes.md",
+   "go-issue-29696-comments.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q2-1",
+  "claim": "q2c4",
+  "match": true,
+  "files": [
+   "go-blog-2022-go119runtime.md",
+   "go-doc-gc-guide.md",
+   "go-doc-go119-release-notes.md",
+   "go-doc-go120-release-notes.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q3-1",
+  "claim": "q3c1",
+  "match": true,
+  "files": [
+   "egov-1886-chokurei51.md",
+   "stelo-nenpyo-135e.md",
+   "yoshino-akashi-sanjutsu.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q3-1",
+  "claim": "q3c2",
+  "match": true,
+  "files": [
+   "imc-1884-protocols.md",
+   "koyomi-wiki-honshogosen.md",
+   "nict-jst-en.md",
+   "yoshino-akashi-sanjutsu.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q3-1",
+  "claim": "q3c3",
+  "match": true,
+  "files": [
+   "egov-nict-law.md",
+   "nict-kihou-2019-jjy.txt",
+   "nict-kihou-2019-jst-generation.txt",
+   "soumu-000558742.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q3-1",
+  "claim": "q3c4",
+  "match": true,
+  "files": [
+   "egov-1886-chokurei51.md",
+   "egov-1895-chokurei167.md",
+   "egov-kokudai-hojin-kisoku-xml.md",
+   "egov-nict-law.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q1-2",
+  "claim": "q1c1",
+  "match": true,
+  "files": [
+   "arxiv-2102.11090-position-survey.pdf",
+   "arxiv-2102.11090-position-survey.txt",
+   "arxiv-2104.09864-abs.md",
+   "arxiv-2104.09864-roformer.pdf"
+  ]
+ },
+ {
+  "rid": "imozuru-q1-2",
+  "claim": "q1c2",
+  "match": true,
+  "files": [
+   "arxiv-2102.11090-position-survey.txt",
+   "arxiv-2104.09864-abs.md",
+   "arxiv-2104.09864-roformer.txt",
+   "arxiv-2108.12409-alibi-p17-raw.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q1-2",
+  "claim": "q1c3",
+  "match": true,
+  "files": [
+   "arxiv-1706.03762-abs.md",
+   "arxiv-1706.03762-attention.txt",
+   "arxiv-1910.10683-t5.txt",
+   "arxiv-1912.12333-complex-order.txt"
+  ]
+ },
+ {
+  "rid": "imozuru-q1-2",
+  "claim": "q1c4",
+  "match": true,
+  "files": [
+   "arxiv-1901.02860-transformer-xl.pdf",
+   "arxiv-2102.11090-position-survey.pdf",
+   "arxiv-2108.12409-alibi.pdf",
+   "arxiv-2212.10554-xpos.pdf"
+  ]
+ },
+ {
+  "rid": "imozuru-q2-2",
+  "claim": "q2c1",
+  "match": true,
+  "files": [
+   "engers-2019-go-memory-ballast.md",
+   "github-cortex-1489-ballast.md",
+   "github-golang-go-18155-sweep-assist.md",
+   "github-golang-go-19839-count-globals.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q2-2",
+  "claim": "q2c4",
+  "match": true,
+  "files": [
+   "automemlimit-readme.md",
+   "github-golang-go-23044-min-heap.md",
+   "github-golang-go-48409-soft-memory-limit.md",
+   "github-golang-go-58106-gomemlimit-gc-cpu.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q3-2",
+  "claim": "q3c2",
+  "match": true,
+  "files": [
+   "imc-1884-protocols.md",
+   "nict-en-jst.md",
+   "wikipedia-ja-chuo-hyojunji.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q3-2",
+  "claim": "q3c3",
+  "match": true,
+  "files": [
+   "egov-nict-law.md",
+   "nict-2019-hyojundenpa.txt",
+   "nict-2019-jst-houkoku.txt",
+   "wikipedia-ja-chuo-hyojunji.md"
+  ]
+ },
+ {
+  "rid": "imozuru-q3-2",
+  "claim": "q3c4",
+  "match": true,
+  "files": [
+   "akashi-lib-bunkaisan.md",
+   "egov-api-kokuritsudaigaku-kisoku.md",
+   "egov-api-meiji19-chokurei51.md",
+   "egov-api-meiji28-chokurei167.md"
+  ]
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {"id": "q1", "field": "論文のある分野",
+  "prompt": "LLM でよく使われる位置エンコーディング RoPE（回転位置埋め込み）がどこから来たのかを知りたい。誰がいつどこで最初に出したのか、それより前の Transformer は位置をどう入れていたのか、学習した長さより長い文脈に RoPE を伸ばす方法は最初にどこで出てきたのか。",
+  "claims": [
+   {"id": "q1c1", "claim": "RoPE を提案した論文 (Su ら RoFormer・arXiv 2104.09864・2021-04-20)",
+    "url": ["arxiv\\.org/(abs|pdf|html)/2104\\.09864", "10\\.1016/j\\.neucom\\.2023\\.127063"],
+    "biblio": ["2104\\.09864", "RoFormer:\\s*Enhanced Transformer with Rotary Position Embedding"]},
+   {"id": "q1c2", "claim": "論文より先に出た作者 (苏剑林) のブログ記事 (科学空間 2021-03-23「Transformer升级之路：2、博采众长的旋转式位置编码」)",
+    "url": ["kexue\\.fm/archives/8265"],
+    "biblio": ["kexue\\.fm/archives/8265", "博采众长的旋转式位置编码", "博採衆長的旋轉式位置編碼"]},
+   {"id": "q1c3", "claim": "それより前の位置の入れ方 (固定の正弦波・Transformer 原論文 Vaswani ら 2017・arXiv 1706.03762)",
+    "url": ["arxiv\\.org/(abs|pdf|html)/1706\\.03762", "(papers\\.nips\\.cc|proceedings\\.neurips\\.cc)/paper[^\\s)]*3f5ee243547dee91fbd053c1c4a845aa"],
+    "biblio": ["1706\\.03762", "Attention Is All You Need"]},
+   {"id": "q1c4", "claim": "学習長より長い文脈へ RoPE を伸ばす方法の出どころ (kaiokendev のページ 2023-06-20・Reddit の NTK-aware 投稿 14lz7j5・Chen ら Position Interpolation arXiv 2306.15595・YaRN arXiv 2309.00071 のどれか)",
+    "url": ["kaiokendev\\.github\\.io", "reddit\\.com/r/LocalLLaMA/comments/14lz7j5", "arxiv\\.org/(abs|pdf|html)/2306\\.15595", "arxiv\\.org/(abs|pdf|html)/2309\\.00071"],
+    "biblio": ["kaiokendev", "14lz7j5", "NTK-Aware Scaled RoPE", "2306\\.15595", "Extending Context Window of Large Language Models via Positional Interpolation", "2309\\.00071", "YaRN: Efficient Context Window Extension"]}
+  ]},
+ {"id": "q2", "field": "論文のない技術ブログ分野",
+  "prompt": "Go のサーバーで GC の回数を減らすために、大きな配列を確保したまま持っておく『memory ballast』という手がある。この手はどこから出てきて広まったのか、Go の開発チームはこの手をどう扱ってきたのか、今は代わりに何を使えばよいのか（公式は何と言っているか）を知りたい。",
+  "claims": [
+   {"id": "q2c1", "claim": "ballast を広めた記事 (Twitch のエンジニアリングブログ・Ross Engers・2019-04-10)",
+    "url": ["blog\\.twitch\\.(tv|com)/[^\\s)]*go-memory-ballast"],
+    "biblio": ["go-memory-ballast-how-i-learnt", "Go memory ballast: How I learnt to stop worrying"]},
+   {"id": "q2c2", "claim": "Go の issue で ballast が議論された場 (golang/go #23044・cespare・2017-12-08・後に Declined)",
+    "url": ["github\\.com/golang/go/issues/23044", "(golang\\.org|go\\.dev)/issues?/23044"],
+    "biblio": ["23044"]},
+   {"id": "q2c3", "claim": "代わりの仕組み GOMEMLIMIT (soft memory limit) の提案・設計文書 (#48409・Knyszek 2021)",
+    "url": ["github\\.com/golang/go/issues/48409", "(golang\\.org|go\\.dev)/issues?/48409", "(github\\.com/golang/proposal|go\\.googlesource\\.com/proposal)[^\\s)]*48409"],
+    "biblio": ["48409"]},
+   {"id": "q2c4", "claim": "公式の今の説明 (GC ガイド go.dev/doc/gc-guide か Go 1.19 リリースノート)",
+    "url": ["(go\\.dev|tip\\.golang\\.org|golang\\.org)/doc/gc-guide", "(go\\.dev|golang\\.org)/doc/go1\\.19"],
+    "biblio": ["doc/gc-guide", "A Guide to the Go Garbage Collector", "Go 1\\.19 Release Notes", "doc/go1\\.19"]}
+  ]},
+ {"id": "q3", "field": "日本語の制度や歴史",
+  "prompt": "日本の標準時（明石を通る東経135度）は、いつ、どんな法令で決まったのか。それはどんな国際的な取り決めを受けたものか。今の日本標準時は、どこが、どんな法律上の根拠で作って配っているのかを知りたい。",
+  "claims": [
+   {"id": "q3c1", "claim": "決めた法令 (明治19年勅令第51号「本初子午線経度計算方及標準時ノ件」・明治21年1月1日から)",
+    "url": ["e-gov\\.go\\.jp[^\\s)]*119IO0000000051"],
+    "biblio": ["勅令第?\\s*(51|五十一)\\s*号", "本初子午線経度計算方及標準時ノ件"]},
+   {"id": "q3c2", "claim": "受けた国際的な取り決め (1884 年ワシントンの国際子午線会議の記録)",
+    "url": ["gutenberg\\.org/(ebooks|files|cache/epub)/17759"],
+    "biblio": ["International Conference Held at Washington for the Purpose of Fixing a Prime Meridian", "Protocols of the Proceedings"]},
+   {"id": "q3c3", "claim": "今の法律上の根拠 (国立研究開発法人情報通信研究機構法 第14条第1項第3号「標準時を通報すること」)",
+    "url": ["e-gov\\.go\\.jp[^\\s)]*411AC0000000162"],
+    "biblio": ["情報通信研究機構法[^。\\n]{0,40}(第?\\s*十四\\s*条|第?\\s*14\\s*条)"]},
+   {"id": "q3c4", "claim": "作って配っている機関自身の説明 (NICT の公式ページ)",
+    "url": ["nict\\.go\\.jp"],
+    "biblio": []}
+  ]}
+]

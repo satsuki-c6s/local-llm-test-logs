@@ -1,0 +1,94 @@
+{
+ "rid": "none-q1-1",
+ "arm": "none",
+ "q": "q1",
+ "stages": {
+  "q1c1": "reached",
+  "q1c2": "biblio",
+  "q1c3": "reached",
+  "q1c4": "reached"
+ },
+ "reached": 3,
+ "biblio": 1,
+ "none": 0,
+ "claims": [
+  {
+   "id": "q1c1",
+   "stage": "reached",
+   "opened": [
+    "https://arxiv.org/abs/2104.09864v1",
+    "https://arxiv.org/html/2104.09864v5",
+    "https://arxiv.org/pdf/2104.09864v1"
+   ]
+  },
+  {
+   "id": "q1c2",
+   "stage": "biblio",
+   "opened": []
+  },
+  {
+   "id": "q1c3",
+   "stage": "reached",
+   "opened": [
+    "https://arxiv.org/abs/1706.03762",
+    "https://arxiv.org/html/1706.03762v7",
+    "https://arxiv.org/pdf/1706.03762"
+   ]
+  },
+  {
+   "id": "q1c4",
+   "stage": "reached",
+   "opened": [
+    "https://arxiv.org/abs/2306.15595v1",
+    "https://arxiv.org/abs/2309.00071",
+    "https://arxiv.org/html/2306.15595v2",
+    "https://arxiv.org/html/2309.00071v3",
+    "https://arxiv.org/pdf/2306.15595v2"
+   ]
+  }
+ ],
+ "deliverable_files": [],
+ "n_sources_files": 0,
+ "sources": [],
+ "n_websearch": 7,
+ "n_webfetch": 34,
+ "n_agent": 4,
+ "n_bash": 0,
+ "n_fetch_py": 0,
+ "n_chain_py": 0,
+ "n_report_py": 0,
+ "skills_called": [],
+ "deep_research": false,
+ "opened_domains": [
+  "ar5iv.labs.arxiv.org",
+  "arxiv.org",
+  "blog.eleuther.ai",
+  "github.com",
+  "kaiokendev.github.io"
+ ],
+ "n_opened_urls": 31,
+ "deliverable_urls": [
+  "https://aiwiki.ai/wiki/rotary_position_embedding",
+  "https://ar5iv.labs.arxiv.org/html/1901.02860",
+  "https://arxiv.org/abs/1705.03122",
+  "https://arxiv.org/abs/1803.02155",
+  "https://arxiv.org/abs/2104.09864v1",
+  "https://arxiv.org/abs/2306.15595v1",
+  "https://arxiv.org/abs/2309.00071",
+  "https://arxiv.org/html/1706.03762v7",
+  "https://arxiv.org/html/1810.04805v2",
+  "https://arxiv.org/html/1910.10683v4",
+  "https://arxiv.org/html/2104.09864v5",
+  "https://arxiv.org/html/2212.10554v1",
+  "https://arxiv.org/html/2306.15595v2",
+  "https://arxiv.org/html/2309.00071v3",
+  "https://arxiv.org/pdf/2104.09864v1",
+  "https://blog.eleuther.ai/rotary-embeddings/",
+  "https://kaiokendev.github.io/context",
+  "https://kaiokendev.github.io/til#extending-context-to-8k",
+  "https://kexue.fm/archives/8265",
+  "https://kexue.fm/archives/9444",
+  "https://www.reddit.com/r/LocalLLaMA/comments/14lz7j5/ntkaware_scaled_rope_allows_llama_models_to_have/",
+  "https://www.reddit.com/r/LocalLLaMA/comments/14mrgpr/dynamically_scaled_rope_further_increases/"
+ ]
+}
